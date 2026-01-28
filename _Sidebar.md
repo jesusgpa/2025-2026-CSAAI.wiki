@@ -1,10 +1,12 @@
-[Página principal](https://github.com/jesusgpa/2024-2025-CSAAI/wiki)
+[Página principal](https://github.com/jesusgpa/2025-2026-CSAAI/wiki)
 
 ---
 
 ## Teoría
 
-* [S0: Presentación](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/S0)  
+* [S0: Presentación](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/S0)  
+
+<!--
 * [S1: Introducción a las tecnologías web](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-1-Introduccion-a-las-tecnologias-web)
 * [S2: HTML I](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-2-HTML)
 * [S3: CSS](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-3-CSS)
@@ -16,25 +18,26 @@
 * [S9: Codif. Multimedia II](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-9-Codificacion-Multimedia-II)
 * [S10: Com. Multimedia I](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-10-Comunicacion-Multimedia-I)
 * [S11: Com. Multimedia II](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-11-Comunicacion-Multimedia-II)
+-->
 
 ## Práctica 0: Herramientas
 
 
-* [L1: VSCode y Github](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-1-Practica-0)
+* [L1: VSCode y Github](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-1-Practica-0)
 
 
 ## Práctica 1: CV
 
-* [L2: Github pages](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-2-Practica-1-1)
+<!-- * [L2: Github pages](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-2-Practica-1-1)
 * [L3: HTML](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-3-Practica-1-2) 
-* [L4: CSS](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-4-Practica-1-3)
+* [L4: CSS](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-4-Practica-1-3) -->
 
 
 ## Práctica 2: ¡Boom!
 
-* [L5: Probando Javascript](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-5-Practica-2-1) 
+<!-- * [L5: Probando Javascript](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-5-Practica-2-1) 
 * [L6: Una calculadora simple](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-6-Practica-2-2)  
-* [L7: Tips & Code Snippets](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-7-Practica-2-3)
+* [L7: Tips & Code Snippets](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-7-Practica-2-3) -->
 
 ## Práctica 3: Invasión Alienígena
 
@@ -44,26 +47,26 @@
 * [L8: Mis primeras animaciones](https://github.com/jesusgpa/2023-2024-CSAAI/wiki/Sesion-Laboratorio-8-Practica-3-1)
 -->
 
-* [L9: La receta para empezar](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-9-Practica-3-2) 
+<!-- * [L9: La receta para empezar](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-9-Practica-3-2) 
 * [L10: Destruyendo ladrillos](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-10-Practica-3-3)
-* [L10 Extendida: The Last Boss](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-10-Extendida-Practica-3-3)
+* [L10 Extendida: The Last Boss](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-10-Extendida-Practica-3-3) -->
 
 
 ## Práctica 4: The Memory Games
 
-* [L11: Memory](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-10-Practica-4-1)
-* [L12: The Memory, el juego](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-11-Practica-4-2)
+<!-- * [L11: Memory](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-10-Practica-4-1)
+* [L12: The Memory, el juego](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-11-Practica-4-2) -->
 
 ## Práctica 5: Simulando la red
 
-* [L12: Simulando la red](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-12-Practica-5-1)
-* [L13: The Internet](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-13-Practica-5-2)
+<!-- * [L12: Simulando la red](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-12-Practica-5-1)
+* [L13: The Internet](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-13-Practica-5-2) -->
 
 ## Extras
 
-* [L14: Manipulando imágenes](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-14-Practica-5-1)
+<!-- * [L14: Manipulando imágenes](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-14-Practica-5-1)
 * [L15: Realizador de TV](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-15-Practica-6-1)
-* [L16: T-Rex Runner Bot](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-16-T-Rex-Runner-Bot)
+* [L16: T-Rex Runner Bot](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-16-T-Rex-Runner-Bot) -->
 
 <!--
 * [EXTRA: L12: Simulando la red](https://github.com/jesusgpa/2022-2023-CSAAI/wiki/Sesion-Laboratorio-12-Practica-5-1)
@@ -88,8 +91,8 @@
 * **2021-Junio-29: Extra** ([Enunciado y Soluciones](https://github.com/myTeachingURJC/2020-2021-CSAAI/wiki/Examen:-2021_06_29))
 
 
-### Curso 2024/2025
+### Curso 2025/2026
 
-* [2025 - 6 de Marzo: L3204 9:00 - 12:00 Parcial 1 ]  
+<!-- * [2025 - 6 de Marzo: L3204 9:00 - 12:00 Parcial 1 ]  
 * [2025 - 19 de Mayo L3202 y L3203 9:00 - 12:00 : Parcial 2 ]
-* [2025 - 4 de Julio L3208 9:00 - 12:00 : Final. Conv. extraordinaria + Entrega de prácticas ]
+* [2025 - 4 de Julio L3208 9:00 - 12:00 : Final. Conv. extraordinaria + Entrega de prácticas ] -->
