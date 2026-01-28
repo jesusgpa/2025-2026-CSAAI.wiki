@@ -150,7 +150,7 @@ Si pulsas en el **menú Help/About** podrás ver la versión instalada, y el sis
 
 ![](https://github.com/jesusgpa/2023-2024-CSAAI/raw/main/L01/VScode-02-version.png)
 
-La versión que tenemos instalada en el laboratorio es la **1.83**. 
+La versión que tenemos instalada en el laboratorio es la **1.108.2**. 
 
 Utilizaremos **esa o una superior** (hay actualizaciones con mucha frecuencia)
 
@@ -207,7 +207,7 @@ Para acceder a la wiki hay que pinchar sobre la **pestaña wiki**
 
 ![](https://github.com/jesusgpa/2023-2024-CSAAI/raw/main/L01/github-wiki-01.png)
 
-También tenemos un enlace ([https://github.com/jesusgpa/2023-2024-CSAAI/wiki](https://github.com/jesusgpa/2023-2024-CSAAI/wiki)) para acceder como si fuese un sitio web. 
+También tenemos un enlace ([https://github.com/jesusgpa/2025-2026-CSAAI/wiki](https://github.com/jesusgpa/2025-2026-CSAAI/wiki)) para acceder como si fuese un sitio web. 
 
 ### Descargando un repo completo
 
@@ -290,7 +290,7 @@ Lo vamos a crear a partir de un **repositorio plantilla** que ya he configurado 
 
 En este repositorio es donde irás haciendo las prácticas. 
 
-Lo debes crear a partir de este repositorio **plantilla**: [2024-2025-CSAAI-Practicas](https://github.com/jesusgpa/2024-2025-CSAAI-Practicas). 
+Lo debes crear a partir de este repositorio **plantilla**: [2025-2026-CSAAI-Practicas](https://github.com/jesusgpa/2025-2026-CSAAI-Practicas). 
 
 Entra en su web y pincha en el botón verde que dice **Use this template**
 
@@ -302,7 +302,7 @@ Para crearos vuestro repositorio de trabajo a partir de este, pinchar en el bot�
 
 ![](https://github.com/jesusgpa/2023-2024-CSAAI/raw/main/L01/github-practicas-csaai-template-02.png)
 
-Como nombre del repositorio usa el **mismo** de la plantilla: **2024-2025-CSAAI-Practicas**. 
+Como nombre del repositorio usa el **mismo** de la plantilla: **2025-2026-CSAAI-Practicas**. 
 
 Añade una **descripción** y pincha en el botón verde: **Create Repository from Template**.
 
@@ -324,7 +324,7 @@ También se podría hacer desde el Atom o bien desde la consola (línea de coman
 
 ### Clonando el repositorio
 
-El repositorio **2024-2025-CSAAI-Practicas** está alojado en github, que se encuentra en algún lugar de internet, en una **máquina remota**. 
+El repositorio **2025-2026-CSAAI-Practicas** está alojado en github, que se encuentra en algún lugar de internet, en una **máquina remota**. 
 
 Para poder trabajar necesitamos tenerlo en nuestra máquina local. 
 
@@ -726,7 +726,7 @@ Es decir, que estamos en la última versión
 
 ### Añadiendo ficheros al proyecto
 
-El **proyecto** que estamos haciendo se llama **2024-2025-CSAAI-Practicas**, que es el nombre que tiene el **repositorio en github**. 
+El **proyecto** que estamos haciendo se llama **2025-2026-CSAAI-Practicas**, que es el nombre que tiene el **repositorio en github**. 
 
 Un proyecto es **una carpeta** almacenada en nuestro disco duro que tiene en su interior **ficheros** y **otras carpetas**
 
@@ -886,7 +886,7 @@ En el **repositorio remoto** vemos el comentario del último commit:
 
 Para manejar **VSCode** y **Github** con solturas necesitas "horas de vuelo". La única forma de interiorizar el **flujo de trabajo** y aprender a usar las herramientas es **practicando**. No hay otro secreto. Cuanto más practiques mejor. Además de los ejercicios de esta asignatura, te recomiendo que te crees **tus propios repositorios** para practicar. Haz tus propios proyectos y súbelos a github. Practica con ellos usando VSCode
 
-Estos ejercicios hazlos dentro de la **carpeta P0** de tu repositorio **2024-2025-CSAAI-PRACTICAS**
+Estos ejercicios hazlos dentro de la **carpeta P0** de tu repositorio **2025-2026-CSAAI-PRACTICAS**
 
 ### Ejercicio 1
 
@@ -928,7 +928,7 @@ Sube estas dos imágenes al repositorio, cada una con su propio commit:
 - [ ] Instalar **VSCode**
 - [ ] Crearte **cuenta** en Github
 - [ ] Enviar por la entrega de **Aula virtual** la URL de tu **usuario de github** (Ej. https://github.com/jesusgpa)
-- [ ] Crearte el repositorio **2024-2025-CSAAI-Practicas** (A partir de [este repositorio plantilla](https://github.com/jesusgpa/2024-2025-CSAAI-Practicas) )
+- [ ] Crearte el repositorio **2025-2026-CSAAI-Practicas** (A partir de [este repositorio plantilla](https://github.com/jesusgpa/2025-2026-CSAAI-Practicas) )
 - [ ] Hacer las actividades guiadas de la sesión, para aprender
 - [ ] Hacer las actividades NO guiadas (Ejercicios) para practicar
 
