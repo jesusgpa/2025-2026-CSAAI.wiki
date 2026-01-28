@@ -7,6 +7,7 @@
 * Cuatrimestre: 2Q
 * Teoría: Martes, de 9 a 11h (presencial)
 * Laboratorio: Jueves, de 9 a 11h (presencial)
+* Aula: L 3.204
 * Créditos: 6
 * Descripción: Estudiar el campo de los servicios multimedia a través de Internet, centrándonos en las tecnologías de Cliente: Javascript, HTML y CSS
 # Contenidos
@@ -50,6 +51,7 @@
 -->
 
 # Cursos anteriores
+* [Página de CSAAI del curso 2024-2025](https://github.com/jesusgpa/2024-2025-CSAAI/wiki)
 * [Página de CSAAI del curso 2023-2024](https://github.com/jesusgpa/2023-2024-CSAAI/wiki)
 * [Página de CSAAI del curso 2022-2023](https://github.com/jesusgpa/2022-2023-CSAAI/wiki)
 * [Página de CSAAI del curso 2021-2022](https://github.com/jesusgpa/2021-2022-CSAAI/wiki)
