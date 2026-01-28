@@ -7,7 +7,7 @@
 * Cuatrimestre: 2Q
 * Teoría: Martes, de 9 a 11h (presencial)
 * Laboratorio: Jueves, de 9 a 11h (presencial)
-* Aula: L 3.204
+* Aula: L 3.204 Laboratorio III
 * Créditos: 6
 * Descripción: Estudiar el campo de los servicios multimedia a través de Internet, centrándonos en las tecnologías de Cliente: Javascript, HTML y CSS
 # Contenidos
