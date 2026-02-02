@@ -6,8 +6,9 @@
 
 * [S0: Presentación](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/S0)  
 
+
+* [S1: Introducción a las tecnologías web](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-1-Introduccion-a-las-tecnologias-web)
 <!--
-* [S1: Introducción a las tecnologías web](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-1-Introduccion-a-las-tecnologias-web)
 * [S2: HTML I](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-2-HTML)
 * [S3: CSS](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-3-CSS)
 * [S4: Javascript I](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-4-Javascript)
