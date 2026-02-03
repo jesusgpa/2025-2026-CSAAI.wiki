@@ -80,7 +80,7 @@ Para que nuestras páginas sean **visibles** en internet deben estar alojadas en
 
 Github nos permite **configurar** nuestros repositorios para que los ficheros que tenemos en ellos estén **accesibles via web**
 
-Nos metemos en nuestro repositorio de prácticas: **2024-2025-CSAAI-Practicas** y pinchamos en el botón de **Settings**
+Nos metemos en nuestro repositorio de prácticas: **2025-2026-CSAAI-Practicas** y pinchamos en el botón de **Settings**
 
 ![](https://github.com/jesusgpa/2024-2025-CSAAI/raw/main/S02/github-website-settings.png)
 
@@ -108,7 +108,7 @@ Nuestro repo se configura como servidor web y si actualizas las página, aparece
 
 ![](https://github.com/jesusgpa/2024-2025-CSAAI/raw/main/S02/github-website-published.png)
 
-En mi caso, como soy el usuario jesusgpa, la URL generada es esta: <https://jesusgpa.github.io/2024-2025-CSAAI-Practicas/>
+En mi caso, como soy el usuario jesusgpa, la URL generada es esta: <https://jesusgpa.github.io/2025-2026-CSAAI-Practicas/>
 
 En tu caso la URL será similar, pero con tu **Nombre de usuario** en vez de jesusgpa
 
@@ -130,7 +130,7 @@ Si has completado el apartado anterior, ya tienes la URL disponible.
 
 La denominaremos: **URL de tus prácticas**, que debe tener esta pinta:
 
-> https://TU-USUARIO.github.io/2024-2025-CSAAI-Practicas/
+> https://TU-USUARIO.github.io/2025-2026-CSAAI-Practicas/
 
 Deberás realizar **dos acciones** con esta URL
 
@@ -160,11 +160,11 @@ Ya estamos listos para mostrar nuestras páginas al MUNDO
 
 Recuerda que esta URL es la que tiene esta sintaxis: 
 
-> https://TU-USUARIO.github.io/2024-2025-CSAAI-Practicas/
+> https://TU-USUARIO.github.io/2025-2026-CSAAI-Practicas/
 
 ## Poniendo en marcha el hola_mundo
 
-El hola_mundo lo escribimos desde cero y lo probamos en local en la sesión anterior: [Escribiendo el hola mundo desde cero](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-1-Introduccion-a-las-tecnologias-web#introducci%C3%B3n-a-html)
+El hola_mundo lo escribimos desde cero y lo probamos en local en la sesión anterior: [Escribiendo el hola mundo desde cero](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-1-Introduccion-a-las-tecnologias-web#introducci%C3%B3n-a-html)
 
 Deberás guardar este fichero: **hola_mundo.html** en tu repositorio en la **carpeta P1/S1**
 
@@ -178,7 +178,7 @@ P1/S1/hola_mundo.html.
 
 La **URL completa** de tu **hola mundo** será:
 
-> https://jesusgpa.github.io/2024-2025-CSAAI-Practicas/P1/S1/hola_mundo.html
+> https://jesusgpa.github.io/2025-2026-CSAAI-Practicas/P1/S1/hola_mundo.html
 
 Desde el **navegador** del ordenador verás algo como esto:
 
@@ -356,7 +356,7 @@ Lo **subimos** al repositorio.
 
 Ahora vemos la **nueva página web**, que estará situada en esta URL (con tu nombre de usuario en vez del mío): 
 
-> https://jesusgpa.github.io/2024-2025-CSAAI-Practicas/P1/S1/hola_mundo2.html
+> https://jesusgpa.github.io/2025-2026-CSAAI-Practicas/P1/S1/hola_mundo2.html
 
 ![](https://github.com/myTeachingURJC/2020-2021-CSAAI/raw/main/L02/hello2-09.png)
 
@@ -372,7 +372,7 @@ Esto es debido a las nuevas etiquetas `<meta>` que se han añadido
 
 * Tu CV debe estar en la URL: 
 
-> https://TU-USUARIO.github.io/2024-2025-CSAAI-Practicas/P1/
+> https://TU-USUARIO.github.io/2025-2026-CSAAI-Practicas/P1/
 
 Cuando no se indica fichero, el servidor web devuelve **index.html**. Por tanto, tu CV debe estar en ese fichero
 
