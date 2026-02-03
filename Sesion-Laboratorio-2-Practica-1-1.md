@@ -1,7 +1,7 @@
 # Sesión Laboratorio 2: Práctica 1-1
 
 * **Tiempo**: 2h
-* **Fecha**: Jueves, 6 de Febrero de 2025
+* **Fecha**: Jueves, 5 de Febrero de 2026
 * **Objetivos de la sesión**:
   * Enunciado de la práctica 0
   * Configuración del repositorio como página web
