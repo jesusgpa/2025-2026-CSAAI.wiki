@@ -26,9 +26,7 @@
 
 * [L1: VSCode y Github](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-1-Practica-0)
 
-
-## Práctica 1
-<!-- ## Práctica 1: CV -->
+## Práctica 1: CV
 
 * [L2: Github pages](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-2-Practica-1-1)
 <!-- 
