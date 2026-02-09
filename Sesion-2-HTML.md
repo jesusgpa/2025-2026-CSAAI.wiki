@@ -622,7 +622,7 @@ Lo usaremos por ejemplo para **identificar a cada botón**, o a cada elemento de
 También para **dar un estilo único a un elemento**
 
 ```html
-<div id="seccion2">...</div)
+<div id="seccion2">...</div>
 ```
 
 El atributo **class** nos permite **agrupar** dos o más elementos, de forma que los podemos **referenciar** a todos a la vez usando un **único nombre**. 
