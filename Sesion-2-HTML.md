@@ -1,7 +1,7 @@
 # Sesión 2: HTML
 
 * **Tiempo**: 2h (50 + 50min)
-* **Fecha**: Martes 11 de Febrero de 2025
+* **Fecha**: Martes 10 de Febrero de 2026
 * **Objetivos de la sesión**:
   * Etiquetas básicas de HTML
   * Imágenes
