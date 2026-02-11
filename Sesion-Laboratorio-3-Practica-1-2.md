@@ -19,7 +19,7 @@
 
 ## Tareas SL2 P1.2
 
-- [ ] Haz los ejemplos de la [sesión 2 de teoría](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-2-HTML) en P1/S2
+- [ ] Haz los ejemplos de la [sesión 2 de teoría](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-2-HTML) en P1/S2
 - [ ] Súbelos al repo y compruébalos desde el ordenador y el teléfono móvil
 - [ ] Crea una página índice con enlaces a todos los ejemplos: P1/S2/index.html
 - [ ] Vamos a revisar la plantilla para el CV y añadir nuevos elementos
