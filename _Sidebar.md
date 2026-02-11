@@ -29,8 +29,8 @@
 ## Práctica 1: CV
 
 * [L2: Github pages](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-2-Practica-1-1)
+* [L3: HTML](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-3-Practica-1-2) 
 <!-- 
-* [L3: HTML](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-3-Practica-1-2) 
 * [L4: CSS](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-4-Practica-1-3) -->
 
 
