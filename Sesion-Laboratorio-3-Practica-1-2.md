@@ -1,7 +1,7 @@
 # Sesión Laboratorio 3: Práctica 1-2
 
 * **Tiempo**: 2h
-* **Fecha**: Jueves,  8 de Febrero de 2023
+* **Fecha**: Jueves,  12 de Febrero de 2026
 * **Objetivos de la sesión**:
   * Practicar con el manejo de encabezados (h1,h2...), párrafos (p), enlaces (a), Imágenes (img), listas (ol,ul,li) y secciones genéricas (div, span)
   * Crear la página de índice de prácticas al estilo MARIO utilizando la plantilla CV Responsive
