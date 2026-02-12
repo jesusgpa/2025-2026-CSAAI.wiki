@@ -98,7 +98,7 @@
 
 ### Curso 2025/2026
 
-* [2026 - 6 de Marzo: L3204 9:00 - 12:00 Parcial 1 ]  
+* [2026 - 5 de Marzo: L3204 9:00 - 12:00 Parcial 1 ]  
 <!-- 
 * [2025 - 19 de Mayo L3202 y L3203 9:00 - 12:00 : Parcial 2 ]
 * [2025 - 4 de Julio L3208 9:00 - 12:00 : Final. Conv. extraordinaria + Entrega de prácticas ] -->
