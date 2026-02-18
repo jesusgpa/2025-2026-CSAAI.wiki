@@ -312,7 +312,7 @@ De esta forma podemos trabajar en **paralelo** con el **VSCode** y el **navegado
 
 ## ¡A practicar!
 
-Para practicar con **CSS** haz desde cero los ejemplos mostrados en la [sesión 3 de teoría](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-3-CSS). Guárdalos en **ficheros independientes** y súbelos al **directorio P1/S3** de tus prácticas. 
+Para practicar con **CSS** haz desde cero los ejemplos mostrados en la [sesión 3 de teoría](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-3-CSS). Guárdalos en **ficheros independientes** y súbelos al **directorio P1/S3** de tus prácticas. 
 
 Comprueba su funcionamiento con la **previsualización** de VSCode y **súbelos** al repositorio
 
@@ -325,7 +325,7 @@ Ya tienes todos los ingredientes.
 
 ## Práctica recomendada
 
-- [ ] Haz los ejemplos de la [sesión 3 de teoría](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-3-CSS) en P1/S3
+- [ ] Haz los ejemplos de la [sesión 3 de teoría](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-3-CSS) en P1/S3
 - [ ] Súbelos al repo y compruébalos desde el ordenador y el teléfono móvil
 - [ ] Continua trabajando en tu práctica del CV
 
