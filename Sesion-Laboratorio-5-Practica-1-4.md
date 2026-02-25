@@ -23,11 +23,11 @@ En esta práctica vamos a construir un layout web básico desde cero con HTML y 
 
 Durante la sesión nos centraremos en tres ideas:
 
-Modelo de cajas: cómo influyen margin, padding, border y el tamaño real de los elementos.
+**Modelo de cajas**: cómo influyen margin, padding, border y el tamaño real de los elementos.
 
-Layout clásico: colocar una barra lateral y un contenido principal sin usar Flex ni JavaScript.
+**Layout clásico**: colocar una barra lateral y un contenido principal sin usar Flex ni JavaScript.
 
-Responsive: pasar de dos columnas a una sola columna y adaptar el menú para móvil.
+**Responsive**: pasar de dos columnas a una sola columna y adaptar el menú para móvil.
 
 Al final tendrás una base sólida para montar layouts sencillos y, sobre todo, para saber qué tocar cuando algo “no cuadra” en CSS.
 
