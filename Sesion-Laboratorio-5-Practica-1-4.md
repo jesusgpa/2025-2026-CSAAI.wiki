@@ -33,6 +33,10 @@ Al final tendrás una base sólida para montar layouts sencillos y, sobre todo, 
 
 ## Layout Básico
 
+En este apartado vamos a montar el layout base de la página: una cabecera, una zona principal con sidebar + contenido, y un footer. La idea no es “hacerlo bonito”, sino entender cómo se colocan las cajas y por qué a veces el footer se sube, una columna salta abajo o aparecen huecos raros. Vamos a trabajar con anchos, márgenes y padding, y dejaremos el diseño responsive para el siguiente paso.
+
+Este es el HTML mínimo del ejercicio. No tiene trucos: solo define la estructura y los elementos semánticos que luego vamos a estilizar con CSS (header, main, aside, article, footer). De momento no te preocupes por cómo se ve: el HTML solo pone “las piezas del LEGO”. En los siguientes apartados usaremos CSS para darles tamaño, separación y colocación en pantalla.
+
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -78,6 +82,16 @@ Al final tendrás una base sólida para montar layouts sencillos y, sobre todo, 
 
 </html>
 ```
+
+Ahora sí: vamos a darle forma al layout con CSS. Este fichero hace tres cosas principales:
+
+* Define unas reglas base para que las cajas se comporten de forma predecible (reset mínimo y box-sizing).
+
+* Estiliza las secciones para que se entiendan visualmente (padding, colores suaves, tamaños de texto).
+
+* Construye el layout: primero en escritorio (sidebar + contenido) y después lo adapta a móvil con una media query.
+
+Mientras lo leas, no te quedes solo con “qué propiedad hay”, fíjate en qué caja afecta y qué cambia cuando pasamos a móvil. Si algo no se ve como esperas, abre DevTools y comprueba qué regla está ganando.
 
 ```css
 /* Reset básico y box model */
