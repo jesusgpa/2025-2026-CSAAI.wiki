@@ -64,7 +64,7 @@
 </html>
 ```
 
-css```
+```css
 /* Reset básico y box model */
 * { box-sizing: border-box; }
 * { font: 400 16px/1.15 Arial; margin: 0; }
