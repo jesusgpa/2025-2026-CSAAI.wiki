@@ -161,8 +161,7 @@ footer {
 
 ## Conclusiones
 
-
-**NOTA**: Aprende bien las estructuras básicas y como funcionan para poder innovar. 
+Aprende bien las estructuras básicas y como funcionan para poder innovar. 
 
 # Autor
 
