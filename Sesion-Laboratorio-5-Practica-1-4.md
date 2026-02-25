@@ -1,4 +1,4 @@
-# Sesión Laboratorio 4: Práctica 1-3
+# Sesión Laboratorio 5: Práctica 1-4
 
 * **Tiempo**: 2h
 * **Fecha**: Jueves, 26 de Febrero de 2026
