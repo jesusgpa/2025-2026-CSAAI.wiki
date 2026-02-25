@@ -243,6 +243,16 @@ Si mueves la media query arriba del archivo, luego reglas posteriores pueden pis
 
 ## 5 Mini Retos
 
+* Cambia el breakpoint a 900px. ¿Cuándo te parece “más natural” que se apile?
+
+* Haz que el menú tenga más “tacto” en móvil (más padding).
+
+* Pon separación entre sidebar y article sin romper el 30/70.
+
+* Añade un estado “activo” al enlace “Inicio”.
+
+* Quita min-width: 260px y mira qué pasa: ¿por qué se aplasta?
+
 ## Conclusiones
 
 Aprende bien las estructuras básicas y como funcionan para poder innovar. 
