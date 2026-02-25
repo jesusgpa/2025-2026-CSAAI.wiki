@@ -8,6 +8,7 @@
 
 ## Contenido
 
+* [Introducción](#introduccion)
 * [Layout básico](#layout-basico)  
 * [Take away](#take-away)  
 * [5 Mini Retos](#5-mini-retos)
@@ -15,6 +16,20 @@
 * [Autores](#autores)
 * [Licencia](#licencia)
 * [Enlaces](#enlaces)
+
+## Introducción
+
+En esta práctica vamos a construir un layout web básico desde cero con HTML y CSS, con un objetivo muy concreto: que entiendas cómo se colocan las cajas en pantalla y cómo se adaptan cuando cambia el tamaño del dispositivo. Trabajaremos con una estructura típica (header, menú, sidebar, contenido y footer) y la haremos responsive usando media queries.
+
+Durante la sesión nos centraremos en tres ideas:
+
+Modelo de cajas: cómo influyen margin, padding, border y el tamaño real de los elementos.
+
+Layout clásico: colocar una barra lateral y un contenido principal sin usar Flex ni JavaScript.
+
+Responsive: pasar de dos columnas a una sola columna y adaptar el menú para móvil.
+
+Al final tendrás una base sólida para montar layouts sencillos y, sobre todo, para saber qué tocar cuando algo “no cuadra” en CSS.
 
 ## Layout Básico
 
