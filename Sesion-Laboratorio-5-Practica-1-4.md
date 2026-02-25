@@ -186,6 +186,61 @@ footer {
 ```
 ## Take Away
 
+### 1) El CSS se aplica o no se aplica
+
+Revisa el <link rel="stylesheet" href="layout-02.css">. Si el nombre o la ruta fallan, todo lo demás da igual. 
+
+
+### 2) “Esta web no explota” gracias a box-sizing
+
+* { box-sizing: border-box; } evita que el padding sume ancho extra y te rompa el 30% / 70%. 
+
+### 3) Reset mínimo: por qué quitamos márgenes por defecto
+
+* { … margin: 0; } elimina los márgenes que los navegadores meten a body, h1, h2, etc. 
+
+Si no lo quitas, te salen huecos que no sabes de dónde vienen.
+
+### 4) Estructura clara: header/main/footer con el mismo ancho
+
+header, footer, main { max-width: 1000px; margin: 80px auto; } centra el bloque y limita el ancho. 
+
+“auto en horizontal = centrar”.
+
+### 5) Menú sin flex: inline-block en escritorio
+
+.menu a { display: inline-block; … } pone los enlaces en fila, pero siguen siendo “cajas” (aceptan padding, borde, etc.). 
+
+### 6) Layout de 2 columnas sin flex: float
+
+aside { float: left; width: 30%; } y article { float: left; width: 70%; }. 
+
+Idea clave: float saca el elemento del flujo normal. Por eso luego pasa “la cosa rara del footer”.
+
+### 7) El “bug clásico”: contenedor sin altura por floats
+
+main::after { clear: both; } es el “recoge-floats”. Sin esto, el footer podría subir y colocarse donde no toca. 
+
+### 8) Min-height para ver el layout sin contenido real
+
+min-height: 500px en aside/article te deja ver cajas grandes aunque estén vacías. 
+
+Esto es solo para practicar; en un proyecto real lo normal es que el contenido dé la altura (Lorem).
+
+### 9) Responsive: qué cambia de verdad en móvil
+
+En @media (max-width: 800px) pasan 2 cosas importantes: 
+
+Se quita el float (float: none) y pasan a width: 100% → se apila el layout.
+
+El menú pasa a vertical con display: block.
+
+### 10) Cosas fáciles de romper (para que aprendan a depurar)
+
+Si añades márgenes horizontales a aside o article, pueden superar el 100% y una columna baja abajo.
+
+Si mueves la media query arriba del archivo, luego reglas posteriores pueden pisarla.
+
 ## 5 Mini Retos
 
 ## Conclusiones
