@@ -203,10 +203,7 @@ Si el nombre o la ruta fallan, todo lo demás da igual.
 ```
 
 evita que el padding sume ancho extra y te rompa el 30% / 70%. 
-
-
 3) Reset mínimo: por qué quitamos márgenes por defecto
-
 ```css
 * { … margin: 0; } 
 ```
