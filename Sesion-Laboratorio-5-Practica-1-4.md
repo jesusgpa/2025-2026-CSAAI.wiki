@@ -190,35 +190,47 @@ footer {
 
 Revisa el enlace:
 
-´´´html
+```html
  <link rel="stylesheet" href="layout-02.css">. 
-´´´
+```
 Si el nombre o la ruta fallan, todo lo demás da igual. 
 
 
 ### 2) “Esta web no explota” gracias a box-sizing
 
-´´´css
+```css
 * { box-sizing: border-box; } 
-´´´
+```
 
 evita que el padding sume ancho extra y te rompa el 30% / 70%. 
 
 ### 3) Reset mínimo: por qué quitamos márgenes por defecto
 
-* { … margin: 0; } elimina los márgenes que los navegadores meten a body, h1, h2, etc. 
+```css
+* { … margin: 0; } 
+```
+
+elimina los márgenes que los navegadores meten a body, h1, h2, etc. 
 
 Si no lo quitas, te salen huecos que no sabes de dónde vienen.
 
 ### 4) Estructura clara: header/main/footer con el mismo ancho
 
-header, footer, main { max-width: 1000px; margin: 80px auto; } centra el bloque y limita el ancho. 
+```css
+header, footer, main { max-width: 1000px; margin: 80px auto; } 
+```
+
+centra el bloque y limita el ancho. 
 
 “auto en horizontal = centrar”.
 
 ### 5) Menú sin flex: inline-block en escritorio
 
-.menu a { display: inline-block; … } pone los enlaces en fila, pero siguen siendo “cajas” (aceptan padding, borde, etc.). 
+```css
+.menu a { display: inline-block; … } 
+```
+
+pone los enlaces en fila, pero siguen siendo “cajas” (aceptan padding, borde, etc.). 
 
 ### 6) Layout de 2 columnas sin flex: float
 
