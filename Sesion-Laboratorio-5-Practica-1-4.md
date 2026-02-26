@@ -204,6 +204,7 @@ Si el nombre o la ruta fallan, todo lo demás da igual.
 
 evita que el padding sume ancho extra y te rompa el 30% / 70%. 
 
+
 ### 3) Reset mínimo: por qué quitamos márgenes por defecto
 
 ```css
@@ -234,23 +235,44 @@ pone los enlaces en fila, pero siguen siendo “cajas” (aceptan padding, borde
 
 ### 6) Layout de 2 columnas sin flex: float
 
-aside { float: left; width: 30%; } y article { float: left; width: 70%; }. 
+```css
+aside { float: left; width: 30%; }
+```
+y 
+
+```css
+article { float: left; width: 70%; }. 
+```
 
 Idea clave: float saca el elemento del flujo normal. Por eso luego pasa “la cosa rara del footer”.
 
 ### 7) El “bug clásico”: contenedor sin altura por floats
 
-main::after { clear: both; } es el “recoge-floats”. Sin esto, el footer podría subir y colocarse donde no toca. 
+```css
+main::after { clear: both; } 
+```
+
+es el “recoge-floats”. Sin esto, el footer podría subir y colocarse donde no toca. 
 
 ### 8) Min-height para ver el layout sin contenido real
 
-min-height: 500px en aside/article te deja ver cajas grandes aunque estén vacías. 
+```css
+min-height: 500px 
+```
+
+en aside/article te deja ver cajas grandes aunque estén vacías. 
 
 Esto es solo para practicar; en un proyecto real lo normal es que el contenido dé la altura (Lorem).
 
 ### 9) Responsive: qué cambia de verdad en móvil
 
-En @media (max-width: 800px) pasan 2 cosas importantes: 
+En 
+
+```css
+@media (max-width: 800px) 
+```
+
+pasan 2 cosas importantes: 
 
 Se quita el float (float: none) y pasan a width: 100% → se apila el layout.
 
