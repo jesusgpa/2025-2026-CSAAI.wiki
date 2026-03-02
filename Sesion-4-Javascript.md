@@ -1,7 +1,7 @@
 # Sesión 4: Javascript
 
 * **Tiempo**: 2h (50 + 50 min)
-* **Fecha**: Martes 25 de Febrero de 2025 
+* **Fecha**: Martes 03 de Marzo de 2026 
 * **Objetivos de la sesión**:
   * Introducción al lenguaje Javascript
   * Acceso a los elementos HTML
