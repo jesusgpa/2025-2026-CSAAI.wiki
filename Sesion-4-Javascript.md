@@ -765,6 +765,8 @@ Al hacer una **recarga** de la página aparece el **texto original**
 
 ![](https://github.com/myTeachingURJC/2020-2021-CSAAI/raw/main/S04/Images/js-12.gif)
 
+# ¡WooClap Time!
+
 # Para aprender más...
 
 * [Los apuntes de Majo](https://losapuntesdemajo.now.sh/). Tiene apuntes sobre Javascript
