@@ -33,15 +33,15 @@
 * [L4: CSS](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-4-Practica-1-3)
 * [L5: Layout Básico](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-5-Practica-1-4)
 
-## Práctica 2
-<!-- ## Práctica 2: ¡Boom! -->
+<!-- ## Práctica 2 -->
+## Práctica 2: ¡Boom!
 
 <!-- * [L5: Probando Javascript](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-5-Practica-2-1) 
 * [L6: Una calculadora simple](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-6-Practica-2-2)  
 * [L7: Tips & Code Snippets](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-7-Practica-2-3) -->
 
-## Práctica 3
-<!-- ## Práctica 3: Invasión Alienígena -->
+<!-- ## Práctica 3 -->
+## Práctica 3: Invasión Alienígena
 
 <!--
 ## Práctica 3: Tiro parabólico
