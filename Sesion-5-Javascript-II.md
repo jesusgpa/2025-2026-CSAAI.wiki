@@ -1,7 +1,7 @@
 # Sesión 5: Javascript II
 
 * **Tiempo**: 2h (50 + 50 min)
-* **Fecha**: Martes 04 de Marzo de 2025 
+* **Fecha**: Martes 10 de Marzo de 2026 
 * **Objetivos de la sesión**:
   * Seguimos aprendiendo conceptos básicos de Javascript, que nos permitan hacer las prácticas
   * Manejando variables
