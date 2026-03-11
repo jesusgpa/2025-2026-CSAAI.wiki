@@ -1,7 +1,7 @@
 # Sesión Laboratorio 5: Práctica 2-1
 
 * **Tiempo**: 2h
-* **Fecha**: Jueves 27 de Febrero de 2025
+* **Fecha**: Jueves 12 de Marzo de 2026
 * **Objetivos de la sesión**:
   * Enunciado de la práctica 2
   * Toma de contacto con Javascript
@@ -77,7 +77,7 @@ Algunas propuestas de mejora son:
 
 La **consola del navegador** nos permite **ver el contenido** de todos los **elementos** creados y **modificar** sus valores. 
 
-Vamos a probar el [Ejemplo 5 de la sesión S4](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-4-Javascript#ejemplo-5-leyendo-un-p%C3%A1rrafo)
+Vamos a probar el [Ejemplo 5 de la sesión S4](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-4-Javascript#ejemplo-5-leyendo-un-p%C3%A1rrafo)
 
 Abrimos la consola del navegador (Ctrl-Shift-K) y tecleamos `test`
 
@@ -216,7 +216,7 @@ En esta **animación** se muestra el proceso completo:
 
 ## ¡A practicar!
 
-Para practicar con **Javascript** haz desde cero los ejemplos mostrados en la [sesión 4 de teoría](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-4-Javascript). 
+Para practicar con **Javascript** haz desde cero los ejemplos mostrados en la [sesión 4 de teoría](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-4-Javascript). 
 
 Guárdalos en **ficheros independientes** y sitúalos en el **directorio P2/S4** de tus prácticas. 
 
@@ -653,7 +653,7 @@ En comparación con otros métodos de diseño de rejillas, Flexbox tiende a requ
 
 ## Ejercicios recomendados
 
-- [ ] Haz los ejemplos de la [sesión 4 de teoría](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-4-Javascript) en P2/S4
+- [ ] Haz los ejemplos de la [sesión 4 de teoría](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-4-Javascript) en P2/S4
 - [ ] Súbelos al repo y compruébalos desde el ordenador y el teléfono móvil
 - [ ] Haz el ejemplo 10
 - [ ] Haz los ejercicios del 1 al 4 propuestos en la práctica
