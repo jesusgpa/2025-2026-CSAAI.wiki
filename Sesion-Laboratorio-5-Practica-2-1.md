@@ -442,7 +442,7 @@ h2 {
 }
 ```
 
-Flexbox (Flexible Box Layout) es un modelo de diseño en CSS que permite a los elementos dentro de un contenedor distribuirse dinámicamente según el espacio disponible y las reglas de alineación y orden especificadas. 
+**Flexbox** (Flexible Box Layout) es un modelo de diseño en CSS que permite a los elementos dentro de un contenedor distribuirse dinámicamente según el espacio disponible y las reglas de alineación y orden especificadas. 
 
 Flexbox se utiliza principalmente para crear diseños de página web más flexibles y adaptables, especialmente en lo que respecta a las disposiciones de elementos en una sola dimensión (fila o columna).
 
