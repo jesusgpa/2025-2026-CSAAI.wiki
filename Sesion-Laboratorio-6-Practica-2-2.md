@@ -1,7 +1,7 @@
 # Sesión Laboratorio 6: Práctica 2-2
 
 * **Tiempo**: 2h
-* **Fecha**: Jueves 13 de Marzo de 2025
+* **Fecha**: Jueves 18 de Marzo de 2026
 * **Objetivos de la sesión**:
   * Practicar con ejemplos
   * Implementar una calculadora básica
@@ -590,7 +590,7 @@ Te propongo como **reto** que uses el **estilo** para que tu **calculadora sea u
 
 ## Práctica recomendada
 
-- [ ] Haz los ejemplos del 1 al 9 de la sesión de Teoría: [S5: Javascript II](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-5-Javascript-II). Súbelos al repo en P2/S5
+- [ ] Haz los ejemplos del 1 al 9 de la sesión de Teoría: [S5: Javascript II](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-5-Javascript-II). Súbelos al repo en P2/S5
 - [ ] Haz los ejemplos mostrados en esta sesión del laboratorio. Súbelos al repo  en P2/L6
 <!-- - [ ] Asimila toda la información y piensa sobre tu calculadora. Impleméntala 
 
