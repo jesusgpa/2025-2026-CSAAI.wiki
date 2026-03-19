@@ -1,7 +1,7 @@
 # Sesión Laboratorio 6: Práctica 2-2
 
 * **Tiempo**: 2h
-* **Fecha**: Jueves 18 de Marzo de 2026
+* **Fecha**: Jueves 19 de Marzo de 2026
 * **Objetivos de la sesión**:
   * Practicar con ejemplos
   * Implementar una calculadora básica
