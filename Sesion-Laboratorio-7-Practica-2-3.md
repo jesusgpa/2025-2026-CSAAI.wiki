@@ -1,13 +1,15 @@
 # Sesión Laboratorio 7: Práctica 2-3
 
 * **Tiempo**: 2h
-* **Fecha**: Jueves 20 de Marzo de 2024
+* **Fecha**: Jueves 26 de Marzo de 2026
 * **Objetivos de la sesión**:
   * Trabajar en la práctica 2
 
 ## A practicar
 
-Aprovecha para avanzar con la práctica 2 (BOOM) todo lo que puedas.
+<!-- Aprovecha para avanzar con la práctica 2 (BOOM) todo lo que puedas. -->
+
+Aprovecha para avanzar con las prácticas todo lo que puedas.
 
 ## Función que nos devuelve un número aleatorio
 
