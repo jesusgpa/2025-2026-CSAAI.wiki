@@ -3,13 +3,13 @@
 * **Tiempo**: 2h
 * **Fecha**: Jueves 26 de Marzo de 2026
 * **Objetivos de la sesión**:
-  * Trabajar en la práctica 2
+  * Trabajar en las prácticas
 
 ## A practicar
 
 <!-- Aprovecha para avanzar con la práctica 2 (BOOM) todo lo que puedas. -->
 
-Aprovecha para avanzar con las prácticas todo lo que puedas.
+Aprovecha para avanzar con las prácticas.
 
 ## Función que nos devuelve un número aleatorio
 
