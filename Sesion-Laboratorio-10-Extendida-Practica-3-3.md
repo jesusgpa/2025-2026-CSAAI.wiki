@@ -1,9 +1,9 @@
 # Sesión Laboratorio 10 Extendida: Práctica 3-3
 
 * **Tiempo**: 2h
-* **Fecha**: Jueves, 10 de Abril de 2025
+* **Fecha**: Jueves, 9 de Abril de 2026
 * **Objetivos de la sesión**:
-  * Añadir la destrucción de ladrillos
+  * Como gestionar a Toxic Final Boss
 
 ## Contenido
 
