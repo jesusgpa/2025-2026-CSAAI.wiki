@@ -38,15 +38,18 @@
 
 * [L5: Probando Javascript](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-5-Practica-2-1) 
 * [L6: Una calculadora simple](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-6-Practica-2-2)  
-* [L7: Tips & Code Snippets](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-7-Practica-2-3)
+
 
 <!-- ## Práctica 3 -->
 ## Práctica 3: Invasión Alienígena
+
+* [L7: Tips & Code Snippets](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-7-Practica-2-3)
 
 <!--
 ## Práctica 3: Tiro parabólico
 
 * [L8: Mis primeras animaciones](https://github.com/jesusgpa/2023-2024-CSAAI/wiki/Sesion-Laboratorio-8-Practica-3-1)
+* [L9: The Last Boss](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-10-Extendida-Practica-3-3)
 -->
 
 <!-- * [L9: La receta para empezar](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-9-Practica-3-2) 
