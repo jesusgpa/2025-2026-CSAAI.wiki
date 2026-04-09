@@ -85,6 +85,8 @@ const hitSounds = [
     new Audio("sound/hit.mp3"),
     new Audio("sound/hit.mp3")
 ];
+let hitIndex = 0;
+
 const victorySound = new Audio("sound/victory.mp3");
 
 const player = {
