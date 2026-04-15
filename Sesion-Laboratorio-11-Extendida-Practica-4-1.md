@@ -108,6 +108,19 @@ La idea es centrarnos en el flujo de la mejora, no en el aspecto visual completo
 </html>
 ```
 
+### Elementos principales
+
+En este documento aparecen varios elementos importantes:
+
+* `word`, donde mostraremos la palabra actual de la ronda
+* `state`, para indicar si el juego está en espera, preparando, jugando o terminado
+* `recordAudio`, que activa o no la grabación
+* `startBtn`, `stopBtn` y `replayBtn`, para controlar la partida
+* `log`, donde iremos mostrando eventos importantes
+* `player`, que permitirá reproducir el audio grabado al terminar
+
+Con esto ya tenemos una base suficiente para empezar a trabajar la mejora.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
