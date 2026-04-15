@@ -430,6 +430,81 @@ function cleanupAudioUrl() {
 
 Estas funciones no hacen nada espectacular, pero ayudan bastante a mantener el resto del código más limpio y más fácil de entender.
 
+## Empezar a grabar
+
+La grabación solo debe comenzar si el jugador ha activado el modo VAR. Además, antes de intentar usar el micrófono, conviene comprobar que el navegador permite acceder a él y que la API MediaRecorder está disponible.
+
+Si todo va bien, pediremos permiso al usuario, prepararemos la grabación y empezaremos a guardar fragmentos de audio.
+
+```js
+async function startRecording() {
+  if (!recordAudioEl.checked) return;
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    addLog("El navegador no permite acceder al micrófono.");
+    return;
+  }
+
+  if (typeof MediaRecorder === "undefined") {
+    addLog("MediaRecorder no está disponible en este navegador.");
+    return;
+  }
+
+  try {
+    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    mediaRecorder = new MediaRecorder(mediaStream);
+
+    mediaRecorder.addEventListener("dataavailable", (event) => {
+      if (event.data && event.data.size > 0) {
+        audioChunks.push(event.data);
+      }
+    });
+
+    mediaRecorder.addEventListener("stop", () => {
+      cleanupAudioUrl();
+
+      const blob = new Blob(audioChunks, {
+        type: mediaRecorder.mimeType || "audio/webm"
+      });
+
+      currentAudioUrl = URL.createObjectURL(blob);
+      playerEl.src = currentAudioUrl;
+      replayBtn.disabled = false;
+
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((track) => track.stop());
+        mediaStream = null;
+      }
+
+      addLog("Grabación disponible para reproducción.");
+    });
+
+    mediaRecorder.start();
+    addLog("Modo VAR activado. Grabación iniciada.");
+  } catch (error) {
+    addLog("No se pudo acceder al micrófono: " + error.message);
+  }
+}
+```
+
+### Qué hace esta función
+
+* comprueba si el modo VAR está activado
+* verifica que el navegador permita acceder al micrófono
+* comprueba que `MediaRecorder` exista
+* solicita acceso al micrófono
+* crea el objeto `MediaRecorder`
+* guarda los fragmentos de audio en `audioChunks`
+* al detener la grabación, crea una URL temporal y la asigna al reproductor
+* activa el botón para reproducir el intento
+
+### Dos detalles importantes
+
+El primero es que la grabación no se analiza automáticamente. Aquí solo nos interesa ** capturar el audio y conservarlo para revisarlo después**.
+
+El segundo es que, cuando termina la grabación, liberamos el acceso al micrófono recorriendo las pistas del `mediaStream`. Esto evita dejar recursos abiertos sin necesidad.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
