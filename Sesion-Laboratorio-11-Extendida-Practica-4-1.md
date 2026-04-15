@@ -505,6 +505,69 @@ El primero es que la grabación no se analiza automáticamente. Aquí solo nos i
 
 El segundo es que, cuando termina la grabación, liberamos el acceso al micrófono recorriendo las pistas del `mediaStream`. Esto evita dejar recursos abiertos sin necesidad.
 
+## Detener la grabación
+
+Cuando la ronda termine, o si el jugador decide detener la partida manualmente, necesitaremos parar la grabación.
+
+En este caso no hace falta una función complicada. Basta con comprobar que existe un objeto `mediaRecorder` y que no está ya detenido.
+
+```js
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    mediaRecorder.stop();
+  }
+}
+```
+
+## Qué hace esta función
+
+* comprueba si `mediaRecorder` existe
+* verifica que la grabación siga activa
+* llama a `stop()` para finalizarla
+
+Al ejecutar `stop()`, se lanzará el evento `stop` que preparamos en la función `startRecording()`. Ahí será donde se construya el Blob, se genere la URL temporal y se habilite la reproducción del audio.
+
+De esta manera, la función `stopRecording()` solo se encarga de una cosa: **detener la grabación**.
+
+## Mostrar las palabras de la ronda
+
+Una vez preparada la interfaz y la grabación, necesitamos una función que muestre cada palabra en pantalla durante un tiempo determinado.
+
+La idea es sencilla:
+
+* mostrar la palabra actual
+* marcarla visualmente como activa
+* actualizar el estado
+* registrar el evento en el log
+* al terminar el tiempo de visualización, ocultarla
+
+```js
+function showWord(word) {
+  wordEl.textContent = word;
+  wordEl.classList.add("active");
+  setState("Mostrando palabra");
+  addLog("Aparece la palabra: " + word);
+
+  const hideTimer = setTimeout(() => {
+    wordEl.classList.remove("active");
+    wordEl.textContent = "·";
+    setState("Intervalo");
+  }, SHOW_MS);
+
+  timers.push(hideTimer);
+}
+```
+
+### Qué hace esta función
+
+* muestra la palabra recibida como argumento
+* añade la clase `active` para resaltarla visualmente
+* actualiza el estado de la partida
+* registra en el log la palabra mostrada
+* programa un temporizador para ocultarla después de `SHOW_MS`
+
+Con esto ya tenemos una pieza importante del flujo de la ronda.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
