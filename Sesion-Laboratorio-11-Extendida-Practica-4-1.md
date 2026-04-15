@@ -568,6 +568,96 @@ function showWord(word) {
 
 Con esto ya tenemos una pieza importante del flujo de la ronda.
 
+## Empezar la partida
+
+La función `startGame()` será la encargada de preparar la ronda, iniciar la grabación si el modo VAR está activo y recorrer la secuencia palabra a palabra.
+
+Antes de empezar, conviene dejar el juego en un estado limpio:
+
+* eliminar cualquier grabación anterior
+* vaciar el reproductor
+* desactivar el botón de reproducción
+* cancelar temporizadores antiguos
+* bloquear o desbloquear los controles necesarios
+
+Después mostraremos una pequeña cuenta atrás y, a continuación, iremos recorriendo la secuencia fija.
+
+```js
+async function startGame() {
+  cleanupAudioUrl();
+  playerEl.removeAttribute("src");
+  replayBtn.disabled = true;
+
+  clearTimers();
+  gameRunning = true;
+
+  startBtn.disabled = true;
+  stopBtn.disabled = false;
+  recordAudioEl.disabled = true;
+
+  setLog("Partida preparada.");
+  setState("Preparando");
+  wordEl.textContent = "3";
+
+  await startRecording();
+
+  const countdown2 = setTimeout(() => {
+    wordEl.textContent = "2";
+  }, 500);
+
+  const countdown1 = setTimeout(() => {
+    wordEl.textContent = "1";
+  }, 1000);
+
+  const goTimer = setTimeout(() => {
+    wordEl.textContent = "¡Ya!";
+    setState("Comenzando");
+  }, 1500);
+
+  timers.push(countdown2, countdown1, goTimer);
+
+  const startOffset = 2000;
+
+  ROUND_SEQUENCE.forEach((word, index) => {
+    const showAt = startOffset + index * (SHOW_MS + GAP_MS);
+
+    const timer = setTimeout(() => {
+      showWord(word);
+    }, showAt);
+
+    timers.push(timer);
+  });
+
+  const endAt = startOffset + ROUND_SEQUENCE.length * (SHOW_MS + GAP_MS) + 100;
+
+  const endTimer = setTimeout(() => {
+    endGame();
+  }, endAt);
+
+  timers.push(endTimer);
+}
+```
+
+### Qué hace esta función
+
+* limpia la grabación anterior y desactiva el replay
+* cancela posibles temporizadores de una ronda anterior
+* marca la partida como activa
+* actualiza el estado de los botones
+* muestra una cuenta atrás sencilla
+* inicia la grabación si el modo VAR está activado
+* recorre `ROUND_SEQUENCE` usando varios `setTimeout()`
+* programa el final de la ronda llamando a `endGame()`
+
+### Dos ideas importantes
+
+La primera es que no mostramos todas las palabras de golpe. En su lugar, programamos cuándo debe aparecer cada una utilizando un desplazamiento temporal basado en:
+
+el tiempo de visualización (`SHOW_MS`)
+el tiempo de pausa (`GAP_MS`)
+
+La segunda es que la cuenta atrás también forma parte del flujo del juego. No es obligatoria, pero ayuda a que el inicio de la ronda sea más claro para el jugador.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
