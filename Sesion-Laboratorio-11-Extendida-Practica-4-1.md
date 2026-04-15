@@ -658,6 +658,59 @@ el tiempo de pausa (`GAP_MS`)
 
 La segunda es que la cuenta atrás también forma parte del flujo del juego. No es obligatoria, pero ayuda a que el inicio de la ronda sea más claro para el jugador.
 
+## Terminar la partida
+
+Cuando la secuencia termina, necesitamos dejar el juego en un estado coherente. Eso significa:
+
+* marcar la partida como finalizada
+* cancelar temporizadores pendientes
+* detener la grabación si estaba activa
+* restaurar los botones
+* mostrar un mensaje final en pantalla
+* registrar el final de la ronda
+
+```js
+function endGame() {
+  gameRunning = false;
+  clearTimers();
+
+  wordEl.classList.remove("active");
+  wordEl.textContent = "Fin de la ronda";
+  setState("Partida terminada");
+
+  startBtn.disabled = false;
+  stopBtn.disabled = true;
+  recordAudioEl.disabled = false;
+
+  stopRecording();
+  addLog("Partida terminada.");
+}
+```
+
+### Qué hace esta función
+
+* cambia gameRunning a false
+* cancela todos los temporizadores guardados en timers
+* limpia el estado visual de la palabra actual
+* muestra un mensaje final
+* restaura los controles de la interfaz
+* detiene la grabación si estaba activa
+* añade una línea al registro
+
+### Por qué conviene hacerlo así
+
+Aunque la función es pequeña, aquí estamos cerrando bien el ciclo de la partida.
+
+Si no limpiamos temporizadores o no restauramos los botones, es fácil que el juego quede en un estado raro:
+
+* palabras que siguen apareciendo cuando ya no deberían
+* botones mal activados o desactivados
+* grabaciones que no terminan bien
+* interfaz incoherente
+
+Y eso da bastante guerra, sobre todo cuando el código empieza a crecer.
+
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
