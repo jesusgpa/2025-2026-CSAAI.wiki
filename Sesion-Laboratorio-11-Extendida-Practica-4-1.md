@@ -295,6 +295,66 @@ Aunque esta hoja de estilos es sencilla, ya aparecen varias decisiones útiles:
 
 No estamos buscando un acabado final, sino una interfaz lo bastante clara como para trabajar cómodamente con la lógica del modo VAR.
 
+## Una secuencia fija para la ronda
+
+Como en esta sesión vamos a centrarnos en el modo VAR, utilizaremos una secuencia fija de palabras.
+
+Esto simplifica bastante la lógica del juego y nos permite trabajar la grabación y la reproducción sin añadir complejidad extra. Más adelante, si lo deseamos, esta misma idea se podría adaptar para utilizar secuencias distintas o incluso generadas dinámicamente.
+
+Además de la secuencia, vamos a definir dos constantes que controlan el ritmo de la ronda:
+
+* cuánto tiempo se muestra cada palabra
+* cuánto dura la pausa entre una palabra y la siguiente
+
+`beat-the-word-var.js`
+
+```js
+const ROUND_SEQUENCE = [
+  "CAMA",
+  "CAMA",
+  "CAMA",
+  "CAMA",
+  "CASA",
+  "CASA",
+  "CASA",
+  "CASA"
+];
+
+const SHOW_MS = 700;
+const GAP_MS = 300;
+```
+
+### Qué representa cada constante
+
+* `ROUND_SEQUENCE` contiene el orden de palabras que aparecerán durante la ronda
+* `SHOW_MS` indica cuánto tiempo estará visible cada palabra
+* `GAP_MS` indica cuánto tiempo pasará entre una palabra y la siguiente
+
+Con estas tres constantes ya tenemos definida la base temporal de la partida.
+
+## Preparar las referencias del documento
+
+Antes de empezar a programar la lógica de la ronda, necesitamos guardar referencias a los elementos HTML con los que vamos a trabajar.
+
+```js
+const wordEl = document.getElementById("word");
+const stateEl = document.getElementById("state");
+const startBtn = document.getElementById("startBtn");
+const stopBtn = document.getElementById("stopBtn");
+const replayBtn = document.getElementById("replayBtn");
+const recordAudioEl = document.getElementById("recordAudio");
+const logEl = document.getElementById("log");
+const playerEl = document.getElementById("player");
+```
+
+### Elementos que vamos a utilizar
+
+* `wordEl`, para mostrar la palabra actual
+* `stateEl`, para indicar el estado de la partida
+* `startBtn`, `stopBtn` y `replayBtn`, para controlar la ronda
+* `recordAudioEl`, para activar o no el modo VAR
+* `logEl`, para mostrar el registro de eventos
+* `playerEl`, para reproducir el audio grabado
 
 # Autor
 
