@@ -501,7 +501,7 @@ async function startRecording() {
 
 ### Dos detalles importantes
 
-El primero es que la grabación no se analiza automáticamente. Aquí solo nos interesa ** capturar el audio y conservarlo para revisarlo después**.
+El primero es que la grabación no se analiza automáticamente. Aquí solo nos interesa **capturar el audio y conservarlo para revisarlo después**.
 
 El segundo es que, cuando termina la grabación, liberamos el acceso al micrófono recorriendo las pistas del `mediaStream`. Esto evita dejar recursos abiertos sin necesidad.
 
