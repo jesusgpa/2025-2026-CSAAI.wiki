@@ -356,6 +356,80 @@ const playerEl = document.getElementById("player");
 * `logEl`, para mostrar el registro de eventos
 * `playerEl`, para reproducir el audio grabado
 
+## Variables de estado
+
+Además de las constantes y de las referencias al documento, necesitamos algunas variables para guardar información sobre el estado actual de la partida y sobre la grabación de audio.
+
+```js
+let gameRunning = false;
+let timers = [];
+let currentAudioUrl = null;
+
+let mediaRecorder = null;
+let mediaStream = null;
+let audioChunks = [];
+```
+
+### Qué guarda cada variable
+
+* `gameRunning` indica si la partida está en marcha o no
+* `timers` almacenará los identificadores de los setTimeout() que utilicemos durante la ronda
+* `currentAudioUrl` guardará la URL temporal de la última grabación
+
+Y, para el modo VAR:
+
+* `mediaRecorder` será el objeto encargado de grabar el audio
+* `mediaStream` guardará el acceso al micrófono del navegador
+* `audioChunks` almacenará los fragmentos de audio capturados durante la ronda
+
+Estas variables nos permitirán controlar mejor el juego y evitar algunos problemas habituales, como dejar temporizadores activos cuando la partida ya ha terminado o acumular grabaciones antiguas sin querer.
+
+## Funciones auxiliares
+
+Antes de implementar la lógica principal de la partida, vamos a crear algunas funciones pequeñas para actualizar el estado, escribir en el registro y limpiar temporizadores o grabaciones anteriores.
+
+```js
+function setState(text) {
+  stateEl.textContent = text;
+}
+
+function setLog(text, append = false) {
+  if (append) {
+    logEl.innerHTML += "<br>" + text;
+  } else {
+    logEl.innerHTML = text;
+  }
+
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function addLog(text) {
+  setLog(text, true);
+}
+
+function clearTimers() {
+  timers.forEach((id) => clearTimeout(id));
+  timers = [];
+}
+
+function cleanupAudioUrl() {
+  if (currentAudioUrl) {
+    URL.revokeObjectURL(currentAudioUrl);
+    currentAudioUrl = null;
+  }
+}
+```
+
+### Qué hace cada función
+
+* `setState()` actualiza el texto que indica el estado actual de la partida
+* `setLog()` escribe contenido en el registro, sustituyendo lo anterior o añadiéndolo al final
+* `addLog()` simplifica el caso más habitual, que es añadir una nueva línea al registro
+* `clearTimers()` cancela todos los temporizadores activos
+* `cleanupAudioUrl()` libera la URL temporal de una grabación anterior para no acumular recursos innecesarios
+
+Estas funciones no hacen nada espectacular, pero ayudan bastante a mantener el resto del código más limpio y más fácil de entender.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
