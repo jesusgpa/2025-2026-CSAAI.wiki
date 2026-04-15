@@ -121,6 +121,20 @@ En este documento aparecen varios elementos importantes:
 
 Con esto ya tenemos una base suficiente para empezar a trabajar la mejora.
 
+## Un diseño sencillo para trabajar con claridad
+
+Como en esta sesión el objetivo principal es implementar el modo VAR, no necesitamos una interfaz muy compleja. Aun así, conviene dar al juego un aspecto claro y ordenado para que se distingan bien sus distintas partes.
+
+En esta hoja de estilos vamos a definir:
+
+* la estructura general de la página
+* la zona principal donde se mostrará la palabra actual
+* el panel lateral con los controles
+* el registro de eventos
+* el reproductor de audio
+
+`beat-the-word-var.css`
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
