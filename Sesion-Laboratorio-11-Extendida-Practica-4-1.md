@@ -283,6 +283,19 @@ audio {
 }
 ```
 
+## Algunas ideas importantes
+
+Aunque esta hoja de estilos es sencilla, ya aparecen varias decisiones útiles:
+
+* se utiliza grid para dividir la interfaz en dos zonas
+* `.stage` se usa como espacio principal para mostrar la palabra actual
+* `.panel` agrupa los controles y la revisión de la ronda
+* `.word.active` permite resaltar visualmente la palabra cuando está en pantalla
+* el diseño se adapta a pantallas más pequeñas con una media query
+
+No estamos buscando un acabado final, sino una interfaz lo bastante clara como para trabajar cómodamente con la lógica del modo VAR.
+
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
