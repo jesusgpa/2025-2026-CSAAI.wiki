@@ -744,6 +744,88 @@ lo más razonable es reutilizarla.
 
 Esto hace que el código sea más corto, más claro y más fácil de mantener.
 
+## Reproducir la grabación
+
+Si la ronda se ha grabado correctamente, al terminar tendremos una URL temporal asignada al reproductor de audio. Solo nos falta conectar el botón Reproducir grabación para que el jugador pueda escuchar su intento.
+
+```js
+replayBtn.addEventListener("click", () => {
+  if (playerEl.src) {
+    playerEl.currentTime = 0;
+    playerEl.play();
+  }
+});
+```
+
+### Qué hace este fragmento
+
+* escucha el clic sobre el botón `replayBtn`
+* comprueba que el reproductor tenga una fuente de audio asignada
+* reinicia la reproducción desde el principio
+* reproduce el audio grabado
+
+### Por qué reiniciamos `currentTime`
+
+Si no lo hiciéramos, y el usuario ya hubiera reproducido antes la grabación, el audio podría continuar desde el punto en el que se quedó.
+
+Al poner:
+
+```js
+playerEl.currentTime = 0;
+```
+
+nos aseguramos de que la reproducción comience siempre desde el principio.
+
+### Cuándo se activa este botón
+
+El botón `replayBtn` empieza desactivado. Solo se habilita cuando termina una grabación válida y se genera la URL temporal del audio.
+
+De esta forma evitamos que el usuario pulse el botón cuando todavía no hay nada que reproducir.
+
+## Conectar los controles y dejar la interfaz preparada
+
+Ya tenemos casi todas las piezas del programa. Solo nos falta conectar los botones con sus funciones y dejar la interfaz en un estado inicial coherente cuando se cargue la página.
+
+```js
+startBtn.addEventListener("click", startGame);
+
+stopBtn.addEventListener("click", () => {
+  addLog("Partida detenida manualmente.");
+  endGame();
+});
+
+replayBtn.addEventListener("click", () => {
+  if (playerEl.src) {
+    playerEl.currentTime = 0;
+    playerEl.play();
+  }
+});
+
+setState("En espera");
+setLog("Aquí aparecerán los eventos de la ronda.");
+```
+
+### Qué hace este bloque
+
+* conecta el botón `Empezar partida` con la función `startGame()`
+* conecta el botón `Detener` con la lógica de parada manual
+* conecta el botón `Reproducir grabación` con el reproductor de audio
+* inicializa el texto del estado
+* deja preparado el registro con un mensaje inicial
+
+### Por qué este paso también es importante
+
+Aunque parezca una parte menor, aquí estamos cerrando el montaje del programa.
+
+Si olvidamos conectar alguno de estos eventos o no inicializamos bien la interfaz, la página puede cargar con textos vacíos o con botones que no hacen nada. Y eso da una impresión estupenda, claro. La clásica demo muda.
+
+Con este bloque, la versión reducida de Beat The Word con modo VAR ya queda funcional:
+
+* la interfaz está preparada
+* la secuencia se reproduce
+* la grabación puede activarse
+* el audio se puede revisar al final
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
