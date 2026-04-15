@@ -789,11 +789,6 @@ Ya tenemos casi todas las piezas del programa. Solo nos falta conectar los boton
 ```js
 startBtn.addEventListener("click", startGame);
 
-stopBtn.addEventListener("click", () => {
-  addLog("Partida detenida manualmente.");
-  endGame();
-});
-
 replayBtn.addEventListener("click", () => {
   if (playerEl.src) {
     playerEl.currentTime = 0;
@@ -808,7 +803,6 @@ setLog("Aquí aparecerán los eventos de la ronda.");
 ### Qué hace este bloque
 
 * conecta el botón `Empezar partida` con la función `startGame()`
-* conecta el botón `Detener` con la lógica de parada manual
 * conecta el botón `Reproducir grabación` con el reproductor de audio
 * inicializa el texto del estado
 * deja preparado el registro con un mensaje inicial
@@ -825,6 +819,36 @@ Con este bloque, la versión reducida de Beat The Word con modo VAR ya queda fun
 * la secuencia se reproduce
 * la grabación puede activarse
 * el audio se puede revisar al final
+
+## Posibles mejoras
+
+La versión que hemos construido en esta sesión ya permite reproducir una secuencia de palabras, grabar el intento del jugador y revisar el audio al final de la ronda. A partir de aquí, se pueden plantear varias mejoras interesantes.
+
+Algunas opciones razonables son estas:
+
+* utilizar varias secuencias distintas y elegir una al empezar la partida
+* añadir una cuenta atrás más visible antes de comenzar
+* mostrar también en pantalla la secuencia completa al terminar
+* mejorar el registro de eventos con mensajes más claros
+* aplicar esta misma idea del modo VAR a una versión más completa del juego
+* estudiar más adelante cómo analizar automáticamente la voz del jugador
+
+Estas mejoras no son necesarias para esta sesión, pero pueden servir como punto de partida para seguir ampliando el proyecto.
+
+## Conclusiones
+
+En esta sesión hemos añadido una mejora concreta a Beat The Word: el modo VAR.
+
+Para hacerlo, hemos construido una versión reducida del juego y hemos trabajado varios elementos importantes:
+
+* una interfaz sencilla para controlar la ronda
+* una secuencia fija de palabras
+* el uso del micrófono desde el navegador
+* la grabación del audio con `MediaRecorder`
+* la reproducción del intento al final de la partida
+* la gestión básica del estado del juego
+
+Con esto ya tenemos una base funcional sobre la que se pueden plantear nuevas mejoras en el futuro.
 
 # Autor
 
