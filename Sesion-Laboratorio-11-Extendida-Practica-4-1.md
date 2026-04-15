@@ -710,6 +710,39 @@ Si no limpiamos temporizadores o no restauramos los botones, es fácil que el ju
 
 Y eso da bastante guerra, sobre todo cuando el código empieza a crecer.
 
+## Detener la partida manualmente
+
+Además de terminar la ronda cuando se completa toda la secuencia, también puede ser útil permitir que el jugador detenga la partida antes de tiempo.
+
+Para eso ya tenemos preparado el botón Detener. Su comportamiento será sencillo: registrar que la ronda se ha interrumpido y llamar a la misma función endGame() que usamos al terminar de forma normal.
+
+```js
+stopBtn.addEventListener("click", () => {
+  addLog("Partida detenida manualmente.");
+  endGame();
+});
+```
+
+### Qué hace este fragmento
+
+* escucha el clic sobre el botón `stopBtn`
+* añade una línea al registro indicando que la partida se ha detenido manualmente
+* reutiliza la función `endGame()` para cerrar la ronda
+
+### Por qué es buena idea reutilizar `endGame()`
+
+Aquí podríamos haber escrito otra función diferente solo para el botón de detener, pero no merece la pena.
+
+Como ya tenemos una función que:
+
+* limpia temporizadores
+* detiene la grabación
+* restaura botones
+* actualiza el estado visual
+
+lo más razonable es reutilizarla.
+
+Esto hace que el código sea más corto, más claro y más fácil de mantener.
 
 # Autor
 
