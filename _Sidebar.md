@@ -58,13 +58,14 @@
 * [L10 Extendida: The Last Boss](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-10-Extendida-Practica-3-3) -->
 
 
-## Práctica 4
+## Práctica 4: Beat The Word
 <!-- ## Práctica 4: The Memory Games -->
 
+* [L11: Modo VAR en Beat The Word](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-11-Extendida-Practica-4-1)
 <!-- * [L11: Memory](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-10-Practica-4-1)
 * [L12: The Memory, el juego](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-11-Practica-4-2) -->
 
-## Práctica 5
+## Práctica 5: Bot League
 <!-- ## Práctica 5: Simulando la red -->
 
 <!-- * [L12: Simulando la red](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-12-Practica-5-1)
