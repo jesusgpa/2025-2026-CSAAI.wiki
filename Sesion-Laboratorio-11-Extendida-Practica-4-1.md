@@ -27,7 +27,7 @@ En esta sesión de práctica, vamos a centrarnos en una mejora concreta que aña
 
 La idea es sencilla.
 
-Cuando el jugador active esta opción, la ronda se grabará utilizando el micrófono del navegador. Al terminar, podrá reproducir el audio y revisar su intento. No vamos a analizar automáticamente la voz ni a decidir si la respuesta es correcta, aunque sería muy interesante ...
+Cuando el jugador active esta opción, la ronda se grabará utilizando el micrófono del navegador. Al terminar, podrá reproducir el audio y revisar su intento. No vamos a analizar automáticamente la voz ni a decidir si la respuesta es correcta. Ese sería un paso más avanzado, pero hoy nos centraremos en construir la base del modo VAR.
 
 Esta mejora tiene varias ventajas:
 
