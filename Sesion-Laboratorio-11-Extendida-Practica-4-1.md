@@ -21,6 +21,22 @@
 * Licencia
 * Enlaces
 
+## Una jugada que merece revisión
+
+En esta sesión de práctica, vamos a centrarnos en una mejora concreta que añade valor al juego: el modo VAR.
+
+La idea es sencilla.
+
+Cuando el jugador active esta opción, la ronda se grabará utilizando el micrófono del navegador. Al terminar, podrá reproducir el audio y revisar su intento. No vamos a analizar automáticamente la voz ni a decidir si la respuesta es correcta, aunque sería muy interesante ...
+
+Esta mejora tiene varias ventajas:
+
+* añade una funcionalidad nueva de verdad
+* obliga a trabajar flujo, estado y permisos
+* permite revisar una ronda después de jugarla
+
+Vamos a construir una versión reducida, centrada en esta mejora.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
