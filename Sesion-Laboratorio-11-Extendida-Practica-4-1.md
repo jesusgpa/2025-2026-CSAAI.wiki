@@ -2,11 +2,12 @@
 
 * **Tiempo**: 2h
 * **Fecha**: Jueves, 16 de Abril de 2026
-  * **Objetivos de la sesión**:
-  * Añadir un modo VAR a Beat The Word
-  * Grabar el intento del jugador utilizando el micrófono del navegador
-* Reproducir la grabación al terminar la ronda
-* Trabajar una mejora útil sin rehacer la práctica completa
+
+**Objetivos de la sesión**:
+  - Añadir un modo VAR a Beat The Word
+  - Grabar el intento del jugador utilizando el micrófono del navegador
+  - Reproducir la grabación al terminar la ronda
+  - Trabajar una mejora útil sin rehacer la práctica completa
 
 ## Contenido
 
