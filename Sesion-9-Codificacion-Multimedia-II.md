@@ -1,7 +1,7 @@
 # Sesión 9: Codificación Multimedia II
 
 * **Tiempo**: 2h (50 + 50min)
-* **Fecha**: Martes 01 de Abril de 2025
+* **Fecha**: Martes 21 de Abril de 2026
 * **Objetivos de la sesión**:
   * Entender el proceso de codificación del Audio
   * Entender el proceso de codificación del Vídeo
