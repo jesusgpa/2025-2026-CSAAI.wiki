@@ -122,7 +122,7 @@ Se tiene una **señal de audio** de ancho de banda de **8Khz** que se **muestrea
 
 ## Cuantificación 
 
-A la **salida** del conversor analógico digital se obtienen **números en binarios**, con un **número fijo de bits**.
+A la **salida** del conversor analógico digital se obtienen **números binarios**, con un **número fijo de bits**.
 
 Esto hace que la **precisión** para medir el voltaje de cada muestra sea **finita** y que sólo se dispongan de **N niveles** para representar ese voltaje.
 
