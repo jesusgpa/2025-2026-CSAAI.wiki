@@ -154,13 +154,13 @@ El primer formato de **audio digital** fue el [PCM](https://es.wikipedia.org/wik
 * Frecuencia de muestreo: 8000 muestras por segundo
 * 8 bits por muestra (256 niveles)
 * Bitrate de 64Kbps
-* Paso de cuantización variable. En la **voz humana** hay más cantidad de amplitudes pequeñas que grandes. Se usan más bits para las amplitudes pequeñas
+* Paso de cuantificación variable. En la **voz humana** hay más cantidad de amplitudes pequeñas que grandes. Se usan más bits para las amplitudes pequeñas
   * [Ley A](https://es.wikipedia.org/wiki/Ley_A) (Europa)
   * [Ley Mu](https://es.wikipedia.org/wiki/Ley_Mu) (USA)
 
 El **primer formato** elegido por la **industria multimedia** fue una variante del PCM, el **LPCM**
 
-* Cuantificación Lineal
+* Cuantificación Lineal, los niveles son equidistantes, más simple y más fiel para audio multimedia como CD y DVD.
 * Primer formato elegido para la distribución multimedia
   * **CDs**: Muestreo a 44.1KHz con 16 bits por muestra
   * **DVDs**: Muestreo a 192KHz con 24 bits por muestra  
