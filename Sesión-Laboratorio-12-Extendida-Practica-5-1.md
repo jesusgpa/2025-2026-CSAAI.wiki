@@ -304,6 +304,36 @@ let animationId = null;
 * `yelis` almacenará el grupo de secuaces
 * `animationId` nos permitirá controlar la animación
 
+## Funciones auxiliares
+
+Antes de construir los personajes, vamos a crear algunas funciones pequeñas que usaremos varias veces.
+
+```js
+function setState(text) {
+  stateEl.textContent = text;
+}
+
+function random(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+function distance(x1, y1, x2, y2) {
+  return Math.hypot(x2 - x1, y2 - y1);
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+```
+
+### Qué hace cada función
+
+* `setState()` actualiza el texto del estado
+* `random()` devuelve un número aleatorio dentro de un rango
+* `distance()` calcula la distancia entre dos puntos
+* `clamp()` evita que un valor salga de unos límites
+
+Son funciones pequeñas, pero nos ahorran repetir lógica una y otra vez.
 
 # Autor
 
