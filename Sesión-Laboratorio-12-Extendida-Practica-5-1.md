@@ -1,4 +1,4 @@
-# Sesión Laboratorio 12 Extendida: Práctica 5-1
+
 
 * **Tiempo**: 2h
 * **Fecha**: Jueves, 23 de Abril de 2026
