@@ -335,6 +335,132 @@ function clamp(value, min, max) {
 
 Son funciones pequeñas, pero nos ahorran repetir lógica una y otra vez.
 
+## Dibujar el fondo del laboratorio
+
+Antes de dibujar personajes, conviene que el escenario tenga algo de vida.
+
+```js
+function drawBackground() {
+  ctx.fillStyle = "#161c28";
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+  ctx.fillStyle = "#1d2636";
+  for (let i = 0; i < WIDTH; i += 60) {
+    ctx.fillRect(i, HEIGHT - 80, 40, 80);
+  }
+
+  ctx.strokeStyle = "#263248";
+  ctx.lineWidth = 2;
+
+  for (let x = 0; x < WIDTH; x += 80) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, HEIGHT);
+    ctx.stroke();
+  }
+
+  for (let y = 0; y < HEIGHT; y += 80) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(WIDTH, y);
+    ctx.stroke();
+  }
+}
+```
+
+### Qué conseguimos con este paso
+
+No estamos haciendo un laboratorio espectacular, pero sí un fondo suficiente para que el canvas no parezca un solar recién asfaltado.
+
+## Crear la gema
+
+La gema será el objetivo común de todos los personajes.
+
+```js
+function createGem() {
+  gem = {
+    x: random(120, WIDTH - 120),
+    y: random(100, HEIGHT - 120),
+    radius: 18
+  };
+}
+```
+
+Y su dibujo:
+
+```js
+function drawGem() {
+  ctx.save();
+  ctx.translate(gem.x, gem.y);
+
+  ctx.fillStyle = "#b05cff";
+  ctx.beginPath();
+  ctx.moveTo(0, -22);
+  ctx.lineTo(16, 0);
+  ctx.lineTo(0, 22);
+  ctx.lineTo(-16, 0);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = "#f3ddff";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.restore();
+}
+```
+
+### Qué hace este bloque
+
+* coloca la gema en una posición aleatoria
+* la representa como una figura sencilla
+* la convierte en el objetivo visible de la escena
+
+## Crear una base común para los personajes
+
+Ahora vamos con lo importante.
+
+Brut y los Yelis comparten varias cosas:
+
+* posición
+* velocidad
+* tamaño
+* color
+* capacidad de moverse hacia un objetivo
+
+Por eso vamos a crear una clase base.
+
+```js
+class Character {
+  constructor(x, y, radius, speed) {
+    this.x = x;
+    this.y = y;
+    this.radius = radius;
+    this.speed = speed;
+  }
+
+  moveTowards(targetX, targetY, factor = 1) {
+    const dx = targetX - this.x;
+    const dy = targetY - this.y;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist > 0.001) {
+      this.x += (dx / dist) * this.speed * factor;
+      this.y += (dy / dist) * this.speed * factor;
+    }
+
+    this.x = clamp(this.x, this.radius, WIDTH - this.radius);
+    this.y = clamp(this.y, this.radius, HEIGHT - this.radius);
+  }
+}
+```
+
+### Por qué este paso es importante
+
+Aquí estamos construyendo la base reutilizable de la práctica.
+
+Si todos los personajes pueden moverse usando la misma lógica básica, luego solo tendremos que cambiar **las decisiones**, no reescribir el movimiento veinte veces.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
