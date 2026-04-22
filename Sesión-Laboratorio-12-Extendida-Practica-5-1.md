@@ -461,6 +461,50 @@ Aquí estamos construyendo la base reutilizable de la práctica.
 
 Si todos los personajes pueden moverse usando la misma lógica básica, luego solo tendremos que cambiar **las decisiones**, no reescribir el movimiento veinte veces.
 
+## Programar a Brut
+
+Brut será el líder del grupo. Su lógica será sencilla: avanzar hacia la gema.
+
+```js
+class Brut extends Character {
+  constructor(x, y) {
+    super(x, y, 24, 1.2);
+    this.name = "Brut";
+  }
+
+  update() {
+    this.moveTowards(gem.x, gem.y);
+  }
+
+  draw() {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+
+    ctx.fillStyle = "#111";
+    ctx.beginPath();
+    ctx.arc(0, -18, 16, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillRect(-14, -4, 28, 42);
+
+    ctx.strokeStyle = "#f1c27d";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(8, -20);
+    ctx.lineTo(28, -12);
+    ctx.stroke();
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "12px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("Brut", 0, -34);
+
+    ctx.restore();
+  }
+}
+```
+
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
