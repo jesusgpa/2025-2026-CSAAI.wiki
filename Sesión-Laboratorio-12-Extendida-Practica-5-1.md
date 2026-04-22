@@ -7,6 +7,30 @@
 
 ![Brut y los Yelis en busca de la gema mágica](https://github.com/jesusgpa/2025-2026-CSAAI/raw/main/L12E/Images/brut-y-los-yelis-en-busca-de-la-gema-magica.png)
 
+## Objetivos de la sesión:
+
+* Construir una pequeña escena animada con `canvas`
+* Crear varios personajes con comportamiento autónomo
+* Programar a **Brut** como líder del grupo
+* Programar varios **Yelis** con personalidades distintas
+* Hacer que los personajes reaccionen a la posición de una gema
+* Trabajar una base reutilizable para crear bots con lógica propia
+
+## Contenido
+
+* Una misión sencilla para trabajar bots
+* Preparar la interfaz y el `canvas`
+* Dibujar a Brut, a los Yelis y a la gema
+* Mover personajes sobre el escenario
+* Hacer que Brut busque la gema
+* Dar personalidad a los Yelis
+* Mejoras opcionales
+* Conclusiones
+* Autor
+* Créditos
+* Licencia
+* Enlaces
+
 
 # Autor
 
