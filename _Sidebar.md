@@ -66,6 +66,9 @@
 * [L12: The Memory, el juego](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-11-Practica-4-2) -->
 
 ## Práctica 5: Bot League
+
+* [L12: Brut y los Yelis en busca de la gema mágica](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesi%C3%B3n-Laboratorio-12-Extendida-Practica-5-1)
+
 <!-- ## Práctica 5: Simulando la red -->
 
 <!-- * [L12: Simulando la red](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-12-Practica-5-1)
