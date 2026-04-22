@@ -619,13 +619,191 @@ class Yeli extends Character {
 
 Aquí está el corazón de la práctica: **mismo tipo de personaje, reglas distintas**.
 
+## Crear la escena inicial
+
+Ahora necesitamos una función para colocar a Brut, a los Yelis y a la gema al empezar.
+
+```js
+function setupScene() {
+  createGem();
+
+  brut = new Brut(120, HEIGHT / 2);
+
+  yelis = [
+    new Yeli(70, HEIGHT / 2 - 40, "follower"),
+    new Yeli(90, HEIGHT / 2 + 30, "runner"),
+    new Yeli(60, HEIGHT / 2 + 80, "wanderer")
+  ];
+
+  setState("Brut y los Yelis buscan la gema");
+}
+```
+
+### Qué conseguimos aquí
+
+Dejamos la escena lista con una composición simple y controlada, ideal para empezar a probar el comportamiento.
+
+
+## Detectar cuándo alguien alcanza la gema
+
+La práctica gana mucho si detectamos el momento en que alguien llega al objetivo.
+
+```js
+function checkGemFound() {
+  const brutClose = distance(brut.x, brut.y, gem.x, gem.y) < brut.radius + gem.radius;
+
+  if (brutClose) {
+    setState("Brut ha encontrado la gema");
+    return true;
+  }
+
+  for (const yeli of yelis) {
+    const yeliClose = distance(yeli.x, yeli.y, gem.x, gem.y) < yeli.radius + gem.radius;
+
+    if (yeliClose) {
+      setState(`Un Yeli (${yeli.role}) ha encontrado la gema`);
+      return true;
+    }
+  }
+
+  return false;
+}
+```
+
+### Por qué este paso también es importante
+
+Hasta aquí, los personajes se mueven. Pero una simulación mejora mucho cuando **pasa algo**.
+
+Detectar la llegada a la gema permite:
+
+* mostrar un resultado visible
+* dar sentido al movimiento
+* preparar ampliaciones para después
+
+## Construir el bucle principal
+
+Ya tenemos casi todas las piezas. Ahora toca montar la animación.
+
+```js
+function update() {
+  brut.update();
+  yelis.forEach((yeli) => yeli.update());
+}
+
+function draw() {
+  drawBackground();
+  drawGem();
+  brut.draw();
+  yelis.forEach((yeli) => yeli.draw());
+}
+
+function loop() {
+  update();
+  draw();
+
+  checkGemFound();
+
+  animationId = requestAnimationFrame(loop);
+}
+```
+
+### Qué hace este bloque
+
+* actualiza a todos los personajes
+* dibuja la escena completa
+* comprueba si alguien ha encontrado la gema
+* solicita el siguiente frame
+
+Con esto ya tenemos la simulación viva.
+
+## Conectar los controles y dejar la interfaz preparada
+
+Solo nos falta conectar los botones y arrancar el programa.
+
+```js
+function resetScene() {
+  cancelAnimationFrame(animationId);
+  setupScene();
+  loop();
+}
+
+relocateBtn.addEventListener("click", () => {
+  createGem();
+  setState("La gema ha cambiado de sitio");
+});
+
+resetBtn.addEventListener("click", resetScene);
+
+setupScene();
+loop();
+```
+
+### Qué hace este bloque
+
+* conecta el botón **Mover gema** con la creación de una nueva gema
+* conecta el botón **Reiniciar** con el reinicio completo de la escena
+* prepara el estado inicial
+* pone en marcha la animación
+
+Y con esto, la versión guiada de la práctica ya queda funcional:
+
+* hay un `canvas`
+* hay personajes
+* hay un objetivo
+* hay comportamientos distintos
+* la escena se anima en tiempo real
+
+## Qué hemos construido en esta primera hora
+
+En esta parte guiada hemos construido una base bastante útil:
+
+* una interfaz sencilla
+* un escenario en `canvas`
+* una gema como objetivo
+* una clase base para personajes
+* un líder
+* varios bots con personalidad
+* detección del objetivo
+* un bucle de animación funcional
+
+## Posibles mejoras
+
+La versión que hemos construido en esta sesión ya permite trabajar una base real de comportamiento autónomo. A partir de aquí, se pueden plantear varias mejoras interesantes.
+
+Algunas opciones razonables son estas:
+
+* añadir más Yelis con nuevas personalidades
+* hacer que Brut espere a su grupo si se separa demasiado
+* mostrar el estado actual de cada personaje
+* recolocar automáticamente la gema cuando alguien la encuentre
+* añadir obstáculos simples
+* dar a los Yelis pequeños cambios visuales
+* hacer que uno de los Yelis proteja a Brut en lugar de ir a por la gema
+
+Estas mejoras no son necesarias para la primera parte de la clase, pero son perfectas para el tiempo libre posterior.
+
+## Conclusiones
+
+En esta sesión hemos construido una pequeña simulación con varios personajes autónomos sobre canvas.
+
+Para hacerlo, hemos trabajado varios elementos importantes:
+
+* dibujo en `canvas`
+* animación con `requestAnimationFrame()`
+* movimiento en 2D
+* clases y objetos en JavaScript
+* detección de distancias
+* bots con lógica propia
+* una estructura reutilizable para escenas más complejas
+
+Lo más importante no es la gema ni el laboratorio. Lo importante es que cada personaje **decide** qué hacer con reglas distintas. Y ahí empieza lo interesante.
 
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
 
 ![](https://github.com/jesusgpa/2021-2022-CSAAI/blob/23bff53c666de0459fbda1577471627c595e996c/Portada/logos-urjc-gsyc-peloto-jderobot.png)
-# Creditos
+# Créditos
 * Creado a partir del contenido generado por el profesor [Jose María Cañas](https://gsyc.urjc.es/jmplaza/)
 * Creado a partir del contenido generado por el profesor [Juan Gonzalez-Gomez](https://github.com/Obijuan)
 # Licencia
