@@ -504,6 +504,121 @@ class Brut extends Character {
 }
 ```
 
+### Qué hace Brut
+
+* se mueve hacia la gema
+* actúa como referencia para los Yelis
+* tiene un dibujo propio y reconocible
+
+No hace falta que Brut sea un genio estratégico. Basta con que su comportamiento sea claro.
+
+
+## Programar a los Yelis
+
+Ahora vamos a crear tres Yelis con personalidades distintas.
+
+```js
+class Yeli extends Character {
+  constructor(x, y, role) {
+    super(x, y, 16, 1.5);
+    this.role = role;
+    this.wanderAngle = random(0, Math.PI * 2);
+    this.wanderTimer = 0;
+  }
+
+  update() {
+    if (this.role === "follower") {
+      this.followBrut();
+    } else if (this.role === "runner") {
+      this.seekGem();
+    } else if (this.role === "wanderer") {
+      this.wander();
+    }
+  }
+
+  followBrut() {
+    const d = distance(this.x, this.y, brut.x, brut.y);
+
+    if (d > 70) {
+      this.moveTowards(brut.x, brut.y);
+    } else {
+      this.moveTowards(brut.x + 30, brut.y + 10, 0.4);
+    }
+  }
+
+  seekGem() {
+    const dGem = distance(this.x, this.y, gem.x, gem.y);
+
+    if (dGem < 220) {
+      this.moveTowards(gem.x, gem.y, 1.25);
+    } else {
+      this.followBrut();
+    }
+  }
+
+  wander() {
+    this.wanderTimer--;
+
+    if (this.wanderTimer <= 0) {
+      this.wanderAngle = random(0, Math.PI * 2);
+      this.wanderTimer = 40 + Math.floor(random(0, 40));
+    }
+
+    this.x += Math.cos(this.wanderAngle) * this.speed * 0.7;
+    this.y += Math.sin(this.wanderAngle) * this.speed * 0.7;
+
+    this.x = clamp(this.x, this.radius, WIDTH - this.radius);
+    this.y = clamp(this.y, this.radius, HEIGHT - this.radius);
+
+    const dGem = distance(this.x, this.y, gem.x, gem.y);
+    if (dGem < 120) {
+      this.moveTowards(gem.x, gem.y, 0.9);
+    }
+  }
+
+  draw() {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+
+    ctx.fillStyle = "#ffd54a";
+    ctx.beginPath();
+    ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#dbe7ff";
+    ctx.beginPath();
+    ctx.arc(-6, -2, 5, 0, Math.PI * 2);
+    ctx.arc(6, -2, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#444";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(-6, -2, 8, 0, Math.PI * 2);
+    ctx.arc(6, -2, 8, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = "#2b6cff";
+    ctx.fillRect(-10, 8, 20, 12);
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "11px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(this.role, 0, -22);
+
+    ctx.restore();
+  }
+}
+```
+
+### Qué hace cada Yeli
+
+* `follower`: sigue a Brut si se aleja demasiado
+* `runner`: corre hacia la gema cuando la detecta
+* `wanderer`: se mueve de forma errática, pero puede reaccionar si la gema está cerca
+
+Aquí está el corazón de la práctica: **mismo tipo de personaje, reglas distintas**.
+
 
 # Autor
 
