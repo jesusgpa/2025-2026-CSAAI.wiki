@@ -245,6 +245,66 @@ ul {
 }
 ```
 
+### Qué define esta hoja de estilos
+
+* la estructura general de la página
+* la zona principal donde se mostrará el canvas
+* el panel lateral con estado y controles
+* un diseño claro para trabajar durante la clase
+
+No estamos buscando un acabado final de videojuego. Estamos buscando una base limpia para pensar mejor el código.
+
+## Preparar el escenario y las referencias principales
+
+Ahora vamos a empezar con JavaScript.
+
+Lo primero será:
+
+* obtener el `canvas` y su contexto
+* obtener las referencias del documento
+* definir el tamaño del escenario
+
+`brut-yelis.js`
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const stateEl = document.getElementById("state");
+const relocateBtn = document.getElementById("relocateBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+```
+
+### Elementos que vamos a utilizar
+
+* `canvas`, que representa el área de dibujo
+* `ctx`, que nos permite dibujar sobre el canvas
+* `stateEl`, para informar del estado actual
+* `relocateBtn` y `resetBtn`, para controlar la escena
+* `WIDTH` y `HEIGHT`, para trabajar más cómodamente con el tamaño del escenario
+
+## Variables de estado
+
+Además de las referencias al documento, necesitamos algunas variables para guardar la información principal de la escena.
+
+```js
+let gem = null;
+let brut = null;
+let yelis = [];
+let animationId = null;
+```
+
+### Qué guarda cada variable
+
+* `gem` guardará la posición de la gema
+* `brut` representará al líder
+* `yelis` almacenará el grupo de secuaces
+* `animationId` nos permitirá controlar la animación
+
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
