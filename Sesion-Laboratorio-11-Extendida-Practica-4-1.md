@@ -1,4 +1,4 @@
-# Sesión Laboratorio 11 Extendida: Práctica 4-1
+
 
 * **Tiempo**: 2h
 * **Fecha**: Jueves, 16 de Abril de 2026
