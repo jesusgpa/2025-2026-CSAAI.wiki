@@ -16,8 +16,8 @@
 * [S7: HTML II](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-7-HTML-Parte-2)
 * [S8: Codif. Multimedia I](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-8-Codificacion-Multimedia-I)
 * [S9: Codif. Multimedia II](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-9-Codificacion-Multimedia-II)
-<!--
 * [S10: Com. Multimedia I](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-10-Comunicacion-Multimedia-I)
+<!--
 * [S11: Com. Multimedia II](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-11-Comunicacion-Multimedia-II)
 -->
 
@@ -106,6 +106,6 @@
 ### Curso 2025/2026
 
 * [2026 - 5 de Marzo: L3204 9:00 - 11:00 Parcial 1 ]  
+* [2025 - 18 de Mayo L3203 12:00 - 15:00 : Parcial 2 ]
 <!-- 
-* [2025 - 19 de Mayo L3202 y L3203 9:00 - 12:00 : Parcial 2 ]
 * [2025 - 4 de Julio L3208 9:00 - 12:00 : Final. Conv. extraordinaria + Entrega de prácticas ] -->
