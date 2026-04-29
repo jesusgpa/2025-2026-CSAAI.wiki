@@ -47,7 +47,7 @@ Algunos ejemplos habituales son:
 * Lanzar un objeto con más fuerza
 * Activar un impulso temporal
 
-En esta mini práctica vamos a construir una escena sencilla inspirada en **Bot League**. El jugador podrá mantener pulsada la tecla `Espacio` para cargar potencia y soltarla después para lanzar el balón.
+Lo que vamos a construir es una escena sencilla inspirada en **Bot League**. El jugador podrá mantener pulsada la tecla `Espacio` para cargar potencia y soltarla después para lanzar el balón.
 
 La idea principal será esta:
 
