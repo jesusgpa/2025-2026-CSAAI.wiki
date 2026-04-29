@@ -1059,6 +1059,103 @@ En la siguiente sección completaremos la parte que falta:
 soltar Espacio → lanzar el balón
 ```
 
+## Soltar la tecla para disparar
+
+Ya hemos conectado la tecla `Espacio` con el inicio de la carga.
+
+Ahora necesitamos completar la segunda parte de la mecánica: soltar la tecla para lanzar el balón.
+
+Para eso vamos a crear la función `releasePowerShot()`.
+
+```js
+function releasePowerShot() {
+  if (!powerShot.charging) {
+    return;
+  }
+
+  powerShot.charging = false;
+
+  ball.vx = powerShot.power;
+  ball.vy = 0;
+
+  setState(`Power Shot lanzado con potencia ${powerShot.power.toFixed(1)}`);
+
+  powerShot.power = 0;
+}
+```
+
+Lo primero que hacemos es comprobar si realmente hay un disparo cargándose:
+
+```js
+if (!powerShot.charging) {
+  return;
+}
+```
+
+Si no hay carga activa, salimos de la función.
+
+Después detenemos la carga:
+
+```js
+powerShot.charging = false;
+```
+
+A continuación aplicamos la potencia acumulada al balón:
+
+```js
+ball.vx = powerShot.power;
+ball.vy = 0;
+```
+
+En esta versión sencilla, el balón siempre sale hacia la derecha.
+
+La propiedad `ball.vx` controla la velocidad horizontal del balón. Cuanto mayor sea el valor de `powerShot.power`, más rápido saldrá disparado.
+
+La propiedad `ball.vy` controla la velocidad vertical. Como ahora vale `0`, el balón no sube ni baja.
+
+Después mostramos un mensaje en el panel lateral:
+
+```js
+setState(`Power Shot lanzado con potencia ${powerShot.power.toFixed(1)}`);
+```
+
+Usamos `toFixed(1)` para mostrar la potencia con un decimal y evitar mensajes demasiado largos.
+
+Por último, reiniciamos la potencia:
+
+```js
+powerShot.power = 0;
+```
+
+Añadimos esta función al archivo JavaScript:
+
+```js
+function releasePowerShot() {
+  if (!powerShot.charging) {
+    return;
+  }
+
+  powerShot.charging = false;
+
+  ball.vx = powerShot.power;
+  ball.vy = 0;
+
+  setState(`Power Shot lanzado con potencia ${powerShot.power.toFixed(1)}`);
+
+  powerShot.power = 0;
+}
+```
+
+Con esto ya tenemos completa la lógica principal de la acción cargada:
+
+```text
+pulsar Espacio → empezar a cargar
+mantener Espacio → acumular potencia
+soltar Espacio → aplicar potencia al balón
+```
+
+Todavía nos falta actualizar el balón en cada frame para que realmente se mueva por el campo.
+
 
 # Autor
 
