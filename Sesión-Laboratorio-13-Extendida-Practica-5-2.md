@@ -374,6 +374,115 @@ function setState(text) {
 }
 ```
 
+## Variables de estado
+
+Antes de dibujar y animar la escena, vamos a preparar las variables principales del programa.
+
+En esta mini práctica tendremos tres elementos importantes:
+
+* el jugador
+* el balón
+* el Power Shot
+
+Cada uno se representará con un objeto de JavaScript.
+
+El jugador tendrá una posición, un radio y un color:
+
+```js
+const player = {
+  x: 180,
+  y: HEIGHT / 2,
+  radius: 22,
+  color: "#2d7ff9"
+};
+```
+
+El balón tendrá una posición, un radio, una velocidad horizontal, una velocidad vertical y un poco de fricción:
+
+```js
+const ball = {
+  x: 300,
+  y: HEIGHT / 2,
+  radius: 16,
+  vx: 0,
+  vy: 0,
+  friction: 0.992
+};
+```
+
+Las propiedades `vx` y `vy` representan la velocidad del balón.
+
+* `vx` indica cuánto se mueve el balón en horizontal en cada frame.
+* `vy` indica cuánto se mueve el balón en vertical en cada frame.
+
+En esta escena, el balón empezará quieto. Por eso sus velocidades iniciales valen `0`.
+
+La propiedad `friction` servirá para que el balón pierda velocidad poco a poco después del disparo. Sin esta fricción, el balón seguiría moviéndose indefinidamente con la misma velocidad.
+
+Por último, crearemos el objeto `powerShot`:
+
+```js
+const powerShot = {
+  charging: false,
+  power: 0,
+  minPower: 4,
+  maxPower: 14,
+  chargeSpeed: 0.18
+};
+```
+
+Este objeto guarda el estado de la acción cargada.
+
+* `charging` indica si el jugador está cargando el disparo.
+* `power` guarda la potencia acumulada.
+* `minPower` indica la potencia mínima del disparo.
+* `maxPower` indica la potencia máxima permitida.
+* `chargeSpeed` indica cuánto aumenta la potencia en cada frame.
+
+Nuestro archivo JavaScript quedará así por ahora:
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const stateEl = document.getElementById("state");
+
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+
+const player = {
+  x: 180,
+  y: HEIGHT / 2,
+  radius: 22,
+  color: "#2d7ff9"
+};
+
+const ball = {
+  x: 300,
+  y: HEIGHT / 2,
+  radius: 16,
+  vx: 0,
+  vy: 0,
+  friction: 0.992
+};
+
+const powerShot = {
+  charging: false,
+  power: 0,
+  minPower: 4,
+  maxPower: 14,
+  chargeSpeed: 0.18
+};
+
+function setState(text) {
+  stateEl.textContent = text;
+}
+```
+
+Con estas variables ya tenemos preparada la información básica de la escena.
+
+Todavía no se verá nada en pantalla, pero ya hemos definido los datos que utilizaremos después para dibujar, actualizar y controlar el disparo cargado.
+
 
 # Autor
 
