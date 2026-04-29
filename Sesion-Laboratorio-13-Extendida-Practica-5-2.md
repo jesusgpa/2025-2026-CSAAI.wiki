@@ -3,6 +3,8 @@
 
 # Bot League Power Shot
 
+![Bot League Power Shot By Captain Tsubasa](https://github.com/jesusgpa/2025-2026-CSAAI/raw/main/L13E/Images/bot-league-power-shot-by-captain-tsubasa.png)
+
 ## Objetivos de la sesión:
 
 * Construir una pequeña escena interactiva con `canvas`
