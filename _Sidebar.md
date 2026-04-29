@@ -68,7 +68,7 @@
 ## Práctica 5: Bot League
 
 * [L12: Brut y los Yelis en busca de la gema mágica](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesi%C3%B3n-Laboratorio-12-Extendida-Practica-5-1)
-* [L13: Bot League Power Shot](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesi%C3%B3n-Laboratorio-13-Extendida-Practica-5-2)
+* [L13: Bot League Power Shot](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-13-Extendida-Practica-5-2)
 
 <!-- ## Práctica 5: Simulando la red -->
 
