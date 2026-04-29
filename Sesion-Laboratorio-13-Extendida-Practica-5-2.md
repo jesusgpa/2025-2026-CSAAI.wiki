@@ -24,6 +24,8 @@
 * Cargar potencia al mantener pulsada la tecla
 * Soltar la tecla para disparar
 * Dibujar la barra de potencia
+* Crear bucle principal
+* Reiniciar escena
 * Mejoras opcionales
 * Conclusiones
 * Autor
