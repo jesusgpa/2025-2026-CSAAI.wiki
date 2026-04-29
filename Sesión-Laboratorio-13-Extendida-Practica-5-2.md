@@ -31,6 +31,29 @@
 * Licencia
 * Enlaces
 
+## Una acción cargada para Bot League
+
+En esta sesión vamos a trabajar una mecánica muy habitual en videojuegos: las **acciones cargadas**.
+
+Hasta ahora, muchas de las acciones que hemos programado ocurren de forma inmediata. Por ejemplo, pulsamos una tecla y el personaje se mueve, dispara o realiza una acción en ese mismo momento.
+
+Pero en muchos juegos hay acciones que se preparan durante un pequeño intervalo de tiempo. El jugador mantiene pulsada una tecla, el personaje acumula energía y, al soltar la tecla, se ejecuta una acción con más fuerza.
+
+Algunos ejemplos habituales son:
+
+* Cargar un disparo
+* Preparar un salto más alto
+* Acumular energía para una habilidad especial
+* Lanzar un objeto con más fuerza
+* Activar un impulso temporal
+
+En esta mini práctica vamos a construir una escena sencilla inspirada en **Bot League**. El jugador podrá mantener pulsada la tecla `Espacio` para cargar potencia y soltarla después para lanzar el balón.
+
+La idea principal será esta:
+
+```text
+mantener tecla → cargar potencia → soltar tecla → ejecutar acción
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
