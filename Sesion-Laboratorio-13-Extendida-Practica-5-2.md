@@ -1156,6 +1156,143 @@ soltar Espacio → aplicar potencia al balón
 
 Todavía nos falta actualizar el balón en cada frame para que realmente se mueva por el campo.
 
+## Mover el balón
+
+Ya hemos aplicado la potencia del Power Shot a la velocidad del balón.
+
+Ahora necesitamos actualizar su posición en cada frame para que se mueva por el campo.
+
+Para ello crearemos una función llamada `updateBall()`:
+
+```js
+function updateBall() {
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+
+  ball.vx *= ball.friction;
+  ball.vy *= ball.friction;
+
+  if (Math.abs(ball.vx) < 0.03) {
+    ball.vx = 0;
+  }
+
+  if (Math.abs(ball.vy) < 0.03) {
+    ball.vy = 0;
+  }
+
+  if (ball.x - ball.radius <= 0) {
+    ball.x = ball.radius;
+    ball.vx *= -1;
+  }
+
+  if (ball.x + ball.radius >= WIDTH) {
+    ball.x = WIDTH - ball.radius;
+    ball.vx *= -1;
+  }
+
+  if (ball.y - ball.radius <= 0) {
+    ball.y = ball.radius;
+    ball.vy *= -1;
+  }
+
+  if (ball.y + ball.radius >= HEIGHT) {
+    ball.y = HEIGHT - ball.radius;
+    ball.vy *= -1;
+  }
+}
+```
+
+Primero actualizamos la posición del balón usando su velocidad:
+
+```js
+ball.x += ball.vx;
+ball.y += ball.vy;
+```
+
+La propiedad `vx` representa la velocidad horizontal.  
+La propiedad `vy` representa la velocidad vertical.
+
+Después aplicamos la fricción:
+
+```js
+ball.vx *= ball.friction;
+ball.vy *= ball.friction;
+```
+
+Como `ball.friction` vale un poco menos que `1`, la velocidad se reduce lentamente en cada frame.
+
+También hacemos que velocidades muy pequeñas se conviertan directamente en `0`:
+
+```js
+if (Math.abs(ball.vx) < 0.03) {
+  ball.vx = 0;
+}
+
+if (Math.abs(ball.vy) < 0.03) {
+  ball.vy = 0;
+}
+```
+
+Esto evita que el balón siga moviéndose casi imperceptiblemente durante demasiado tiempo.
+
+Por último, comprobamos los bordes del `canvas`.
+
+Si el balón toca el borde izquierdo o derecho, invertimos su velocidad horizontal:
+
+```js
+ball.vx *= -1;
+```
+
+Si el balón toca el borde superior o inferior, invertimos su velocidad vertical:
+
+```js
+ball.vy *= -1;
+```
+
+Añadimos la función al archivo JavaScript:
+
+```js
+function updateBall() {
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+
+  ball.vx *= ball.friction;
+  ball.vy *= ball.friction;
+
+  if (Math.abs(ball.vx) < 0.03) {
+    ball.vx = 0;
+  }
+
+  if (Math.abs(ball.vy) < 0.03) {
+    ball.vy = 0;
+  }
+
+  if (ball.x - ball.radius <= 0) {
+    ball.x = ball.radius;
+    ball.vx *= -1;
+  }
+
+  if (ball.x + ball.radius >= WIDTH) {
+    ball.x = WIDTH - ball.radius;
+    ball.vx *= -1;
+  }
+
+  if (ball.y - ball.radius <= 0) {
+    ball.y = ball.radius;
+    ball.vy *= -1;
+  }
+
+  if (ball.y + ball.radius >= HEIGHT) {
+    ball.y = HEIGHT - ball.radius;
+    ball.vy *= -1;
+  }
+}
+```
+
+Con esto el balón ya tiene movimiento, fricción y rebote contra los límites del campo.
+
+Todavía falta conectar esta función con el bucle principal para que se ejecute continuamente.
+
 
 # Autor
 
