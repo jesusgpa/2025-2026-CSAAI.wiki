@@ -981,6 +981,85 @@ Con esto ya tenemos preparada la parte que permite empezar a cargar potencia y a
 
 En la siguiente sección conectaremos esta lógica con el teclado.
 
+
+## Cargar potencia con el teclado
+
+Ya tenemos preparadas las funciones para iniciar y actualizar el Power Shot.
+
+Ahora vamos a conectar esta mecánica con el teclado.
+
+La carga empezará cuando el jugador pulse la tecla `Espacio`.
+
+Para detectar esa pulsación, usaremos un evento `keydown`:
+
+```js
+document.addEventListener("keydown", (event) => {
+  if (event.code === "Space") {
+    event.preventDefault();
+    startPowerShot();
+  }
+});
+```
+
+El evento `keydown` se ejecuta cuando una tecla empieza a pulsarse.
+
+Dentro del evento comprobamos si la tecla pulsada es `Espacio`:
+
+```js
+if (event.code === "Space") {
+  event.preventDefault();
+  startPowerShot();
+}
+```
+
+La línea `event.preventDefault()` evita que la barra espaciadora haga scroll en la página.
+
+Después llamamos a `startPowerShot()` para empezar a cargar el disparo.
+
+El disparo se lanzará cuando el jugador suelte la tecla. Para detectar ese momento, usaremos un evento `keyup`:
+
+```js
+document.addEventListener("keyup", (event) => {
+  if (event.code === "Space") {
+    releasePowerShot();
+  }
+});
+```
+
+El evento `keyup` se ejecuta cuando una tecla deja de estar pulsada.
+
+En este punto, todavía no hemos creado la función `releasePowerShot()`. La prepararemos en la siguiente sección.
+
+De momento, añadimos los eventos de teclado al final del archivo JavaScript:
+
+```js
+document.addEventListener("keydown", (event) => {
+  if (event.code === "Space") {
+    event.preventDefault();
+    startPowerShot();
+  }
+});
+
+document.addEventListener("keyup", (event) => {
+  if (event.code === "Space") {
+    releasePowerShot();
+  }
+});
+```
+
+Con esto ya tenemos conectada la primera parte de la mecánica:
+
+```text
+pulsar Espacio → empezar a cargar
+```
+
+En la siguiente sección completaremos la parte que falta:
+
+```text
+soltar Espacio → lanzar el balón
+```
+
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
