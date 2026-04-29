@@ -55,7 +55,7 @@ La idea principal será esta:
 mantener tecla → cargar potencia → soltar tecla → ejecutar acción
 ```
 
-En esta mini práctica, nos vamos a centrar en entender el patrón técnico que hay detrás de esta mecánica:
+En esta mini práctica nos vamos a centrar en entender el patrón técnico que hay detrás de esta mecánica:
 
 * guardar el estado de la acción
 * actualizar la potencia en cada frame
