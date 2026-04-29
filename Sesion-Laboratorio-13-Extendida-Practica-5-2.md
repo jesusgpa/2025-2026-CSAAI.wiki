@@ -703,6 +703,87 @@ Todavía no estamos llamando a esta función, así que no veremos nada nuevo en 
 
 De momento, solo hemos dejado lista una pieza más de la escena.
 
+## Dibujar el jugador y el balón
+
+Después de preparar el fondo del campo, vamos a dibujar los dos elementos principales de la escena:
+
+* el jugador
+* el balón
+
+Empezaremos con una función para dibujar el jugador.
+
+```js
+function drawPlayer() {
+  ctx.beginPath();
+  ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
+  ctx.fillStyle = player.color;
+  ctx.fill();
+
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+}
+```
+
+Esta función dibuja un círculo usando la posición y el radio que hemos guardado en el objeto `player`.
+
+```js
+ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
+```
+
+Los dos primeros valores indican la posición del centro del círculo.
+
+El tercer valor indica su radio.
+
+Los dos últimos valores indican el ángulo inicial y el ángulo final. En este caso usamos `0` y `Math.PI * 2` para dibujar una circunferencia completa.
+
+Después, dibujaremos el balón:
+
+```js
+function drawBall() {
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+
+  ctx.strokeStyle = "#222222";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+```
+
+De momento el balón será un círculo blanco con borde oscuro. Más adelante podremos moverlo modificando sus propiedades `x`, `y`, `vx` y `vy`.
+
+Por ahora, añadimos estas dos funciones al archivo JavaScript:
+
+```js
+function drawPlayer() {
+  ctx.beginPath();
+  ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
+  ctx.fillStyle = player.color;
+  ctx.fill();
+
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+}
+
+function drawBall() {
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+
+  ctx.strokeStyle = "#222222";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+```
+
+Con esto ya tenemos preparadas las funciones para pintar el jugador y el balón.
+
+Todavía no aparecerán en pantalla porque aún no hemos creado la función general de dibujo, pero ya tenemos las piezas principales listas.
+
 
 # Autor
 
