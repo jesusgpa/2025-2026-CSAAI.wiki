@@ -784,6 +784,88 @@ Con esto ya tenemos preparadas las funciones para pintar el jugador y el balón.
 
 Todavía no aparecerán en pantalla porque aún no hemos creado la función general de dibujo, pero ya tenemos las piezas principales listas.
 
+## Crear la función principal de dibujo
+
+Ya hemos preparado funciones para dibujar el fondo del campo, el jugador y el balón.
+
+Ahora vamos a crear una función principal llamada `draw()`. Esta función se encargará de limpiar el `canvas` y dibujar todos los elementos de la escena en el orden correcto.
+
+```js
+function draw() {
+  ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+  drawBackground();
+  drawBall();
+  drawPlayer();
+}
+```
+
+La primera línea limpia todo el `canvas`:
+
+```js
+ctx.clearRect(0, 0, WIDTH, HEIGHT);
+```
+
+Esto es importante porque, cuando animemos la escena, dibujaremos muchas veces por segundo. Si no limpiamos el canvas antes de volver a dibujar, las posiciones anteriores se quedarían marcadas en pantalla.
+
+Después llamamos a las funciones que ya hemos creado:
+
+```js
+drawBackground();
+drawBall();
+drawPlayer();
+```
+
+El orden importa.
+
+Primero dibujamos el fondo, después el balón y finalmente el jugador. Si dibujásemos el fondo al final, taparía todo lo demás.
+
+Para comprobar que todo funciona, podemos llamar una vez a la función `draw()` al final del archivo:
+
+```js
+draw();
+```
+
+De momento, el archivo JavaScript terminará así:
+
+```js
+function drawPlayer() {
+  ctx.beginPath();
+  ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
+  ctx.fillStyle = player.color;
+  ctx.fill();
+
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+}
+
+function drawBall() {
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+
+  ctx.strokeStyle = "#222222";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+function draw() {
+  ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+  drawBackground();
+  drawBall();
+  drawPlayer();
+}
+
+draw();
+```
+
+Si todo está correcto, al abrir la página ya deberíamos ver el campo, el balón y el jugador.
+
+Todavía no hay movimiento ni interacción, pero ya tenemos preparada la parte visual básica de la escena.
+
 
 # Autor
 
