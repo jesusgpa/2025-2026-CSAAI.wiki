@@ -1551,6 +1551,38 @@ Con esto podremos volver a colocar el balón en su posición inicial cuando quer
 
 El reinicio no borra el jugador porque en esta mini práctica el jugador siempre permanece en la misma posición.
 
+## Mejoras opcionales
+
+La mini práctica ya cumple su objetivo principal: mantener pulsada una tecla, cargar potencia, soltar la tecla y aplicar esa potencia al balón.
+
+A partir de aquí, puedes ampliar la escena de muchas formas distintas.
+
+Algunas ideas posibles son:
+
+* Permitir que el jugador se mueva con las flechas del teclado.
+* Añadir una dirección de disparo en lugar de lanzar siempre hacia la derecha.
+* Dibujar una flecha que indique hacia dónde saldrá el balón.
+* Cambiar el color de la barra cuando la potencia esté cerca del máximo.
+* Añadir un sonido cuando se lanza el Power Shot.
+* Crear un tiempo de recarga para que no se pueda disparar continuamente.
+* Hacer que el balón deje una pequeña estela después del disparo.
+* Añadir una diana o zona objetivo en el campo.
+* Contar cuántos disparos hacen falta para acertar en la diana.
+* Usar la misma mecánica para otra acción diferente, como un salto, un sprint o una habilidad especial.
+
+No es necesario implementar todas estas mejoras.
+
+La idea es elegir una pequeña ampliación y trabajarla con calma, entendiendo qué variables nuevas hacen falta y en qué parte del programa habría que integrarlas.
+
+Recuerda la estructura principal de la mecánica:
+
+```text
+estado de la acción → teclado → actualización → dibujo → acción final
+```
+
+Esa estructura es más importante que el caso concreto del disparo.
+
+Si entiendes cómo se organiza el Power Shot, podrás adaptar la misma idea a muchas otras situaciones dentro de un juego.
 
 
 # Autor
