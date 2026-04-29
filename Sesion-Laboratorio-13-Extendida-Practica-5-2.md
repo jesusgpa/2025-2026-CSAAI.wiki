@@ -1397,6 +1397,110 @@ Con esta función ya podemos representar visualmente la carga del disparo.
 
 De momento, la barra todavía no aparecerá porque nos falta llamarla desde la función principal de dibujo.
 
+
+## Crear el bucle principal
+
+Ya tenemos preparadas las piezas principales de la escena:
+
+* el fondo del campo
+* el jugador
+* el balón
+* la carga del Power Shot
+* el movimiento del balón
+* la barra de potencia
+
+Ahora necesitamos conectar todo dentro de un bucle principal.
+
+En los juegos y animaciones, el bucle principal se encarga de repetir continuamente dos tareas:
+
+```text
+actualizar → dibujar
+```
+
+Primero actualizamos los datos de la escena.  
+Después dibujamos la escena con esos datos actualizados.
+
+Para organizarlo, crearemos una función `update()`:
+
+```js
+function update() {
+  updatePowerShot();
+  updateBall();
+}
+```
+
+Esta función actualiza la potencia del Power Shot y la posición del balón.
+
+Después modificaremos la función `draw()` para incluir también la barra de potencia:
+
+```js
+function draw() {
+  ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+  drawBackground();
+  drawBall();
+  drawPlayer();
+  drawPowerBar();
+}
+```
+
+La barra se dibuja después del jugador para que quede visible por encima de la escena.
+
+Por último, crearemos la función `loop()`:
+
+```js
+function loop() {
+  update();
+  draw();
+
+  requestAnimationFrame(loop);
+}
+```
+
+La función `requestAnimationFrame()` le pide al navegador que vuelva a ejecutar `loop()` antes del siguiente repintado de pantalla.
+
+Esto permite crear una animación fluida sin tener que usar temporizadores manuales.
+
+Al final del archivo, sustituimos la llamada suelta a `draw()` por esta llamada:
+
+```js
+loop();
+```
+
+De esta forma, la escena ya no se dibuja una sola vez. Ahora se actualiza y se dibuja continuamente.
+
+El bloque final quedará así:
+
+```js
+function update() {
+  updatePowerShot();
+  updateBall();
+}
+
+function draw() {
+  ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+  drawBackground();
+  drawBall();
+  drawPlayer();
+  drawPowerBar();
+}
+
+function loop() {
+  update();
+  draw();
+
+  requestAnimationFrame(loop);
+}
+
+loop();
+```
+
+Con esto ya tenemos la mini práctica funcionando.
+
+Ahora podemos mantener pulsada la tecla `Espacio`, ver cómo crece la barra de potencia y soltar la tecla para lanzar el balón.
+
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
