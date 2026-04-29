@@ -55,6 +55,16 @@ La idea principal será esta:
 mantener tecla → cargar potencia → soltar tecla → ejecutar acción
 ```
 
+En esta mini práctica, nos vamos a centrar en entender el patrón técnico que hay detrás de esta mecánica:
+
+* guardar el estado de la acción
+* actualizar la potencia en cada frame
+* limitar la potencia máxima
+* representar la carga en pantalla
+* aplicar la potencia acumulada al movimiento del balón
+
+Lo importante es entender cómo se organiza una acción que depende del tiempo que el jugador mantiene pulsada una tecla, para poder adaptar después esta mecánica de muchas formas distintas. 
+
 
 # Autor
 
