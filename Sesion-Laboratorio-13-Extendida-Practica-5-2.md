@@ -1500,6 +1500,58 @@ Con esto ya tenemos la mini práctica funcionando.
 
 Ahora podemos mantener pulsada la tecla `Espacio`, ver cómo crece la barra de potencia y soltar la tecla para lanzar el balón.
 
+## Reiniciar la escena
+
+La escena ya permite cargar potencia y lanzar el balón, pero puede ser útil volver al estado inicial sin tener que recargar la página.
+
+Para ello vamos a crear una función `resetScene()`.
+
+Esta función colocará el balón en su posición inicial, pondrá su velocidad a cero y reiniciará el Power Shot.
+
+```js
+function resetScene() {
+  ball.x = 300;
+  ball.y = HEIGHT / 2;
+  ball.vx = 0;
+  ball.vy = 0;
+
+  powerShot.charging = false;
+  powerShot.power = 0;
+
+  setState("Escena reiniciada");
+}
+```
+
+También vamos a permitir que el jugador reinicie la escena pulsando la tecla `R`.
+
+Para ello añadimos esta comprobación dentro del evento `keydown`:
+
+```js
+if (event.key === "r" || event.key === "R") {
+  resetScene();
+}
+```
+
+El evento completo quedará así:
+
+```js
+document.addEventListener("keydown", (event) => {
+  if (event.code === "Space") {
+    event.preventDefault();
+    startPowerShot();
+  }
+
+  if (event.key === "r" || event.key === "R") {
+    resetScene();
+  }
+});
+```
+
+Con esto podremos volver a colocar el balón en su posición inicial cuando queramos probar de nuevo la mecánica.
+
+El reinicio no borra el jugador porque en esta mini práctica el jugador siempre permanece en la misma posición.
+
+
 
 # Autor
 
