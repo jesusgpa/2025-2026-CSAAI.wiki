@@ -483,6 +483,94 @@ Con estas variables ya tenemos preparada la información básica de la escena.
 
 Todavía no se verá nada en pantalla, pero ya hemos definido los datos que utilizaremos después para dibujar, actualizar y controlar el disparo cargado.
 
+## Funciones auxiliares
+
+Antes de empezar a dibujar y mover los elementos de la escena, vamos a preparar un par de funciones auxiliares.
+
+Estas funciones no pertenecen solo a esta mini práctica. Son herramientas pequeñas que podemos reutilizar en muchos juegos y escenas interactivas.
+
+La primera función será `clamp()`:
+
+```js
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+```
+
+Esta función limita un valor para que nunca sea menor que min ni mayor que max.
+
+Por ejemplo, si queremos que la potencia del disparo no supere un valor máximo, podremos usarla así:
+
+```js
+powerShot.power = clamp(powerShot.power, powerShot.minPower, powerShot.maxPower);
+```
+
+De esta forma, aunque la potencia siga aumentando mientras se mantiene pulsada la tecla, nunca pasará de `powerShot.maxPower`.
+
+La segunda función será `distance()`:
+
+```js
+function distance(x1, y1, x2, y2) {
+  return Math.hypot(x2 - x1, y2 - y1);
+}
+```
+
+Esta función calcula la distancia entre dos puntos del canvas.
+
+Más adelante la usaremos para comprobar si el jugador está lo bastante cerca del balón como para disparar.
+
+Por ahora, nuestro archivo JavaScript quedará así:
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const stateEl = document.getElementById("state");
+
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+
+const player = {
+  x: 180,
+  y: HEIGHT / 2,
+  radius: 22,
+  color: "#2d7ff9"
+};
+
+const ball = {
+  x: 300,
+  y: HEIGHT / 2,
+  radius: 16,
+  vx: 0,
+  vy: 0,
+  friction: 0.992
+};
+
+const powerShot = {
+  charging: false,
+  power: 0,
+  minPower: 4,
+  maxPower: 14,
+  chargeSpeed: 0.18
+};
+
+function setState(text) {
+  stateEl.textContent = text;
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function distance(x1, y1, x2, y2) {
+  return Math.hypot(x2 - x1, y2 - y1);
+}
+```
+
+Estas dos funciones nos ayudarán a mantener el código más claro.
+
+En lugar de repetir cálculos cada vez que necesitemos limitar un valor o medir la distancia entre dos elementos, podremos llamar directamente a `clamp()` o `distance()`.
+
 
 # Autor
 
