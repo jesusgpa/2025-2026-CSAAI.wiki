@@ -71,9 +71,9 @@ Empezaremos preparando la estructura básica de la página.
 
 La interfaz tendrá una zona principal con el `canvas`, donde dibujaremos la escena, y un panel lateral con información de estado, controles y una pequeña explicación de la mecánica.
 
-`bot-league-power-shot.html`
-
 En esta mini práctica no vamos a utilizar imágenes externas. Casi todo el trabajo se hará desde JavaScript dibujando sobre el `canvas`.
+
+`bot-league-power-shot.html`
 
 ```html
 <!DOCTYPE html>
@@ -129,6 +129,25 @@ En esta mini práctica no vamos a utilizar imágenes externas. Casi todo el trab
 </body>
 </html>
 ```
+
+El elemento principal será el canvas:
+
+```html
+<canvas id="gameCanvas" width="900" height="520"></canvas>
+```
+
+Desde JavaScript obtendremos una referencia a este elemento y usaremos su contexto de dibujo 2D para pintar el fondo, el jugador, el balón y la barra de potencia.
+
+También cargamos los archivos externos de la práctica:
+
+```html
+<link rel="stylesheet" href="bot-league-power-shot.css">
+<script src="bot-league-power-shot.js" defer></script>
+```
+
+El archivo `bot-league-power-shot.css` contendrá los estilos básicos de la página.
+
+El archivo `bot-league-power-shot.js` contendrá toda la lógica de la escena.
 
 # Autor
 
