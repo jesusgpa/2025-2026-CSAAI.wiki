@@ -1,7 +1,7 @@
 # Sesión 11: Comunicación Multimedia II
 
 * **Tiempo**: 2h (50 + 50min)
-* **Fecha**: Martes 22 de Abril de 2025
+* **Fecha**: Martes 5 de Mayo de 2026
 * **Objetivos de la sesión**:
   * Mostrar las opciones que hay para solucionar los problemas de pérdidas de paquetes y congestión para el envío de contenido multimedia
 
