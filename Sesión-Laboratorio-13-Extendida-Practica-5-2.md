@@ -302,6 +302,79 @@ canvas {
 
 Aunque el tamaño real del `canvas` está definido en el HTML, esta regla permite que se adapte mejor al espacio disponible en pantalla.
 
+## Preparar el escenario y las referencias principales
+
+Una vez preparada la estructura HTML y los estilos básicos, vamos a empezar con el archivo `bot-league-power-shot.js`.
+
+Lo primero será obtener las referencias principales que necesitaremos desde JavaScript:
+
+* el `canvas`
+* el contexto de dibujo 2D
+* el elemento donde mostraremos el estado de la escena
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const stateEl = document.getElementById("state");
+```
+
+La constante `canvas` nos permite acceder al elemento donde vamos a dibujar la escena.
+
+La constante `ctx` contiene el contexto de dibujo 2D. Este objeto nos da las herramientas necesarias para dibujar rectángulos, círculos, líneas, texto y otros elementos gráficos dentro del canvas.
+
+La constante `stateEl` apunta al párrafo del panel lateral donde iremos mostrando mensajes sobre lo que está ocurriendo en la escena.
+
+También guardaremos el ancho y el alto del `canvas` en dos constantes:
+
+```js
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+```
+
+Esto nos permitirá usar `WIDTH` y `HEIGHT` en el resto del programa sin tener que escribir `canvas.width` y `canvas.height` todo el tiempo.
+
+Por último, crearemos una pequeña función para actualizar el texto de estado:
+
+```js
+function setState(text) {
+  stateEl.textContent = text;
+}
+```
+
+Esta función recibe un texto y lo muestra dentro del panel lateral.
+
+Por ejemplo, más adelante podremos escribir mensajes como:
+
+```js
+setState("Cargando disparo...");
+```
+
+o
+
+```js
+setState("Power Shot lanzado");
+```
+
+De momento, nuestro archivo JavaScript empezará así:
+
+`bot-league-power-shot.js`
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const stateEl = document.getElementById("state");
+
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+
+function setState(text) {
+  stateEl.textContent = text;
+}
+```
+
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
