@@ -1584,6 +1584,34 @@ Esa estructura es más importante que el caso concreto del disparo.
 
 Si entiendes cómo se organiza el Power Shot, podrás adaptar la misma idea a muchas otras situaciones dentro de un juego.
 
+## Conclusiones
+
+En esta sesión hemos construido una escena sencilla inspirada en Bot League para trabajar una mecánica muy habitual en videojuegos: las acciones cargadas.
+
+La práctica se ha centrado en una idea concreta:
+
+```text
+mantener tecla → cargar potencia → soltar tecla → ejecutar acción
+```
+
+Para conseguirlo, hemos usado varias piezas importantes:
+
+* un objeto para guardar el estado del Power Shot
+* eventos de teclado para iniciar y soltar la carga
+* una función de actualización para aumentar la potencia frame a frame
+* una barra visual para representar la carga
+* una función de disparo para aplicar la potencia acumulada al balón
+* un bucle principal para actualizar y dibujar la escena continuamente
+
+Aunque el ejemplo usa un disparo, la idea se puede adaptar a muchas otras mecánicas: saltos cargados, golpes con potencia, habilidades especiales, impulsos temporales o cualquier acción que dependa del tiempo que el jugador mantiene pulsada una tecla.
+
+Lo importante no es memorizar el código, sino entender cómo se organiza la lógica:
+
+```text
+estado + entrada del usuario + actualización + dibujo + resultado
+```
+
+Ese patrón aparece constantemente en juegos, animaciones y aplicaciones interactivas.
 
 # Autor
 
