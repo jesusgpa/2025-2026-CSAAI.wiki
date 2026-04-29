@@ -571,6 +571,138 @@ Estas dos funciones nos ayudarán a mantener el código más claro.
 
 En lugar de repetir cálculos cada vez que necesitemos limitar un valor o medir la distancia entre dos elementos, podremos llamar directamente a `clamp()` o `distance()`.
 
+## Dibujar el fondo del campo
+
+Ahora que ya tenemos preparadas las variables principales y algunas funciones auxiliares, vamos a empezar a dibujar en el `canvas`.
+
+Lo primero será crear una función para dibujar el fondo del campo.
+
+En esta mini práctica no necesitamos un campo completo con porterías, marcador o líneas complejas. Solo queremos una zona de juego sencilla que nos ayude a situar la escena.
+
+```js
+function drawBackground() {
+  ctx.fillStyle = "#2c8f4a";
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+  ctx.lineWidth = 3;
+
+  ctx.beginPath();
+  ctx.moveTo(WIDTH / 2, 0);
+  ctx.lineTo(WIDTH / 2, HEIGHT);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(WIDTH / 2, HEIGHT / 2, 70, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(WIDTH / 2, HEIGHT / 2, 5, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+}
+```
+
+La primera parte pinta todo el fondo del `canvas` de color verde:
+
+```js
+ctx.fillStyle = "#2c8f4a";
+ctx.fillRect(0, 0, WIDTH, HEIGHT);
+```
+
+Después dibujamos una línea central:
+
+```js
+ctx.beginPath();
+ctx.moveTo(WIDTH / 2, 0);
+ctx.lineTo(WIDTH / 2, HEIGHT);
+ctx.stroke();
+```
+
+Y también un círculo central:
+
+```js
+ctx.beginPath();
+ctx.arc(WIDTH / 2, HEIGHT / 2, 70, 0, Math.PI * 2);
+ctx.stroke();
+```
+
+Aunque esta escena no es un partido completo, estos elementos ayudan a mantener la conexión visual con Bot League.
+
+Por ahora, nuestro archivo JavaScript quedará así:
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const stateEl = document.getElementById("state");
+
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+
+const player = {
+  x: 180,
+  y: HEIGHT / 2,
+  radius: 22,
+  color: "#2d7ff9"
+};
+
+const ball = {
+  x: 300,
+  y: HEIGHT / 2,
+  radius: 16,
+  vx: 0,
+  vy: 0,
+  friction: 0.992
+};
+
+const powerShot = {
+  charging: false,
+  power: 0,
+  minPower: 4,
+  maxPower: 14,
+  chargeSpeed: 0.18
+};
+
+function setState(text) {
+  stateEl.textContent = text;
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function distance(x1, y1, x2, y2) {
+  return Math.hypot(x2 - x1, y2 - y1);
+}
+
+function drawBackground() {
+  ctx.fillStyle = "#2c8f4a";
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+  ctx.lineWidth = 3;
+
+  ctx.beginPath();
+  ctx.moveTo(WIDTH / 2, 0);
+  ctx.lineTo(WIDTH / 2, HEIGHT);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(WIDTH / 2, HEIGHT / 2, 70, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(WIDTH / 2, HEIGHT / 2, 5, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+}
+```
+
+Todavía no estamos llamando a esta función, así que no veremos nada nuevo en pantalla hasta que preparemos la función principal de dibujo.
+
+De momento, solo hemos dejado lista una pieza más de la escena.
+
 
 # Autor
 
