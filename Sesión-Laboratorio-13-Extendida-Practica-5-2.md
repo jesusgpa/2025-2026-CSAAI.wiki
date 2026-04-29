@@ -53,6 +53,8 @@ La idea principal será esta:
 
 ```text
 mantener tecla → cargar potencia → soltar tecla → ejecutar acción
+```
+
 
 # Autor
 
