@@ -1293,6 +1293,109 @@ Con esto el balón ya tiene movimiento, fricción y rebote contra los límites d
 
 Todavía falta conectar esta función con el bucle principal para que se ejecute continuamente.
 
+## Dibujar la barra de potencia
+
+Ya tenemos preparada la carga del Power Shot y también hemos visto cómo aplicar esa potencia al balón.
+
+Ahora vamos a dibujar una barra de potencia para que el jugador pueda ver cuánta fuerza está acumulando mientras mantiene pulsada la tecla `Espacio`.
+
+Crearemos una función llamada `drawPowerBar()`:
+
+```js
+function drawPowerBar() {
+  if (!powerShot.charging) {
+    return;
+  }
+
+  const barWidth = 90;
+  const barHeight = 10;
+  const x = player.x - barWidth / 2;
+  const y = player.y - player.radius - 24;
+
+  const ratio = powerShot.power / powerShot.maxPower;
+
+  ctx.fillStyle = "#222222";
+  ctx.fillRect(x, y, barWidth, barHeight);
+
+  ctx.fillStyle = "#ffd54a";
+  ctx.fillRect(x, y, barWidth * ratio, barHeight);
+
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x, y, barWidth, barHeight);
+}
+```
+
+Lo primero que hacemos es comprobar si el Power Shot se está cargando:
+
+```js
+if (!powerShot.charging) {
+  return;
+}
+```
+
+Si el jugador no está cargando el disparo, no dibujamos la barra.
+
+Después definimos el tamaño y la posición de la barra:
+
+```js
+const barWidth = 90;
+const barHeight = 10;
+const x = player.x - barWidth / 2;
+const y = player.y - player.radius - 24;
+```
+
+La barra se dibuja encima del jugador. Para centrarla, restamos la mitad de su anchura a la posición `x` del jugador.
+
+A continuación calculamos la proporción de carga:
+
+```js
+const ratio = powerShot.power / powerShot.maxPower;
+```
+
+Esta variable tendrá un valor entre `0` y `1`.
+
+Por ejemplo:
+
+* si la potencia está a la mitad, `ratio` valdrá aproximadamente `0.5`
+* si la potencia está al máximo, `ratio` valdrá `1`
+
+Usamos ese valor para decidir cuánto debe rellenarse la barra:
+
+```js
+ctx.fillRect(x, y, barWidth * ratio, barHeight);
+```
+
+Añadimos la función al archivo JavaScript:
+
+```js
+function drawPowerBar() {
+  if (!powerShot.charging) {
+    return;
+  }
+
+  const barWidth = 90;
+  const barHeight = 10;
+  const x = player.x - barWidth / 2;
+  const y = player.y - player.radius - 24;
+
+  const ratio = powerShot.power / powerShot.maxPower;
+
+  ctx.fillStyle = "#222222";
+  ctx.fillRect(x, y, barWidth, barHeight);
+
+  ctx.fillStyle = "#ffd54a";
+  ctx.fillRect(x, y, barWidth * ratio, barHeight);
+
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x, y, barWidth, barHeight);
+}
+```
+
+Con esta función ya podemos representar visualmente la carga del disparo.
+
+De momento, la barra todavía no aparecerá porque nos falta llamarla desde la función principal de dibujo.
 
 # Autor
 
