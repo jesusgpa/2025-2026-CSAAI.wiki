@@ -866,6 +866,120 @@ Si todo está correcto, al abrir la página ya deberíamos ver el campo, el bal�
 
 Todavía no hay movimiento ni interacción, pero ya tenemos preparada la parte visual básica de la escena.
 
+## Preparar el Power Shot
+
+Ya tenemos la escena básica dibujada en el `canvas`.
+
+Ahora vamos a preparar la mecánica principal de esta mini práctica: el **Power Shot**.
+
+La idea será la siguiente:
+
+```text
+pulsar Espacio → empezar a cargar
+mantener Espacio → aumentar potencia
+soltar Espacio → lanzar el balón
+```
+
+Para organizar esta lógica, vamos a crear varias funciones pequeñas.
+
+La primera función será `startPowerShot()`:
+
+```js
+function startPowerShot() {
+  if (powerShot.charging) {
+    return;
+  }
+
+  powerShot.charging = true;
+  powerShot.power = powerShot.minPower;
+
+  setState("Cargando Power Shot...");
+}
+```
+
+Esta función se encargará de iniciar la carga del disparo.
+
+Primero comprobamos si el disparo ya se está cargando:
+
+```js
+if (powerShot.charging) {
+  return;
+}
+```
+
+Esto evita reiniciar la potencia muchas veces mientras la tecla sigue pulsada.
+
+Después activamos la carga y asignamos la potencia mínima:
+
+```js
+powerShot.charging = true;
+powerShot.power = powerShot.minPower;
+```
+
+Por último, actualizamos el mensaje del panel lateral:
+
+```js
+setState("Cargando Power Shot...");
+```
+
+La segunda función será `updatePowerShot()`:
+
+```js
+function updatePowerShot() {
+  if (!powerShot.charging) {
+    return;
+  }
+
+  powerShot.power += powerShot.chargeSpeed;
+  powerShot.power = clamp(powerShot.power, powerShot.minPower, powerShot.maxPower);
+}
+```
+
+Esta función aumenta la potencia mientras el jugador mantiene pulsada la tecla.
+
+La línea más importante es esta:
+
+```js
+powerShot.power += powerShot.chargeSpeed;
+```
+
+Cada vez que se ejecute la función, la potencia aumentará un poco.
+
+Después usamos `clamp()` para asegurarnos de que la potencia nunca supere el máximo permitido:
+
+```js
+powerShot.power = clamp(powerShot.power, powerShot.minPower, powerShot.maxPower);
+```
+
+De momento, el Power Shot no moverá el balón. Solo estamos preparando la carga.
+
+Añadimos estas funciones al archivo JavaScript:
+
+```js
+function startPowerShot() {
+  if (powerShot.charging) {
+    return;
+  }
+
+  powerShot.charging = true;
+  powerShot.power = powerShot.minPower;
+
+  setState("Cargando Power Shot...");
+}
+
+function updatePowerShot() {
+  if (!powerShot.charging) {
+    return;
+  }
+
+  powerShot.power += powerShot.chargeSpeed;
+  powerShot.power = clamp(powerShot.power, powerShot.minPower, powerShot.maxPower);
+}
+```
+
+Con esto ya tenemos preparada la parte que permite empezar a cargar potencia y aumentarla poco a poco.
+
+En la siguiente sección conectaremos esta lógica con el teclado.
 
 # Autor
 
