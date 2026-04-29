@@ -149,6 +149,159 @@ El archivo `bot-league-power-shot.css` contendrá los estilos básicos de la pá
 
 El archivo `bot-league-power-shot.js` contendrá toda la lógica de la escena.
 
+## Un diseño sencillo para centrar la atención
+
+Ahora vamos a preparar los estilos básicos de la página.
+
+El objetivo no es crear una interfaz compleja, sino separar bien la zona de juego y el panel de información. Así podremos ver el `canvas`, consultar el estado de la escena y recordar los controles principales.
+
+Usaremos una estructura parecida a la de otras mini prácticas:
+
+* una zona principal para el `canvas`
+* un panel lateral con información
+* bloques para estado, controles y mecánica
+* colores oscuros para que la escena destaque
+
+`bot-league-power-shot.css`
+
+```css
+:root {
+  --bg: #10131a;
+  --panel: #1b2232;
+  --panel-2: #242d42;
+  --text: #f4f7ff;
+  --muted: #b6c2dd;
+  --accent: #8eb7ff;
+  --field: #2c8f4a;
+  --power: #ffd54a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #0d1118, #121827 60%, #0f131d);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 16px;
+}
+
+.stage,
+.panel {
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  background: var(--field);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.block {
+  background: var(--panel-2);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.block h2 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+#state {
+  margin: 0;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+```
+
+Hemos definido algunos colores como variables CSS:
+
+```css
+:root {
+  --bg: #10131a;
+  --panel: #1b2232;
+  --panel-2: #242d42;
+  --text: #f4f7ff;
+  --muted: #b6c2dd;
+  --accent: #8eb7ff;
+  --field: #2c8f4a;
+  --power: #ffd54a;
+}
+```
+
+Esto nos permite reutilizar los mismos colores en distintas partes de la interfaz sin repetir valores todo el tiempo.
+
+También hemos utilizado un diseño en dos columnas:
+
+```css
+.layout {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 16px;
+}
+```
+
+La primera columna tendrá más espacio porque contiene el `canvas`. La segunda será más estrecha y mostrará la información de la escena.
+
+Por último, hacemos que el `canvas` ocupe todo el ancho disponible dentro de su contenedor:
+
+```css
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  background: var(--field);
+}
+```
+
+Aunque el tamaño real del `canvas` está definido en el HTML, esta regla permite que se adapte mejor al espacio disponible en pantalla.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
