@@ -12,8 +12,8 @@
   * [Técnicas de recuperación con retransmisión](#t%C3%A9cnicas-de-recuperaci%C3%B3n-con-retransmisi%C3%B3n)
   * [Técnicas de recuperación sin retransmisión](#t%C3%A9cnicas-de-recuperaci%C3%B3n-sin-retransmisi%C3%B3n)
     * [Corrección de errores (FEC)](#correcci%C3%B3n-de-errores-fec)
-      * [Intuición sobre la detección de errores](#intuici%C3%B3n-sobre-la-detecci%C3%B3n-de-errores)
-      * [Intuición sobre la corrección de errores](#intuici%C3%B3n-sobre-correcci%C3%B3n-de-errores)
+      * [Idea básica de la detección de errores](#intuici%C3%B3n-sobre-la-detecci%C3%B3n-de-errores)
+      * [Concepto básico sobre la corrección de errores](#intuici%C3%B3n-sobre-correcci%C3%B3n-de-errores)
       * [FEC genérico](#fec-gen%C3%A9rico)
         * [Ejercicio 1](#ejercicio-1)
       * [FEC para audio](#fec-para-audio)
@@ -79,7 +79,7 @@ Se basan en dos principios: **redundancia** y **percepción subjetiva**.
 
 Estas técnicas se basan en introducir **redundancia** en la información enviada, y a partir de ella lograr **recuperar el paquete original** perdido.
 
-### Intuición sobre la detección de errores
+### Idea básica de la detección de errores
 
 Primero veremos de forma intuitiva cómo funciona la **detección de errores**. 
 
@@ -101,7 +101,7 @@ Cuando llega un paquete en el receptor, se comprueba este criterio de paridad pa
 
 Si el dato tiene un número impar de bits, se tiene la certeza de que es **incorrecto**, y se descarta.
 
-### Intuición sobre corrección de errores
+### Concepto básico sobre corrección de errores
 
 Hay un efecto conocido de los [rayos cósmicos](https://es.wikipedia.org/wiki/Radiaci%C3%B3n_c%C3%B3smica) sobre las memorias de silicio: [el cambio de un bit](https://en.wikipedia.org/wiki/Soft_error). 
 
