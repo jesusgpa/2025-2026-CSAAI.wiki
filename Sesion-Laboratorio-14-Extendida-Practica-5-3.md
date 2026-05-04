@@ -3359,6 +3359,150 @@ Después de esta sección, cuando la nave impacte contra un obstáculo:
 
 Con esto el impacto se entiende mucho mejor y la escena gana bastante fuerza visual.
 
+## Mejoras opcionales
+
+La escena ya tiene una base funcional:
+
+* fondo espacial
+* trinchera wireframe
+* nave controlable
+* obstáculos
+* detección de impactos
+* explosión al chocar
+* reinicio de la partida
+
+A partir de aquí se pueden añadir muchas mejoras. Algunas son visuales y otras afectan a la mecánica del juego.
+
+### Añadir puntuación
+
+Una mejora sencilla sería contar cuántos obstáculos ha esquivado la nave.
+
+Cada vez que un obstáculo pasa de largo sin impactar, podríamos sumar un punto.
+
+Por ejemplo:
+
+```js
+let score = 0;
+```
+
+Después podríamos mostrar la puntuación en el panel lateral o directamente sobre el `canvas`.
+
+### Aumentar la velocidad poco a poco
+
+También se puede hacer que la trinchera y los obstáculos vayan más rápido con el tiempo.
+
+Esto haría que la partida empezase tranquila y se volviese más difícil poco a poco.
+
+Por ejemplo, podríamos tener una variable:
+
+```js
+let gameSpeed = 1;
+```
+
+Y usarla para modificar la velocidad de los obstáculos y de las líneas de la trinchera.
+
+### Añadir un HUD retro
+
+Un HUD es la información del juego que aparece sobre la escena principal.
+
+Podríamos mostrar:
+
+* velocidad
+* puntuación
+* distancia recorrida
+* estado de la nave
+
+Por ejemplo:
+
+```text
+VELOCIDAD: 820
+DISTANCIA: 2400
+ESCUDOS: 3
+```
+
+Esto reforzaría mucho la estética arcade.
+
+### Añadir sonidos
+
+Otra mejora interesante sería añadir sonido:
+
+* sonido de motor
+* sonido de impacto
+* sonido de explosión
+* música de fondo
+
+Para ello podríamos usar elementos `audio` o crear los sonidos desde JavaScript con la Web Audio API.
+
+### Crear diferentes tipos de obstáculos
+
+Ahora todos los obstáculos son parecidos.
+
+Podríamos crear varios tipos:
+
+* bloques bajos
+* torres altas
+* puertas estrechas
+* módulos laterales
+* obstáculos móviles
+
+Cada tipo podría tener un tamaño y un comportamiento distinto.
+
+### Añadir disparos
+
+La nave podría disparar hacia el fondo de la trinchera.
+
+Esto permitiría destruir algunos obstáculos antes de llegar a ellos.
+
+Para hacerlo habría que crear:
+
+* un array de disparos
+* una función para actualizarlos
+* una función para dibujarlos
+* una detección de colisión entre disparos y obstáculos
+
+### Añadir una misión final
+
+La escena podría tener un objetivo final.
+
+Por ejemplo:
+
+* recorrer una distancia determinada
+* llegar al final de la trinchera
+* destruir un núcleo de energía
+* sobrevivir durante cierto tiempo
+
+Esto convertiría la escena en un pequeño juego completo.
+
+### Mejorar la explosión
+
+La explosión actual usa partículas sencillas.
+
+Se podría mejorar añadiendo:
+
+* fragmentos de la nave
+* diferentes colores
+* partículas más rápidas
+* una onda expansiva
+* humo que desaparece poco a poco
+
+### Añadir movimiento lateral a la trinchera
+
+Otra posibilidad sería mover ligeramente el centro de la trinchera hacia los lados.
+
+Eso daría la sensación de que la nave sigue un recorrido curvo, aunque sigamos trabajando en 2D.
+
+### Cambiar la estética
+
+La práctica usa una estética retro azulada, pero se podría modificar:
+
+* estilo verde de terminal antiguo
+* estilo rojo de alarma
+* estilo neón tipo Tron
+* estilo más oscuro y militar
+* estilo más colorido de recreativa
+
+Cambiar colores y grosores de línea puede transformar mucho la escena sin tocar la mecánica principal.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
