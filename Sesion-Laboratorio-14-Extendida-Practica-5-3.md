@@ -2618,13 +2618,18 @@ Todavía no detectamos impactos, pero ya tenemos un primer reto visual: esquivar
 
 Ahora que ya tenemos obstáculos acercándose al jugador, vamos a comprobar si alguno impacta contra la nave.
 
-No haremos una colisión perfecta pixel a pixel. Para esta práctica usaremos una solución más sencilla: comparar dos rectángulos aproximados.
+Podríamos comparar directamente el rectángulo de la nave con el rectángulo de cada obstáculo en pantalla, pero en esta escena eso no funcionaría bien.
 
-Cada obstáculo ya tiene una posición proyectada en pantalla gracias a `projectObstacle()`.
+El motivo es que estamos simulando profundidad.
 
-La nave también tiene una posición en pantalla gracias al objeto `player`.
+Un obstáculo puede verse grande en pantalla, pero todavía no estar exactamente en la misma zona de profundidad que la nave. También puede ocurrir lo contrario: un obstáculo puede estar en primerísimo plano, pero ya haber pasado por delante de la nave.
 
-Si el rectángulo de un obstáculo se solapa con el rectángulo de la nave, consideraremos que ha habido impacto.
+Por eso vamos a usar dos comprobaciones:
+
+* primero comprobaremos si el obstáculo está cerca de la profundidad de la nave
+* después comprobaremos si sus rectángulos se solapan en pantalla
+
+De esta forma, la colisión será más justa.
 
 ### Añadir el estado de la partida
 
@@ -2652,44 +2657,74 @@ const starLimitY = 350;
 const trenchHorizonY = 150;
 ```
 
-### Crear la función de colisión
+La variable `gameOver` empezará con valor `false`.
 
-Ahora vamos a trabajar en `js/obstacles.js`.
+Cuando la nave choque contra un obstáculo, cambiaremos su valor a `true`.
 
-Añade esta función al final del fichero:
+### Añadir profundidad ficticia a la nave
+
+Los obstáculos tienen una propiedad `z`, que representa su profundidad.
+
+Para comparar correctamente la posición de los obstáculos con la nave, también vamos a dar a la nave una profundidad ficticia.
+
+Modifica el objeto `player` en `js/player.js`:
 
 ```js
-function checkObstacleCollisions() {
+const player = {
+  x: canvas.width / 2,
+  y: canvas.height - 95,
+  width: 92,
+  height: 58,
+  speed: 4.2,
+  vx: 0,
+  vy: 0,
+  roll: 0,
+  z: 0.22
+};
+```
+
+La propiedad nueva es esta:
+
+```js
+z: 0.22
+```
+
+La nave seguirá dibujándose en la parte inferior del `canvas`.
+
+Este valor `z` no cambia su posición visual. Solo nos sirve para saber cuándo un obstáculo está pasando realmente por su zona.
+
+### Actualizar obstáculos solo mientras la partida sigue activa
+
+Ahora vamos a modificar `updateObstacles()` en `js/obstacles.js`.
+
+Sustituye la función por esta versión:
+
+```js
+function updateObstacles() {
   if (gameOver) {
     return;
   }
 
-  const playerBox = {
-    x: player.x - player.width * 0.32,
-    y: player.y - player.height * 0.35,
-    width: player.width * 0.64,
-    height: player.height * 0.7
-  };
+  obstacleTimer++;
+
+  if (obstacleTimer > 80) {
+    createObstacle();
+    obstacleTimer = 0;
+  }
 
   for (const obstacle of obstacles) {
-    const projected = projectObstacle(obstacle);
+    obstacle.z -= 0.006;
+  }
 
-    const obstacleBox = {
-      x: projected.x - projected.width / 2,
-      y: projected.y - projected.height,
-      width: projected.width,
-      height: projected.height
-    };
-
-    if (rectsOverlap(playerBox, obstacleBox)) {
-      gameOver = true;
-      stateText.textContent = "Impacto en la trinchera";
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+    if (obstacles[i].z <= 0.05) {
+      obstacles.splice(i, 1);
     }
   }
 }
 ```
 
-La primera comprobación evita seguir revisando impactos si la partida ya ha terminado:
+La primera comprobación detiene la actualización de obstáculos si ya ha habido un impacto:
 
 ```js
 if (gameOver) {
@@ -2697,130 +2732,21 @@ if (gameOver) {
 }
 ```
 
-Después creamos un rectángulo aproximado para la nave:
+También hemos cambiado el momento en el que eliminamos los obstáculos:
 
 ```js
-const playerBox = {
-  x: player.x - player.width * 0.32,
-  y: player.y - player.height * 0.35,
-  width: player.width * 0.64,
-  height: player.height * 0.7
-};
-```
-
-No usamos toda la anchura de la nave porque las alas sobresalen bastante. Si usáramos un rectángulo demasiado grande, algunos impactos parecerían injustos.
-
-Después recorremos los obstáculos y calculamos su rectángulo:
-
-```js
-const projected = projectObstacle(obstacle);
-
-const obstacleBox = {
-  x: projected.x - projected.width / 2,
-  y: projected.y - projected.height,
-  width: projected.width,
-  height: projected.height
-};
-```
-
-Por último, comprobamos si los dos rectángulos se solapan:
-
-```js
-if (rectsOverlap(playerBox, obstacleBox)) {
-  gameOver = true;
-  stateText.textContent = "Impacto en la trinchera";
+if (obstacles[i].z <= 0.05) {
+  obstacles.splice(i, 1);
 }
 ```
 
-### Comprobar si dos rectángulos se solapan
-
-Añade también esta función en `js/obstacles.js`:
-
-```js
-function rectsOverlap(a, b) {
-  return (
-    a.x < b.x + b.width &&
-    a.x + a.width > b.x &&
-    a.y < b.y + b.height &&
-    a.y + a.height > b.y
-  );
-}
-```
-
-Esta función devuelve `true` cuando dos rectángulos se pisan.
-
-La condición puede parecer un poco larga, pero la idea es sencilla:
-
-* el rectángulo `a` no está completamente a la derecha de `b`
-* el rectángulo `a` no está completamente a la izquierda de `b`
-* el rectángulo `a` no está completamente debajo de `b`
-* el rectángulo `a` no está completamente encima de `b`
-
-Si ninguna de esas separaciones ocurre, entonces los rectángulos se solapan.
-
-### Actualizar obstáculos solo mientras la partida sigue activa
-
-Ahora modificamos `updateObstacles()` para que los obstáculos dejen de avanzar si hay impacto.
-
-Sustituye esta versión:
-
-```js
-function updateObstacles() {
-  obstacleTimer++;
-
-  if (obstacleTimer > 80) {
-    createObstacle();
-    obstacleTimer = 0;
-  }
-
-  for (const obstacle of obstacles) {
-    obstacle.z -= 0.006;
-  }
-
-  for (let i = obstacles.length - 1; i >= 0; i--) {
-    if (obstacles[i].z <= 0.12) {
-      obstacles.splice(i, 1);
-    }
-  }
-}
-```
-
-por esta:
-
-```js
-function updateObstacles() {
-  if (gameOver) {
-    return;
-  }
-
-  obstacleTimer++;
-
-  if (obstacleTimer > 80) {
-    createObstacle();
-    obstacleTimer = 0;
-  }
-
-  for (const obstacle of obstacles) {
-    obstacle.z -= 0.006;
-  }
-
-  for (let i = obstacles.length - 1; i >= 0; i--) {
-    if (obstacles[i].z <= 0.12) {
-      obstacles.splice(i, 1);
-    }
-  }
-}
-```
-
-Con esto, cuando la nave choque, los obstáculos dejarán de avanzar.
+Así los obstáculos se eliminan cuando ya han pasado claramente por la zona de la nave.
 
 ### Actualizar la nave solo mientras no haya impacto
 
 También podemos evitar que la nave siga moviéndose después del choque.
 
-En `js/player.js`, modifica `updatePlayer()`.
-
-Añade esta comprobación al principio:
+En `js/player.js`, modifica `updatePlayer()` añadiendo esta comprobación al principio:
 
 ```js
 function updatePlayer() {
@@ -2855,6 +2781,119 @@ function updatePlayer() {
 }
 ```
 
+Cuando `gameOver` sea `true`, la función terminará inmediatamente y la nave dejará de moverse.
+
+### Crear la función de colisión
+
+Ahora vamos a añadir la detección de impactos en `js/obstacles.js`.
+
+Añade esta función al final del fichero:
+
+```js
+function checkObstacleCollisions() {
+  if (gameOver) {
+    return;
+  }
+
+  const zTolerance = 0.055;
+
+  const playerBox = {
+    x: player.x - player.width * 0.28,
+    y: player.y - player.height * 0.28,
+    width: player.width * 0.56,
+    height: player.height * 0.56
+  };
+
+  for (const obstacle of obstacles) {
+    const sameDepth = Math.abs(obstacle.z - player.z) < zTolerance;
+
+    if (!sameDepth) {
+      continue;
+    }
+
+    const projected = projectObstacle(obstacle);
+
+    const obstacleBox = {
+      x: projected.x - projected.width * 0.38,
+      y: projected.y - projected.height * 0.75,
+      width: projected.width * 0.76,
+      height: projected.height * 0.55
+    };
+
+    if (rectsOverlap(playerBox, obstacleBox)) {
+      gameOver = true;
+      stateText.textContent = "Impacto en la trinchera";
+      return;
+    }
+  }
+}
+```
+
+La parte más importante es esta:
+
+```js
+const sameDepth = Math.abs(obstacle.z - player.z) < zTolerance;
+```
+
+Con esta línea comprobamos si el obstáculo está cerca de la profundidad de la nave.
+
+Si el obstáculo está demasiado lejos o ya ha pasado, no comprobamos la colisión:
+
+```js
+if (!sameDepth) {
+  continue;
+}
+```
+
+Solo cuando el obstáculo está en la misma zona de profundidad, calculamos su rectángulo proyectado en pantalla:
+
+```js
+const projected = projectObstacle(obstacle);
+```
+
+Después creamos un rectángulo aproximado para el obstáculo:
+
+```js
+const obstacleBox = {
+  x: projected.x - projected.width * 0.38,
+  y: projected.y - projected.height * 0.75,
+  width: projected.width * 0.76,
+  height: projected.height * 0.55
+};
+```
+
+También hemos creado un rectángulo aproximado para la nave:
+
+```js
+const playerBox = {
+  x: player.x - player.width * 0.28,
+  y: player.y - player.height * 0.28,
+  width: player.width * 0.56,
+  height: player.height * 0.56
+};
+```
+
+No usamos todo el tamaño visual de la nave, porque las alas sobresalen bastante. Si usáramos un rectángulo demasiado grande, algunos impactos parecerían injustos.
+
+### Comprobar si dos rectángulos se solapan
+
+Añade también esta función en `js/obstacles.js`:
+
+```js
+function rectsOverlap(a, b) {
+  return (
+    a.x < b.x + b.width &&
+    a.x + a.width > b.x &&
+    a.y < b.y + b.height &&
+    a.y + a.height > b.y
+  );
+}
+```
+
+Esta función devuelve `true` cuando dos rectángulos se pisan.
+
+La idea es sencilla: si dos rectángulos no están separados ni en horizontal ni en vertical, entonces se están solapando.
+
 ### Llamar a la detección de impactos
 
 Ahora modificamos `update()` en `js/main.js`.
@@ -2882,10 +2921,10 @@ function update() {
 
 Así, en cada frame:
 
-1. actualizamos el tiempo,
-2. actualizamos la nave,
-3. actualizamos los obstáculos,
-4. comprobamos si alguno ha impactado con la nave.
+1. actualizamos el tiempo
+2. actualizamos la nave
+3. actualizamos los obstáculos
+4. comprobamos si algún obstáculo impacta contra la nave
 
 ### Mostrar un mensaje sobre el canvas
 
@@ -2952,7 +2991,17 @@ function resetGame() {
 }
 ```
 
-Y añade este evento en `js/main.js`:
+Esta función:
+
+* elimina todos los obstáculos
+* reinicia el temporizador de obstáculos
+* coloca la nave en su posición inicial
+* pone sus velocidades a cero
+* elimina la inclinación
+* vuelve a poner `gameOver` a `false`
+* actualiza el texto del panel lateral
+
+Por último, añade este evento en `js/main.js`:
 
 ```js
 document.addEventListener("keydown", function (event) {
@@ -2962,20 +3011,22 @@ document.addEventListener("keydown", function (event) {
 });
 ```
 
-Este evento permite reiniciar la escena pulsando `R`.
+Este evento permite reiniciar la escena pulsando la tecla `R`.
 
-### Resumen del cambio
+### Resultado
 
 Después de esta sección, la escena ya tiene una mecánica básica:
 
-* aparecen obstáculos,
-* la nave puede esquivarlos,
-* si un obstáculo toca la nave, se produce un impacto,
-* la escena se detiene,
-* aparece un mensaje,
-* se puede reiniciar con `R`.
+* aparecen obstáculos dentro de la trinchera
+* la nave puede esquivarlos
+* cada obstáculo solo puede impactar cuando está cerca de la profundidad de la nave
+* si hay impacto, la escena se detiene
+* aparece un mensaje sobre el `canvas`
+* se puede reiniciar con la tecla `R`
 
-Todavía se puede mejorar mucho, pero ya tenemos un pequeño juego funcional.
+La clave de esta sección es que la colisión no depende solo de lo que vemos en pantalla. También tiene en cuenta una profundidad ficticia.
+
+Esto hace que el juego se sienta mucho más justo.
 
 # Autor
 
