@@ -2272,6 +2272,347 @@ La nave quedará dentro de una zona limitada y se inclinará suavemente al despl
 
 Esto ayuda a que el movimiento parezca más de nave y menos de icono arrastrado por una hoja de cálculo.
 
+## Crear obstáculos con falsa profundidad
+
+Ahora que la nave ya se puede mover, vamos a añadir obstáculos dentro de la trinchera.
+
+Los obstáculos aparecerán al fondo y se acercarán poco a poco al jugador. Para simular esa profundidad, cada obstáculo tendrá una propiedad `z`.
+
+La idea será esta:
+
+* `z` grande → obstáculo lejano
+* `z` pequeño → obstáculo cercano
+* cuanto más cerca esté, más grande se dibujará
+
+Para mantener el código ordenado, crearemos un nuevo fichero JavaScript.
+
+Actualiza la estructura de la carpeta `js`:
+
+```text
+js/
+  config.js
+  background.js
+  trench.js
+  player.js
+  obstacles.js
+  main.js
+```
+
+Ahora modifica el archivo `retro-starfighter-trench-run.html` y añade `obstacles.js` antes de `main.js`:
+
+```html
+<script src="js/config.js" defer></script>
+<script src="js/background.js" defer></script>
+<script src="js/trench.js" defer></script>
+<script src="js/player.js" defer></script>
+<script src="js/obstacles.js" defer></script>
+<script src="js/main.js" defer></script>
+```
+
+Es importante que `obstacles.js` se cargue antes que `main.js`, porque el fichero principal llamará a funciones definidas en `obstacles.js`.
+
+Crea el archivo `js/obstacles.js` y añade este código:
+
+```js
+const obstacles = [];
+
+let obstacleTimer = 0;
+
+function createObstacle() {
+  obstacles.push({
+    x: Math.random() * 2 - 1,
+    z: 1,
+    width: Math.random() * 28 + 32,
+    height: Math.random() * 34 + 34
+  });
+}
+
+function updateObstacles() {
+  obstacleTimer++;
+
+  if (obstacleTimer > 80) {
+    createObstacle();
+    obstacleTimer = 0;
+  }
+
+  for (const obstacle of obstacles) {
+    obstacle.z -= 0.006;
+  }
+
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+    if (obstacles[i].z <= 0.12) {
+      obstacles.splice(i, 1);
+    }
+  }
+}
+
+function projectObstacle(obstacle) {
+  const depth = Math.max(obstacle.z, 0.12);
+
+  const scale = 1 / depth;
+
+  const baseY = trench.innerTopY + 20;
+  const rangeY = canvas.height - baseY + 80;
+
+  return {
+    x: canvas.width / 2 + obstacle.x * scale * 120,
+    y: baseY + (1 - depth) * rangeY,
+    width: obstacle.width * scale,
+    height: obstacle.height * scale
+  };
+}
+
+function drawObstacles() {
+  for (const obstacle of obstacles) {
+    const projected = projectObstacle(obstacle);
+    drawObstacle(projected);
+  }
+}
+
+function drawObstacle(obstacle) {
+  ctx.save();
+
+  ctx.fillStyle = "rgba(12, 30, 50, 0.95)";
+  ctx.strokeStyle = "#ff5c7a";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.rect(
+    obstacle.x - obstacle.width / 2,
+    obstacle.y - obstacle.height,
+    obstacle.width,
+    obstacle.height
+  );
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgba(255, 180, 190, 0.65)";
+  ctx.lineWidth = 1;
+
+  ctx.beginPath();
+  ctx.moveTo(obstacle.x - obstacle.width / 2, obstacle.y - obstacle.height * 0.65);
+  ctx.lineTo(obstacle.x + obstacle.width / 2, obstacle.y - obstacle.height * 0.65);
+
+  ctx.moveTo(obstacle.x - obstacle.width * 0.2, obstacle.y - obstacle.height);
+  ctx.lineTo(obstacle.x - obstacle.width * 0.2, obstacle.y);
+
+  ctx.moveTo(obstacle.x + obstacle.width * 0.22, obstacle.y - obstacle.height);
+  ctx.lineTo(obstacle.x + obstacle.width * 0.22, obstacle.y);
+
+  ctx.stroke();
+
+  ctx.restore();
+}
+```
+
+### Crear el array de obstáculos
+
+Primero creamos un array vacío:
+
+```js
+const obstacles = [];
+```
+
+Ahí guardaremos todos los obstáculos que estén activos en la escena.
+
+También usamos una variable `obstacleTimer`:
+
+```js
+let obstacleTimer = 0;
+```
+
+Esta variable nos permitirá crear obstáculos cada cierto tiempo.
+
+### Crear un obstáculo
+
+La función `createObstacle()` añade un nuevo obstáculo al array:
+
+```js
+function createObstacle() {
+  obstacles.push({
+    x: Math.random() * 2 - 1,
+    z: 1,
+    width: Math.random() * 28 + 32,
+    height: Math.random() * 34 + 34
+  });
+}
+```
+
+Cada obstáculo tiene:
+
+* `x`: posición lateral dentro de la trinchera
+* `z`: distancia al jugador
+* `width`: anchura base
+* `height`: altura base
+
+La posición `x` se calcula así:
+
+```js
+x: Math.random() * 2 - 1,
+```
+
+Esto genera un valor entre `-1` y `1`.
+
+* `-1` estará hacia la izquierda
+* `0` estará en el centro
+* `1` estará hacia la derecha
+
+### Actualizar los obstáculos
+
+La función `updateObstacles()` se encarga de crear obstáculos y acercarlos al jugador:
+
+```js
+function updateObstacles() {
+  obstacleTimer++;
+
+  if (obstacleTimer > 80) {
+    createObstacle();
+    obstacleTimer = 0;
+  }
+
+  for (const obstacle of obstacles) {
+    obstacle.z -= 0.006;
+  }
+
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+    if (obstacles[i].z <= 0.12) {
+      obstacles.splice(i, 1);
+    }
+  }
+}
+```
+
+Primero aumenta el contador.
+
+Cuando el contador pasa de `80`, se crea un nuevo obstáculo.
+
+Después, todos los obstáculos reducen su valor de `z`:
+
+```js
+obstacle.z -= 0.006;
+```
+
+Eso hace que se acerquen al jugador.
+
+Por último, eliminamos los obstáculos que ya están demasiado cerca y han salido de la zona útil:
+
+```js
+if (obstacles[i].z <= 0.12) {
+  obstacles.splice(i, 1);
+}
+```
+
+### Proyectar un obstáculo en pantalla
+
+Los obstáculos tienen una posición lógica, pero necesitamos convertirla en una posición de pantalla.
+
+Eso lo hacemos en `projectObstacle()`:
+
+```js
+function projectObstacle(obstacle) {
+  const depth = Math.max(obstacle.z, 0.12);
+
+  const scale = 1 / depth;
+
+  const baseY = trench.innerTopY + 20;
+  const rangeY = canvas.height - baseY + 80;
+
+  return {
+    x: canvas.width / 2 + obstacle.x * scale * 120,
+    y: baseY + (1 - depth) * rangeY,
+    width: obstacle.width * scale,
+    height: obstacle.height * scale
+  };
+}
+```
+
+La parte más importante es esta:
+
+```js
+const scale = 1 / depth;
+```
+
+Cuando `z` baja, `scale` sube.
+
+Eso significa que el obstáculo se dibuja más grande al acercarse.
+
+### Dibujar los obstáculos
+
+La función `drawObstacles()` recorre el array y dibuja cada obstáculo:
+
+```js
+function drawObstacles() {
+  for (const obstacle of obstacles) {
+    const projected = projectObstacle(obstacle);
+    drawObstacle(projected);
+  }
+}
+```
+
+Cada obstáculo proyectado se dibuja con `drawObstacle()`.
+
+Hemos usado rectángulos con líneas interiores para que parezcan módulos o bloques tecnológicos dentro de la trinchera.
+
+### Actualizar el bucle principal
+
+Ahora modificamos la función `update()` en `js/main.js`.
+
+Sustituye esta versión:
+
+```js
+function update() {
+  time++;
+  updatePlayer();
+}
+```
+
+por esta:
+
+```js
+function update() {
+  time++;
+  updatePlayer();
+  updateObstacles();
+}
+```
+
+Ahora modificamos también `drawScene()`.
+
+Sustituye esta versión:
+
+```js
+function drawScene() {
+  clearCanvas();
+  drawSpaceBackground();
+  drawTrench();
+  drawPlayer();
+}
+```
+
+por esta:
+
+```js
+function drawScene() {
+  clearCanvas();
+  drawSpaceBackground();
+  drawTrench();
+  drawObstacles();
+  drawPlayer();
+}
+```
+
+El orden de dibujo es importante:
+
+1. Fondo espacial.
+2. Trinchera.
+3. Obstáculos.
+4. Nave del jugador.
+
+Así los obstáculos aparecen dentro de la trinchera y la nave queda siempre en primer plano.
+
+Si todo está bien conectado, ahora deberían aparecer obstáculos al fondo de la trinchera y acercarse poco a poco hacia el jugador.
+
+Todavía no detectamos impactos, pero ya tenemos un primer reto visual: esquivar los bloques que vienen hacia la nave.
 
 # Autor
 
