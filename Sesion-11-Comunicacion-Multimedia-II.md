@@ -257,7 +257,7 @@ Por ejemplo, en una videollamada, el sistema puede reducir temporalmente:
 
 La idea es sencilla:
 
-Si la red no puede transportar tanto caudal, el emisor reduce la calidad para adaptarse a lo que la red sí puede soportar.
+**Si la red no puede transportar tanto caudal, el emisor reduce la calidad para adaptarse a lo que la red sí puede soportar.**
 
 ### Codificadores adaptativos
 
@@ -283,7 +283,9 @@ El resultado es que el vídeo se ve con menos calidad, pero sigue siendo reconoc
 
 Dicho de forma simple:
 
-Se sacrifica detalle para mantener la transmisión.
+**Se sacrifica detalle para mantener la transmisión.**
+
+Algunos codificadores modernos, como **Opus en audio** o **H.264, H.265 y AV1 en vídeo**, permiten ajustar la calidad de la señal según las condiciones de la red. Si hay menos ancho de banda disponible, el codificador puede reducir la cantidad de información enviada para mantener la transmisión activa.
 
 ### Algoritmos de adaptación de la tasa de envío
 
@@ -300,6 +302,8 @@ Con esa información, el emisor ajusta el caudal.
 Si detecta que el RTT aumenta o que se pierden muchos paquetes, interpreta que la red puede estar congestionada y reduce la tasa de envío.
 
 Si la conexión mejora, puede aumentar progresivamente la tasa para recuperar calidad.
+
+Ejemplos de este tipo de mecanismos aparecen en **TCP**, en **RTP/RTCP** y en sistemas de comunicación en tiempo real como **WebRTC**.
 
 ## Descargas
 
