@@ -431,6 +431,14 @@ En esta escena, las estrellas estarán muy lejos. Por eso no las moveremos hacia
 
 La sensación de velocidad no vendrá del cielo, sino de la trinchera que dibujaremos después.
 
+También añadiremos algunos elementos decorativos al fondo:
+
+* un planeta en la parte derecha
+* una nave enemiga lejana en la parte izquierda
+* dos pequeñas naves de escolta
+
+Estos elementos no participarán en la mecánica del juego. Formarán parte del decorado y ayudarán a crear una escena con más escala y más sensación de amenaza.
+
 Para crear las estrellas, añadimos este array después de las variables iniciales:
 
 ```js
@@ -470,14 +478,15 @@ function drawSpaceBackground() {
   ctx.fillStyle = "#02040c";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  drawPlanet();
   drawStars();
+  drawPlanet();
+  drawEnemyFleet();
 }
 ```
 
-Esta función pinta primero el fondo oscuro y después dibuja un planeta decorativo y las estrellas.
+Esta función pinta primero el fondo oscuro y después dibuja las estrellas, el planeta y la flota enemiga.
 
-Añadimos también la función `drawPlanet()`:
+Añadimos la función `drawPlanet()`:
 
 ```js
 function drawPlanet() {
@@ -533,6 +542,103 @@ const alpha = 0.35 + Math.sin(time * star.twinkleSpeed + star.phase) * 0.3;
 
 Gracias a la fase inicial de cada estrella, no todas brillan al mismo tiempo.
 
+Ahora añadimos la flota enemiga.
+
+Primero creamos una función `drawEnemyFleet()`:
+
+```js
+function drawEnemyFleet() {
+  drawEnemyShip(135, 78, 1.05, 0.32);
+  drawEnemyShip(72, 120, 0.38, 0.18);
+  drawEnemyShip(218, 116, 0.34, 0.16);
+}
+```
+
+Esta función dibuja una nave principal y dos naves pequeñas de escolta.
+
+Cada llamada a `drawEnemyShip()` recibe cuatro valores:
+
+* `x`: posición horizontal
+* `y`: posición vertical
+* `scale`: tamaño de la nave
+* `alpha`: opacidad
+
+La nave principal se dibuja más grande y visible. Las escoltas se dibujan más pequeñas y más suaves para que parezcan estar más lejos.
+
+Ahora añadimos la función `drawEnemyShip()`:
+
+```js
+function drawEnemyShip(x, y, scale = 1, alpha = 0.25) {
+  ctx.save();
+
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.globalAlpha = alpha;
+
+  // Cuerpo principal
+  ctx.fillStyle = "#0f1628";
+  ctx.beginPath();
+  ctx.moveTo(-90, 0);
+  ctx.lineTo(55, -16);
+  ctx.lineTo(95, 0);
+  ctx.lineTo(55, 16);
+  ctx.closePath();
+  ctx.fill();
+
+  // Parte superior de la nave
+  ctx.beginPath();
+  ctx.moveTo(-10, -12);
+  ctx.lineTo(28, -22);
+  ctx.lineTo(42, -12);
+  ctx.lineTo(0, -6);
+  ctx.closePath();
+  ctx.fill();
+
+  // Parte inferior de la nave
+  ctx.beginPath();
+  ctx.moveTo(-25, 7);
+  ctx.lineTo(25, 7);
+  ctx.lineTo(12, 16);
+  ctx.lineTo(-18, 15);
+  ctx.closePath();
+  ctx.fill();
+
+  // Contorno suave
+  ctx.strokeStyle = "rgba(190, 220, 255, 0.25)";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(-90, 0);
+  ctx.lineTo(55, -16);
+  ctx.lineTo(95, 0);
+  ctx.lineTo(55, 16);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Motores o luces tenues
+  ctx.fillStyle = "rgba(130, 170, 255, 0.35)";
+  ctx.fillRect(-72, -4, 8, 3);
+  ctx.fillRect(-72, 1, 8, 3);
+
+  ctx.restore();
+}
+```
+
+Esta nave está formada por polígonos sencillos. No buscamos un diseño detallado, sino una silueta reconocible y amenazante.
+
+El uso de `ctx.save()` y `ctx.restore()` nos permite aplicar transformaciones solo a esta nave:
+
+```js
+ctx.translate(x, y);
+ctx.scale(scale, scale);
+ctx.globalAlpha = alpha;
+```
+
+Con `translate()` colocamos la nave en una posición concreta.
+
+Con `scale()` cambiamos su tamaño.
+
+Con `globalAlpha` controlamos su opacidad para que parezca más lejana y se integre mejor en el fondo.
+
 Ahora modificamos la función `drawScene()`:
 
 ```js
@@ -550,7 +656,7 @@ function update() {
 }
 ```
 
-No necesitamos mover las estrellas, porque forman parte del fondo lejano.
+No necesitamos mover las estrellas ni la flota enemiga, porque forman parte del fondo lejano.
 
 El código completo actualizado queda así:
 
@@ -589,8 +695,9 @@ function drawSpaceBackground() {
   ctx.fillStyle = "#02040c";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  drawPlanet();
   drawStars();
+  drawPlanet();
+  drawEnemyFleet();
 }
 
 function drawPlanet() {
@@ -631,6 +738,62 @@ function drawStars() {
   ctx.globalAlpha = 1;
 }
 
+function drawEnemyFleet() {
+  drawEnemyShip(135, 78, 1.05, 0.32);
+  drawEnemyShip(72, 120, 0.38, 0.18);
+  drawEnemyShip(218, 116, 0.34, 0.16);
+}
+
+function drawEnemyShip(x, y, scale = 1, alpha = 0.25) {
+  ctx.save();
+
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.globalAlpha = alpha;
+
+  ctx.fillStyle = "#0f1628";
+
+  ctx.beginPath();
+  ctx.moveTo(-90, 0);
+  ctx.lineTo(55, -16);
+  ctx.lineTo(95, 0);
+  ctx.lineTo(55, 16);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(-10, -12);
+  ctx.lineTo(28, -22);
+  ctx.lineTo(42, -12);
+  ctx.lineTo(0, -6);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(-25, 7);
+  ctx.lineTo(25, 7);
+  ctx.lineTo(12, 16);
+  ctx.lineTo(-18, 15);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(190, 220, 255, 0.25)";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(-90, 0);
+  ctx.lineTo(55, -16);
+  ctx.lineTo(95, 0);
+  ctx.lineTo(55, 16);
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.fillStyle = "rgba(130, 170, 255, 0.35)";
+  ctx.fillRect(-72, -4, 8, 3);
+  ctx.fillRect(-72, 1, 8, 3);
+
+  ctx.restore();
+}
+
 function drawScene() {
   clearCanvas();
   drawSpaceBackground();
@@ -646,7 +809,7 @@ function gameLoop() {
 gameLoop();
 ```
 
-Al abrir la página, ahora deberías ver un fondo espacial oscuro, con estrellas estáticas que parpadean suavemente y un pequeño planeta decorativo.
+Al abrir la página, ahora deberías ver un fondo espacial oscuro, con estrellas estáticas que parpadean suavemente, un planeta decorativo en la parte derecha y una pequeña flota enemiga lejana en la parte izquierda.
 
 Todavía no hay sensación de velocidad. Eso lo construiremos en la siguiente sección, cuando dibujemos la trinchera en forma de canal.
 
