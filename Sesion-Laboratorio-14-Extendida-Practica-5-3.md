@@ -1,5 +1,5 @@
 * Tiempo: 2h
-* Fecha: Jueves, XX de Mayo de 2026
+* Fecha: Jueves, 8 de Mayo de 2026
 
 # Retro Starfighter Trench Run
 
@@ -73,6 +73,93 @@ En esta mini práctica nos vamos a centrar en varias ideas importantes:
 Lo importante no será crear un juego completo, sino entender cómo se puede simular una escena de vuelo usando técnicas sencillas.
 
 A partir de esta base, después se podrían añadir muchas mejoras: disparos, explosiones, sonido, puntuación, niveles de velocidad, un HUD (Head-Up Display) retro o una misión final.
+
+## Preparar la interfaz y el `canvas`
+
+Empezaremos preparando la estructura básica de la página.
+
+La interfaz tendrá una zona principal con el `canvas`, donde dibujaremos la escena, y un panel lateral con información de estado, controles y una pequeña explicación de la mecánica.
+
+En esta mini práctica no vamos a utilizar imágenes externas. Casi todo el trabajo se hará desde JavaScript dibujando sobre el `canvas`.
+
+`retro-starfighter-trench-run.html`
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retro Starfighter Trench Run</title>
+  <link rel="stylesheet" href="retro-starfighter-trench-run.css">
+  <script src="retro-starfighter-trench-run.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Retro Starfighter Trench Run</h1>
+      <p>
+        Una escena retro en canvas para simular el vuelo de una nave por una
+        trinchera wireframe a toda velocidad.
+      </p>
+    </header>
+
+    <section class="layout">
+      <section class="stage">
+        <canvas id="gameCanvas" width="900" height="520"></canvas>
+      </section>
+
+      <aside class="panel">
+        <div class="block">
+          <h2>Estado</h2>
+          <p id="state">Preparado para entrar en la trinchera</p>
+        </div>
+
+        <div class="block">
+          <h2>Controles</h2>
+          <ul>
+            <li><strong>← / A</strong>: mover a la izquierda</li>
+            <li><strong>→ / D</strong>: mover a la derecha</li>
+            <li><strong>↑ / W</strong>: subir</li>
+            <li><strong>↓ / S</strong>: bajar</li>
+            <li><strong>R</strong>: reiniciar la escena</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h2>Mecánica</h2>
+          <ul>
+            <li>La nave se mueve dentro de una zona limitada.</li>
+            <li>La trinchera avanza hacia el jugador.</li>
+            <li>Los obstáculos aparecen al fondo y se acercan.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
+```
+
+El elemento principal será el canvas:
+
+```html
+<canvas id="gameCanvas" width="900" height="520"></canvas>
+```
+
+Desde JavaScript obtendremos una referencia a este elemento y usaremos su contexto de dibujo 2D para pintar el fondo, la trinchera, la nave y los obstáculos.
+
+También cargamos los archivos externos de la práctica:
+
+```html
+<link rel="stylesheet" href="retro-starfighter-trench-run.css">
+<script src="retro-starfighter-trench-run.js" defer></script>
+```
+
+El archivo `retro-starfighter-trench-run.css` contendrá los estilos básicos de la página.
+
+El archivo `retro-starfighter-trench-run.js` contendrá toda la lógica de la escena.
+
 
 # Autor
 
