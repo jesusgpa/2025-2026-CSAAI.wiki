@@ -160,6 +160,156 @@ El archivo `retro-starfighter-trench-run.css` contendrá los estilos básicos de
 
 El archivo `retro-starfighter-trench-run.js` contendrá toda la lógica de la escena.
 
+## Un diseño oscuro para una escena arcade
+
+Antes de empezar con JavaScript, vamos a preparar el aspecto visual de la página.
+
+Queremos una interfaz oscura, sencilla y con cierto aire de recreativa clásica. La parte más importante será el `canvas`, pero el panel lateral nos ayudará a mostrar el estado de la escena, los controles y la mecánica principal.
+
+`retro-starfighter-trench-run.css`
+
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top, #1d2a44 0, #050814 45%, #02030a 100%);
+  color: #f4f7fb;
+}
+
+.app {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+  font-size: 2.3rem;
+  letter-spacing: 0.04em;
+}
+
+.header p {
+  margin: 0;
+  max-width: 720px;
+  color: #b8c7df;
+  line-height: 1.5;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+.stage {
+  padding: 14px;
+  border: 1px solid rgba(120, 180, 255, 0.35);
+  border-radius: 18px;
+  background: rgba(5, 10, 25, 0.8);
+  box-shadow: 0 0 30px rgba(80, 160, 255, 0.15);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: #02040c;
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+}
+
+.block {
+  padding: 16px;
+  border: 1px solid rgba(120, 180, 255, 0.25);
+  border-radius: 16px;
+  background: rgba(8, 14, 32, 0.85);
+}
+
+.block h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #8fd3ff;
+}
+
+.block p {
+  margin: 0;
+  color: #dbe7f7;
+  line-height: 1.5;
+}
+
+.block ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #dbe7f7;
+  line-height: 1.6;
+}
+
+.block strong {
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+```
+
+Con estos estilos ya tendremos preparada la apariencia general de la práctica.
+
+La página queda dividida en dos zonas:
+
+* La zona principal, donde aparece el `canvas`
+* El panel lateral, donde mostramos el estado, los controles y la mecánica
+
+El selector `.layout` utiliza `grid` para colocar estas dos zonas en columnas:
+
+```css
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+```
+
+La primera columna ocupa todo el espacio disponible y la segunda mantiene un ancho fijo de `280px`.
+
+También hemos añadido una media query para que la interfaz se adapte mejor en pantallas estrechas:
+
+```css
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+```
+
+De esta forma, cuando no haya espacio suficiente, el panel lateral pasará debajo del `canvas`.
+
+Por último, el `canvas` tiene un fondo muy oscuro porque más adelante dibujaremos sobre él la trinchera, las estrellas, la nave y los obstáculos.
 
 # Autor
 
