@@ -496,14 +496,50 @@ function drawPlanet() {
 
   ctx.save();
 
-  ctx.globalAlpha = 0.35;
-  ctx.fillStyle = "#6f8cff";
+  // Halo suave para separar el planeta del fondo
+  const glow = ctx.createRadialGradient(
+    planetX, planetY, radius * 0.6,
+    planetX, planetY, radius * 1.8
+  );
+  glow.addColorStop(0, "rgba(140, 170, 255, 0.22)");
+  glow.addColorStop(1, "rgba(140, 170, 255, 0)");
+
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(planetX, planetY, radius * 1.8, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Cuerpo principal del planeta
+  const planetGradient = ctx.createRadialGradient(
+    planetX - 10, planetY - 12, 8,
+    planetX, planetY, radius
+  );
+  planetGradient.addColorStop(0, "#c9d7ff");
+  planetGradient.addColorStop(0.45, "#708eff");
+  planetGradient.addColorStop(1, "#344b9b");
+
+  ctx.fillStyle = planetGradient;
   ctx.beginPath();
   ctx.arc(planetX, planetY, radius, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.globalAlpha = 0.18;
-  ctx.strokeStyle = "#d6e4ff";
+  // Sombreado suave
+  ctx.globalAlpha = 0.22;
+  ctx.fillStyle = "#0a1020";
+  ctx.beginPath();
+  ctx.arc(planetX + 10, planetY + 8, radius - 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // Contorno
+  ctx.strokeStyle = "rgba(230, 240, 255, 0.35)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(planetX, planetY, radius, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Anillo
+  ctx.strokeStyle = "rgba(220, 232, 255, 0.45)";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.ellipse(planetX, planetY + 4, radius + 18, 12, -0.25, 0, Math.PI * 2);
@@ -568,15 +604,26 @@ La nave principal se dibuja más grande y visible. Las escoltas se dibujan más 
 Ahora añadimos la función `drawEnemyShip()`:
 
 ```js
-function drawEnemyShip(x, y, scale = 1, alpha = 0.25) {
+function drawEnemyShip(x, y, scale = 1, alpha = 0.9) {
   ctx.save();
 
   ctx.translate(x, y);
   ctx.scale(scale, scale);
-  ctx.globalAlpha = alpha;
 
-  // Cuerpo principal
-  ctx.fillStyle = "#0f1628";
+  // Fondo suave detrás de la nave para separarla del cielo
+  ctx.globalAlpha = alpha * 0.22;
+  ctx.fillStyle = "#050914";
+  ctx.beginPath();
+  ctx.moveTo(-104, 0);
+  ctx.lineTo(60, -24);
+  ctx.lineTo(106, 0);
+  ctx.lineTo(60, 24);
+  ctx.closePath();
+  ctx.fill();
+
+  // Cuerpo principal más sólido
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = "#121a2e";
   ctx.beginPath();
   ctx.moveTo(-90, 0);
   ctx.lineTo(55, -16);
@@ -585,27 +632,35 @@ function drawEnemyShip(x, y, scale = 1, alpha = 0.25) {
   ctx.closePath();
   ctx.fill();
 
-  // Parte superior de la nave
+  // Parte superior
   ctx.beginPath();
-  ctx.moveTo(-10, -12);
-  ctx.lineTo(28, -22);
-  ctx.lineTo(42, -12);
-  ctx.lineTo(0, -6);
+  ctx.moveTo(-12, -13);
+  ctx.lineTo(30, -24);
+  ctx.lineTo(46, -12);
+  ctx.lineTo(2, -6);
   ctx.closePath();
   ctx.fill();
 
-  // Parte inferior de la nave
+  // Parte inferior
   ctx.beginPath();
-  ctx.moveTo(-25, 7);
-  ctx.lineTo(25, 7);
-  ctx.lineTo(12, 16);
-  ctx.lineTo(-18, 15);
+  ctx.moveTo(-26, 7);
+  ctx.lineTo(26, 7);
+  ctx.lineTo(12, 17);
+  ctx.lineTo(-18, 16);
   ctx.closePath();
   ctx.fill();
 
-  // Contorno suave
-  ctx.strokeStyle = "rgba(190, 220, 255, 0.25)";
-  ctx.lineWidth = 1.2;
+  // Línea central decorativa
+  ctx.strokeStyle = "rgba(170, 205, 255, 0.28)";
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(-40, 0);
+  ctx.lineTo(70, 0);
+  ctx.stroke();
+
+  // Contorno principal
+  ctx.strokeStyle = "rgba(210, 228, 255, 0.40)";
+  ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(-90, 0);
   ctx.lineTo(55, -16);
@@ -614,10 +669,14 @@ function drawEnemyShip(x, y, scale = 1, alpha = 0.25) {
   ctx.closePath();
   ctx.stroke();
 
-  // Motores o luces tenues
-  ctx.fillStyle = "rgba(130, 170, 255, 0.35)";
-  ctx.fillRect(-72, -4, 8, 3);
-  ctx.fillRect(-72, 1, 8, 3);
+  // Puente / torre superior
+  ctx.fillStyle = "rgba(190, 210, 255, 0.18)";
+  ctx.fillRect(6, -16, 10, 8);
+
+  // Motores o luces traseras algo más visibles
+  ctx.fillStyle = "rgba(120, 170, 255, 0.75)";
+  ctx.fillRect(-74, -5, 10, 3);
+  ctx.fillRect(-74, 2, 10, 3);
 
   ctx.restore();
 }
@@ -707,14 +766,50 @@ function drawPlanet() {
 
   ctx.save();
 
-  ctx.globalAlpha = 0.35;
-  ctx.fillStyle = "#6f8cff";
+  // Halo suave para separar el planeta del fondo
+  const glow = ctx.createRadialGradient(
+    planetX, planetY, radius * 0.6,
+    planetX, planetY, radius * 1.8
+  );
+  glow.addColorStop(0, "rgba(140, 170, 255, 0.22)");
+  glow.addColorStop(1, "rgba(140, 170, 255, 0)");
+
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(planetX, planetY, radius * 1.8, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Cuerpo principal del planeta
+  const planetGradient = ctx.createRadialGradient(
+    planetX - 10, planetY - 12, 8,
+    planetX, planetY, radius
+  );
+  planetGradient.addColorStop(0, "#c9d7ff");
+  planetGradient.addColorStop(0.45, "#708eff");
+  planetGradient.addColorStop(1, "#344b9b");
+
+  ctx.fillStyle = planetGradient;
   ctx.beginPath();
   ctx.arc(planetX, planetY, radius, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.globalAlpha = 0.18;
-  ctx.strokeStyle = "#d6e4ff";
+  // Sombreado suave
+  ctx.globalAlpha = 0.22;
+  ctx.fillStyle = "#0a1020";
+  ctx.beginPath();
+  ctx.arc(planetX + 10, planetY + 8, radius - 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // Contorno
+  ctx.strokeStyle = "rgba(230, 240, 255, 0.35)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(planetX, planetY, radius, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Anillo
+  ctx.strokeStyle = "rgba(220, 232, 255, 0.45)";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.ellipse(planetX, planetY + 4, radius + 18, 12, -0.25, 0, Math.PI * 2);
@@ -739,20 +834,31 @@ function drawStars() {
 }
 
 function drawEnemyFleet() {
-  drawEnemyShip(135, 78, 1.05, 0.32);
-  drawEnemyShip(72, 120, 0.38, 0.18);
-  drawEnemyShip(218, 116, 0.34, 0.16);
+  drawEnemyShip(145, 82, 1.05, 0.95);
+  drawEnemyShip(78, 122, 0.42, 0.68);
+  drawEnemyShip(222, 118, 0.36, 0.62);
 }
 
-function drawEnemyShip(x, y, scale = 1, alpha = 0.25) {
+function drawEnemyShip(x, y, scale = 1, alpha = 0.9) {
   ctx.save();
 
   ctx.translate(x, y);
   ctx.scale(scale, scale);
+
+  // Fondo suave detrás de la nave para separarla del cielo
+  ctx.globalAlpha = alpha * 0.22;
+  ctx.fillStyle = "#050914";
+  ctx.beginPath();
+  ctx.moveTo(-104, 0);
+  ctx.lineTo(60, -24);
+  ctx.lineTo(106, 0);
+  ctx.lineTo(60, 24);
+  ctx.closePath();
+  ctx.fill();
+
+  // Cuerpo principal más sólido
   ctx.globalAlpha = alpha;
-
-  ctx.fillStyle = "#0f1628";
-
+  ctx.fillStyle = "#121a2e";
   ctx.beginPath();
   ctx.moveTo(-90, 0);
   ctx.lineTo(55, -16);
@@ -761,24 +867,35 @@ function drawEnemyShip(x, y, scale = 1, alpha = 0.25) {
   ctx.closePath();
   ctx.fill();
 
+  // Parte superior
   ctx.beginPath();
-  ctx.moveTo(-10, -12);
-  ctx.lineTo(28, -22);
-  ctx.lineTo(42, -12);
-  ctx.lineTo(0, -6);
+  ctx.moveTo(-12, -13);
+  ctx.lineTo(30, -24);
+  ctx.lineTo(46, -12);
+  ctx.lineTo(2, -6);
   ctx.closePath();
   ctx.fill();
 
+  // Parte inferior
   ctx.beginPath();
-  ctx.moveTo(-25, 7);
-  ctx.lineTo(25, 7);
-  ctx.lineTo(12, 16);
-  ctx.lineTo(-18, 15);
+  ctx.moveTo(-26, 7);
+  ctx.lineTo(26, 7);
+  ctx.lineTo(12, 17);
+  ctx.lineTo(-18, 16);
   ctx.closePath();
   ctx.fill();
 
-  ctx.strokeStyle = "rgba(190, 220, 255, 0.25)";
-  ctx.lineWidth = 1.2;
+  // Línea central decorativa
+  ctx.strokeStyle = "rgba(170, 205, 255, 0.28)";
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(-40, 0);
+  ctx.lineTo(70, 0);
+  ctx.stroke();
+
+  // Contorno principal
+  ctx.strokeStyle = "rgba(210, 228, 255, 0.40)";
+  ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(-90, 0);
   ctx.lineTo(55, -16);
@@ -787,9 +904,14 @@ function drawEnemyShip(x, y, scale = 1, alpha = 0.25) {
   ctx.closePath();
   ctx.stroke();
 
-  ctx.fillStyle = "rgba(130, 170, 255, 0.35)";
-  ctx.fillRect(-72, -4, 8, 3);
-  ctx.fillRect(-72, 1, 8, 3);
+  // Puente / torre superior
+  ctx.fillStyle = "rgba(190, 210, 255, 0.18)";
+  ctx.fillRect(6, -16, 10, 8);
+
+  // Motores o luces traseras algo más visibles
+  ctx.fillStyle = "rgba(120, 170, 255, 0.75)";
+  ctx.fillRect(-74, -5, 10, 3);
+  ctx.fillRect(-74, 2, 10, 3);
 
   ctx.restore();
 }
@@ -812,6 +934,613 @@ gameLoop();
 Al abrir la página, ahora deberías ver un fondo espacial oscuro, con estrellas estáticas que parpadean suavemente, un planeta decorativo en la parte derecha y una pequeña flota enemiga lejana en la parte izquierda.
 
 Todavía no hay sensación de velocidad. Eso lo construiremos en la siguiente sección, cuando dibujemos la trinchera en forma de canal.
+
+## Dibujar una trinchera wireframe en forma de canal
+
+Ahora vamos a dibujar la trinchera por la que avanzará la nave.
+
+En la primera versión podríamos tener la tentación de dibujar varias líneas que salen desde un único punto de fuga. El problema es que eso puede hacer que la escena parezca una pirámide o un túnel triangular.
+
+Para que se entienda mejor que estamos dentro de una trinchera, vamos a dibujar una estructura con forma de canal:
+
+* un suelo central
+* una pared izquierda
+* una pared derecha
+* una zona exterior a cada lado
+* líneas que se acercan al jugador
+
+La idea visual será esta:
+
+```text
+zona exterior izquierda | pared izquierda | suelo central | pared derecha | zona exterior derecha
+```
+
+El fondo espacial permanecerá casi estático. La sensación de velocidad la crearemos con las líneas de la trinchera.
+
+Añadimos estas constantes después de `horizonY`:
+
+```js
+const trench = {
+  topY: horizonY,
+  bottomY: canvas.height,
+  innerFarWidth: 170,
+  innerNearWidth: 520,
+  outerFarWidth: 290,
+  outerNearWidth: 880,
+  lineSpacing: 34,
+  speed: 4
+};
+```
+
+Estos valores definen la anchura de la trinchera:
+
+* `innerFarWidth`: anchura del suelo central cerca del horizonte
+* `innerNearWidth`: anchura del suelo central cerca del jugador
+* `outerFarWidth`: anchura exterior de la trinchera cerca del horizonte
+* `outerNearWidth`: anchura exterior de la trinchera cerca del jugador
+* `lineSpacing`: separación entre las líneas horizontales
+* `speed`: velocidad aparente de avance
+
+Fíjate en que el suelo central no empieza con anchura cero. Cerca del horizonte ya tiene algo de anchura:
+
+```js
+innerFarWidth: 170,
+```
+
+Eso ayuda a evitar el efecto de pirámide.
+
+Ahora añadimos esta función auxiliar:
+
+```js
+function getTrenchSection(y) {
+  const centerX = canvas.width / 2;
+  const t = (y - trench.topY) / (trench.bottomY - trench.topY);
+
+  const innerWidth = trench.innerFarWidth + (trench.innerNearWidth - trench.innerFarWidth) * t;
+  const outerWidth = trench.outerFarWidth + (trench.outerNearWidth - trench.outerFarWidth) * t;
+
+  return {
+    outerLeft: centerX - outerWidth / 2,
+    innerLeft: centerX - innerWidth / 2,
+    innerRight: centerX + innerWidth / 2,
+    outerRight: centerX + outerWidth / 2
+  };
+}
+```
+
+Esta función recibe una posición vertical `y` y calcula cuatro puntos importantes de la trinchera:
+
+* `outerLeft`: borde exterior izquierdo
+* `innerLeft`: borde interior izquierdo
+* `innerRight`: borde interior derecho
+* `outerRight`: borde exterior derecho
+
+Con esos cuatro puntos podremos dibujar el suelo central y las paredes laterales.
+
+El valor `t` nos dice cuánto se ha acercado una sección de la trinchera al jugador:
+
+```js
+const t = (y - trench.topY) / (trench.bottomY - trench.topY);
+```
+
+Cerca del horizonte, `t` vale cerca de `0`.
+
+Cerca de la parte inferior del `canvas`, `t` vale cerca de `1`.
+
+Después usamos ese valor para interpolar las anchuras:
+
+```js
+const innerWidth = trench.innerFarWidth + (trench.innerNearWidth - trench.innerFarWidth) * t;
+const outerWidth = trench.outerFarWidth + (trench.outerNearWidth - trench.outerFarWidth) * t;
+```
+
+Esto hace que la trinchera sea más estrecha al fondo y más ancha cerca del jugador.
+
+Ahora añadimos la función principal para dibujar la trinchera:
+
+```js
+function drawTrench() {
+  const offset = (time * trench.speed) % trench.lineSpacing;
+
+  drawTrenchSurfaces();
+  drawTrenchDepthLines(offset);
+  drawTrenchEdges();
+}
+```
+
+Separaremos el dibujo en tres funciones:
+
+* `drawTrenchSurfaces()`: dibuja las zonas oscuras del suelo y los laterales
+* `drawTrenchDepthLines()`: dibuja las líneas que avanzan hacia el jugador
+* `drawTrenchEdges()`: dibuja los bordes principales de la trinchera
+
+Primero añadimos `drawTrenchSurfaces()`:
+
+```js
+function drawTrenchSurfaces() {
+  const top = getTrenchSection(trench.topY);
+  const bottom = getTrenchSection(trench.bottomY);
+
+  ctx.save();
+
+  // Suelo central
+  ctx.fillStyle = "rgba(7, 18, 34, 0.88)";
+  ctx.beginPath();
+  ctx.moveTo(top.innerLeft, trench.topY);
+  ctx.lineTo(top.innerRight, trench.topY);
+  ctx.lineTo(bottom.innerRight, trench.bottomY);
+  ctx.lineTo(bottom.innerLeft, trench.bottomY);
+  ctx.closePath();
+  ctx.fill();
+
+  // Pared izquierda
+  ctx.fillStyle = "rgba(8, 24, 45, 0.78)";
+  ctx.beginPath();
+  ctx.moveTo(top.outerLeft, trench.topY);
+  ctx.lineTo(top.innerLeft, trench.topY);
+  ctx.lineTo(bottom.innerLeft, trench.bottomY);
+  ctx.lineTo(bottom.outerLeft, trench.bottomY);
+  ctx.closePath();
+  ctx.fill();
+
+  // Pared derecha
+  ctx.beginPath();
+  ctx.moveTo(top.innerRight, trench.topY);
+  ctx.lineTo(top.outerRight, trench.topY);
+  ctx.lineTo(bottom.outerRight, trench.bottomY);
+  ctx.lineTo(bottom.innerRight, trench.bottomY);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+}
+```
+
+Esta función dibuja tres polígonos:
+
+* el suelo central
+* la pared izquierda
+* la pared derecha
+
+Aunque usamos colores oscuros, rellenar estas zonas ayuda a que la trinchera tenga cuerpo y no parezca solo un conjunto de líneas sueltas.
+
+Ahora añadimos las líneas de avance:
+
+```js
+function drawTrenchDepthLines(offset) {
+  ctx.save();
+
+  ctx.strokeStyle = "rgba(66, 217, 255, 0.75)";
+  ctx.lineWidth = 1.6;
+
+  for (let y = trench.topY + offset; y < trench.bottomY; y += trench.lineSpacing) {
+    const section = getTrenchSection(y);
+
+    ctx.beginPath();
+
+    // Línea del suelo central
+    ctx.moveTo(section.innerLeft, y);
+    ctx.lineTo(section.innerRight, y);
+
+    // Línea de la pared izquierda
+    ctx.moveTo(section.outerLeft, y);
+    ctx.lineTo(section.innerLeft, y);
+
+    // Línea de la pared derecha
+    ctx.moveTo(section.innerRight, y);
+    ctx.lineTo(section.outerRight, y);
+
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+```
+
+Estas líneas se desplazan hacia abajo gracias al valor `offset`:
+
+```js
+const offset = (time * trench.speed) % trench.lineSpacing;
+```
+
+Cuando una línea sale por la parte inferior, el patrón vuelve a empezar cerca del horizonte. Con esto conseguimos una sensación continua de avance.
+
+Ahora añadimos los bordes principales:
+
+```js
+function drawTrenchEdges() {
+  const top = getTrenchSection(trench.topY);
+  const bottom = getTrenchSection(trench.bottomY);
+
+  ctx.save();
+
+  ctx.strokeStyle = "#42d9ff";
+  ctx.lineWidth = 2.2;
+
+  ctx.beginPath();
+
+  // Bordes interiores del suelo
+  ctx.moveTo(top.innerLeft, trench.topY);
+  ctx.lineTo(bottom.innerLeft, trench.bottomY);
+
+  ctx.moveTo(top.innerRight, trench.topY);
+  ctx.lineTo(bottom.innerRight, trench.bottomY);
+
+  // Bordes exteriores de las paredes
+  ctx.moveTo(top.outerLeft, trench.topY);
+  ctx.lineTo(bottom.outerLeft, trench.bottomY);
+
+  ctx.moveTo(top.outerRight, trench.topY);
+  ctx.lineTo(bottom.outerRight, trench.bottomY);
+
+  ctx.stroke();
+
+  // Línea del horizonte de la trinchera
+  ctx.strokeStyle = "rgba(140, 220, 255, 0.45)";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(top.outerLeft, trench.topY);
+  ctx.lineTo(top.outerRight, trench.topY);
+  ctx.stroke();
+
+  ctx.restore();
+}
+```
+
+Los bordes principales ayudan a que el canal se lea mejor. Ahora ya no vemos una pirámide, sino una estructura con suelo y laterales.
+
+Por último, llamamos a `drawTrench()` dentro de `drawScene()`:
+
+```js
+function drawScene() {
+  clearCanvas();
+  drawSpaceBackground();
+  drawTrench();
+}
+```
+
+El código completo actualizado queda así:
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const stateText = document.getElementById("state");
+
+let animationId = null;
+let time = 0;
+
+const horizonY = 150;
+
+const trench = {
+  topY: horizonY,
+  bottomY: canvas.height,
+  innerFarWidth: 170,
+  innerNearWidth: 520,
+  outerFarWidth: 290,
+  outerNearWidth: 880,
+  lineSpacing: 34,
+  speed: 4
+};
+
+const stars = [];
+
+for (let i = 0; i < 90; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * horizonY,
+    size: Math.random() * 1.8 + 0.4,
+    phase: Math.random() * Math.PI * 2,
+    twinkleSpeed: Math.random() * 0.04 + 0.01
+  });
+}
+
+function clearCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function update() {
+  time++;
+}
+
+function drawSpaceBackground() {
+  ctx.fillStyle = "#02040c";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  drawStars();
+  drawPlanet();
+  drawEnemyFleet();
+}
+
+function drawPlanet() {
+  const planetX = canvas.width - 130;
+  const planetY = 85;
+  const radius = 42;
+
+  ctx.save();
+
+  const glow = ctx.createRadialGradient(
+    planetX, planetY, radius * 0.6,
+    planetX, planetY, radius * 1.8
+  );
+  glow.addColorStop(0, "rgba(140, 170, 255, 0.22)");
+  glow.addColorStop(1, "rgba(140, 170, 255, 0)");
+
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(planetX, planetY, radius * 1.8, 0, Math.PI * 2);
+  ctx.fill();
+
+  const planetGradient = ctx.createRadialGradient(
+    planetX - 10, planetY - 12, 8,
+    planetX, planetY, radius
+  );
+  planetGradient.addColorStop(0, "#c9d7ff");
+  planetGradient.addColorStop(0.45, "#708eff");
+  planetGradient.addColorStop(1, "#344b9b");
+
+  ctx.fillStyle = planetGradient;
+  ctx.beginPath();
+  ctx.arc(planetX, planetY, radius, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.globalAlpha = 0.22;
+  ctx.fillStyle = "#0a1020";
+  ctx.beginPath();
+  ctx.arc(planetX + 10, planetY + 8, radius - 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  ctx.strokeStyle = "rgba(230, 240, 255, 0.35)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(planetX, planetY, radius, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgba(220, 232, 255, 0.45)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(planetX, planetY + 4, radius + 18, 12, -0.25, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawStars() {
+  ctx.fillStyle = "#ffffff";
+
+  for (const star of stars) {
+    const alpha = 0.35 + Math.sin(time * star.twinkleSpeed + star.phase) * 0.3;
+
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = 1;
+}
+
+function drawEnemyFleet() {
+  drawEnemyShip(145, 82, 1.05, 0.95);
+  drawEnemyShip(78, 122, 0.42, 0.68);
+  drawEnemyShip(222, 118, 0.36, 0.62);
+}
+
+function drawEnemyShip(x, y, scale = 1, alpha = 0.9) {
+  ctx.save();
+
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+
+  ctx.globalAlpha = alpha * 0.22;
+  ctx.fillStyle = "#050914";
+  ctx.beginPath();
+  ctx.moveTo(-104, 0);
+  ctx.lineTo(60, -24);
+  ctx.lineTo(106, 0);
+  ctx.lineTo(60, 24);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = "#121a2e";
+  ctx.beginPath();
+  ctx.moveTo(-90, 0);
+  ctx.lineTo(55, -16);
+  ctx.lineTo(95, 0);
+  ctx.lineTo(55, 16);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(-12, -13);
+  ctx.lineTo(30, -24);
+  ctx.lineTo(46, -12);
+  ctx.lineTo(2, -6);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(-26, 7);
+  ctx.lineTo(26, 7);
+  ctx.lineTo(12, 17);
+  ctx.lineTo(-18, 16);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(170, 205, 255, 0.28)";
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(-40, 0);
+  ctx.lineTo(70, 0);
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgba(210, 228, 255, 0.40)";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(-90, 0);
+  ctx.lineTo(55, -16);
+  ctx.lineTo(95, 0);
+  ctx.lineTo(55, 16);
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.fillStyle = "rgba(190, 210, 255, 0.18)";
+  ctx.fillRect(6, -16, 10, 8);
+
+  ctx.fillStyle = "rgba(120, 170, 255, 0.75)";
+  ctx.fillRect(-74, -5, 10, 3);
+  ctx.fillRect(-74, 2, 10, 3);
+
+  ctx.restore();
+}
+
+function getTrenchSection(y) {
+  const centerX = canvas.width / 2;
+  const t = (y - trench.topY) / (trench.bottomY - trench.topY);
+
+  const innerWidth = trench.innerFarWidth + (trench.innerNearWidth - trench.innerFarWidth) * t;
+  const outerWidth = trench.outerFarWidth + (trench.outerNearWidth - trench.outerFarWidth) * t;
+
+  return {
+    outerLeft: centerX - outerWidth / 2,
+    innerLeft: centerX - innerWidth / 2,
+    innerRight: centerX + innerWidth / 2,
+    outerRight: centerX + outerWidth / 2
+  };
+}
+
+function drawTrench() {
+  const offset = (time * trench.speed) % trench.lineSpacing;
+
+  drawTrenchSurfaces();
+  drawTrenchDepthLines(offset);
+  drawTrenchEdges();
+}
+
+function drawTrenchSurfaces() {
+  const top = getTrenchSection(trench.topY);
+  const bottom = getTrenchSection(trench.bottomY);
+
+  ctx.save();
+
+  ctx.fillStyle = "rgba(7, 18, 34, 0.88)";
+  ctx.beginPath();
+  ctx.moveTo(top.innerLeft, trench.topY);
+  ctx.lineTo(top.innerRight, trench.topY);
+  ctx.lineTo(bottom.innerRight, trench.bottomY);
+  ctx.lineTo(bottom.innerLeft, trench.bottomY);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "rgba(8, 24, 45, 0.78)";
+  ctx.beginPath();
+  ctx.moveTo(top.outerLeft, trench.topY);
+  ctx.lineTo(top.innerLeft, trench.topY);
+  ctx.lineTo(bottom.innerLeft, trench.bottomY);
+  ctx.lineTo(bottom.outerLeft, trench.bottomY);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(top.innerRight, trench.topY);
+  ctx.lineTo(top.outerRight, trench.topY);
+  ctx.lineTo(bottom.outerRight, trench.bottomY);
+  ctx.lineTo(bottom.innerRight, trench.bottomY);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawTrenchDepthLines(offset) {
+  ctx.save();
+
+  ctx.strokeStyle = "rgba(66, 217, 255, 0.75)";
+  ctx.lineWidth = 1.6;
+
+  for (let y = trench.topY + offset; y < trench.bottomY; y += trench.lineSpacing) {
+    const section = getTrenchSection(y);
+
+    ctx.beginPath();
+
+    ctx.moveTo(section.innerLeft, y);
+    ctx.lineTo(section.innerRight, y);
+
+    ctx.moveTo(section.outerLeft, y);
+    ctx.lineTo(section.innerLeft, y);
+
+    ctx.moveTo(section.innerRight, y);
+    ctx.lineTo(section.outerRight, y);
+
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+function drawTrenchEdges() {
+  const top = getTrenchSection(trench.topY);
+  const bottom = getTrenchSection(trench.bottomY);
+
+  ctx.save();
+
+  ctx.strokeStyle = "#42d9ff";
+  ctx.lineWidth = 2.2;
+
+  ctx.beginPath();
+
+  ctx.moveTo(top.innerLeft, trench.topY);
+  ctx.lineTo(bottom.innerLeft, trench.bottomY);
+
+  ctx.moveTo(top.innerRight, trench.topY);
+  ctx.lineTo(bottom.innerRight, trench.bottomY);
+
+  ctx.moveTo(top.outerLeft, trench.topY);
+  ctx.lineTo(bottom.outerLeft, trench.bottomY);
+
+  ctx.moveTo(top.outerRight, trench.topY);
+  ctx.lineTo(bottom.outerRight, trench.bottomY);
+
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgba(140, 220, 255, 0.45)";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(top.outerLeft, trench.topY);
+  ctx.lineTo(top.outerRight, trench.topY);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawScene() {
+  clearCanvas();
+  drawSpaceBackground();
+  drawTrench();
+}
+
+function gameLoop() {
+  update();
+  drawScene();
+
+  animationId = requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+```
+
+Al ejecutar la página, ahora deberías ver una trinchera más clara, con un suelo central y dos laterales.
+
+La escena todavía no tiene nave, pero ya hemos conseguido separar mejor las capas:
+
+* el fondo espacial está quieto
+* la trinchera crea la sensación de velocidad
+* el canal tiene una forma más reconocible
+* la parte inferior parece más cercana al jugador
+
+En la siguiente sección crearemos la nave del jugador y la colocaremos dentro de la trinchera.
 
 # Autor
 
