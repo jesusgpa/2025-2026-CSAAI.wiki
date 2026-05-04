@@ -423,6 +423,167 @@ gameLoop();
 
 Si todo está bien conectado, al abrir la página deberías ver el `canvas` con un fondo oscuro.
 
+## Dibujar un fondo espacial
+
+Ahora que ya tenemos preparado el `canvas` y el bucle de animación, vamos a dibujar un fondo espacial sencillo.
+
+El fondo estará formado por pequeñas estrellas que se moverán lentamente hacia abajo. Este movimiento ayudará a reforzar la sensación de que la nave avanza por el espacio.
+
+Para crear las estrellas, añadimos este array después de las variables iniciales:
+
+```js
+const stars = [];
+
+for (let i = 0; i < 80; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 2 + 1,
+    speed: Math.random() * 0.8 + 0.2
+  });
+}
+```
+
+Cada estrella tendrá:
+
+* una posición `x`
+* una posición `y`
+* un tamaño
+* una velocidad
+
+Después, modificamos la función `update()` para actualizar también la posición de las estrellas:
+
+```js
+function update() {
+  time++;
+
+  for (const star of stars) {
+    star.y += star.speed;
+
+    if (star.y > canvas.height) {
+      star.y = 0;
+      star.x = Math.random() * canvas.width;
+    }
+  }
+}
+```
+
+Las estrellas bajan poco a poco por la pantalla. Cuando una estrella sale por la parte inferior del `canvas`, vuelve a aparecer por arriba en una posición horizontal aleatoria.
+
+Ahora añadimos una nueva función para dibujarlas:
+
+```js
+function drawStars() {
+  ctx.fillStyle = "#ffffff";
+
+  for (const star of stars) {
+    ctx.globalAlpha = 0.4 + star.speed * 0.5;
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = 1;
+}
+```
+
+La propiedad `globalAlpha` nos permite hacer que algunas estrellas se vean un poco más suaves y otras algo más brillantes.
+
+Por último, llamamos a `drawStars()` dentro de `drawScene()`:
+
+```js
+function drawScene() {
+  clearCanvas();
+  drawBackground();
+  drawStars();
+}
+```
+
+El código completo de esta parte debería quedar así:
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const stateText = document.getElementById("state");
+
+let animationId = null;
+let time = 0;
+
+const stars = [];
+
+for (let i = 0; i < 80; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 2 + 1,
+    speed: Math.random() * 0.8 + 0.2
+  });
+}
+
+function clearCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function update() {
+  time++;
+
+  for (const star of stars) {
+    star.y += star.speed;
+
+    if (star.y > canvas.height) {
+      star.y = 0;
+      star.x = Math.random() * canvas.width;
+    }
+  }
+}
+
+function drawBackground() {
+  ctx.fillStyle = "#02040c";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
+function drawStars() {
+  ctx.fillStyle = "#ffffff";
+
+  for (const star of stars) {
+    ctx.globalAlpha = 0.4 + star.speed * 0.5;
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = 1;
+}
+
+function drawScene() {
+  clearCanvas();
+  drawBackground();
+  drawStars();
+}
+
+function gameLoop() {
+  update();
+  drawScene();
+
+  animationId = requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+```
+
+Al abrir la página, ahora deberías ver un fondo oscuro con estrellas en movimiento.
+
+Todavía no tenemos trinchera, nave ni obstáculos, pero ya hemos conseguido algo importante: la escena ha dejado de ser estática.
+
+Además, hemos introducido una idea que usaremos muchas veces durante la práctica:
+
+```js
+actualizar posición → comprobar límites → volver a dibujar
+```
+
+En este caso lo hemos aplicado a las estrellas, pero más adelante haremos algo parecido con los obstáculos.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
