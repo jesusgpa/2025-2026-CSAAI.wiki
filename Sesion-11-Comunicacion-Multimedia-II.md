@@ -259,6 +259,8 @@ La idea es sencilla:
 
 **Si la red no puede transportar tanto caudal, el emisor reduce la calidad para adaptarse a lo que la red sí puede soportar.**
 
+![](https://github.com/jesusgpa/2025-2026-CSAAI/raw/main/S11/Images/perdidas-09.png?sanitize=true)
+
 ### Codificadores adaptativos
 
 Muchos sistemas multimedia utilizan **codificadores adaptativos**.
