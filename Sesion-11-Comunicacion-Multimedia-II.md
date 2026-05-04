@@ -243,6 +243,71 @@ El paquete perdido se **reconstruye**. Existen **dos modalidades**:
   * **Codificadores adaptativos**. Coeficientes de Fourier.
   * **Algoritmos de adaptación** de tasa de envío: mide el RTT y la probabilidad de pérdida y ajustan el caudal.
 
+## Adaptación de la tasa de envío cuando la red se congestiona
+
+Las técnicas de corrección de errores, como FEC, son útiles cuando se pierden paquetes de forma puntual.
+
+Por ejemplo, si durante una transmisión de audio o vídeo se pierde un paquete aislado, podemos intentar reconstruirlo usando información redundante. El problema aparece cuando las pérdidas no son puntuales, sino persistentes.
+
+Esto puede ocurrir, por ejemplo, cuando la red está congestionada. En ese caso, seguir enviando al mismo ritmo puede empeorar la situación: se acumulan más paquetes, aumenta el retardo y se producen todavía más pérdidas.
+
+Cuando ocurre esto, la solución no consiste en añadir más redundancia, sino en **reducir la tasa de envío**.
+
+Es decir, el emisor envía menos información por segundo. Esto suele implicar una pérdida de calidad, pero permite mantener la comunicación activa y evitar cortes más graves.
+
+Por ejemplo, en una videollamada, el sistema puede reducir temporalmente:
+
+* la resolución del vídeo,
+* el número de fotogramas por segundo,
+* la calidad de compresión,
+* o la cantidad de detalle enviado en cada imagen.
+
+La idea es sencilla:
+
+Si la red no puede transportar tanto caudal, el emisor reduce la calidad para adaptarse a lo que la red sí puede soportar.
+
+### Codificadores adaptativos
+
+Muchos sistemas multimedia utilizan **codificadores adaptativos**.
+
+Un codificador adaptativo puede modificar la forma en la que comprime el audio o el vídeo según el estado de la red.
+
+Si la conexión va bien, puede enviar más información y mantener mejor calidad.
+Si la conexión empeora, reduce la cantidad de datos enviados.
+
+En el caso del vídeo, esto puede hacerse eliminando parte de la información menos importante de la señal.
+
+Aquí aparece la idea de los **[coeficientes de Fourier](https://es.wikipedia.org/wiki/Serie_de_Fourier)**.
+
+Una imagen o una señal de vídeo se puede representar como una combinación de componentes de distinta frecuencia:
+
+* las frecuencias bajas contienen la información más general de la imagen,
+* las frecuencias altas contienen detalles finos, bordes y texturas.
+
+Cuando hace falta reducir la tasa de envío, el codificador puede conservar la información más importante y descartar parte del detalle fino.
+
+El resultado es que el vídeo se ve con menos calidad, pero sigue siendo reconocible y fluido.
+
+Dicho de forma simple:
+
+Se sacrifica detalle para mantener la transmisión.
+
+### Algoritmos de adaptación de la tasa de envío
+
+Los algoritmos de adaptación de tasa intentan estimar cómo está funcionando la red en cada momento.
+
+Para ello pueden medir, entre otros valores:
+
+* el **RTT**, es decir, el tiempo que tarda un paquete en ir hasta el receptor y volver,
+* la **probabilidad de pérdida de paquetes**,
+* y la variación del retardo, conocida como **jitter**.
+
+Con esa información, el emisor ajusta el caudal.
+
+Si detecta que el RTT aumenta o que se pierden muchos paquetes, interpreta que la red puede estar congestionada y reduce la tasa de envío.
+
+Si la conexión mejora, puede aumentar progresivamente la tasa para recuperar calidad.
+
 ## Descargas
 
 * [Introducción a los servicios multimedia](https://github.com/jesusgpa/2023-2024-CSAAI/raw/main/S11/Tema-7-Introduccion-servicios-multimedia.pdf). Albert Branch. Universidad Carlos III de Madrid
