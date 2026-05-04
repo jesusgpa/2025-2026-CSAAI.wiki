@@ -3504,6 +3504,50 @@ La práctica usa una estética retro azulada, pero se podría modificar:
 
 Cambiar colores y grosores de línea puede transformar mucho la escena sin tocar la mecánica principal.
 
+## Conclusiones
+
+En esta sesión hemos construido una escena arcade retro usando `canvas` y JavaScript.
+
+La práctica no utiliza 3D real, pero consigue transmitir sensación de profundidad mediante varios recursos visuales:
+
+* un fondo espacial casi estático
+* una trinchera en perspectiva
+* líneas que avanzan hacia el jugador
+* obstáculos que cambian de tamaño según su profundidad
+* una nave situada cerca de la cámara
+* una colisión que combina profundidad ficticia y rectángulos en pantalla
+
+También hemos trabajado una idea importante para proyectos que empiezan a crecer: organizar el código en varios ficheros.
+
+En lugar de guardar todo el JavaScript en un único archivo, hemos separado la escena en partes:
+
+```text
+config.js      → configuración general
+background.js  → fondo espacial
+trench.js      → trinchera y superficie exterior
+player.js      → nave del jugador
+obstacles.js   → obstáculos
+effects.js     → explosión y partículas
+main.js        → bucle principal
+```
+
+Esta organización ayuda a localizar mejor cada parte del programa y facilita añadir nuevas mejoras sin convertir el código en una trinchera de cables.
+
+Durante la práctica hemos visto cómo se pueden construir efectos visuales bastante convincentes usando técnicas sencillas:
+
+* interpolar valores
+* proyectar objetos con una variable `z`
+* usar `requestAnimationFrame()`
+* dividir el dibujo en funciones pequeñas
+* usar arrays para manejar objetos dinámicos
+* crear partículas para representar una explosión
+
+El resultado final es una escena jugable en la que la nave avanza por una trinchera wireframe, esquiva obstáculos y explota si impacta.
+
+A partir de esta base se podrían añadir muchas mejoras: puntuación, sonidos, disparos, diferentes tipos de obstáculos, aumento progresivo de velocidad o una misión final.
+
+Lo importante es que ya tenemos una estructura sólida sobre la que seguir construyendo.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
