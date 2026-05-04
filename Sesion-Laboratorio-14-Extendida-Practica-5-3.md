@@ -453,6 +453,114 @@ Separar estos dos valores nos da más control sobre la escena:
 
 De momento, si abrimos la página no veremos nada nuevo. Solo hemos preparado las variables que usarán los demás ficheros.
 
+## Crear el bucle principal de animación
+
+Ahora vamos a crear el fichero encargado de coordinar la escena.
+
+Este fichero será `main.js` y contendrá el bucle principal de animación. Desde aquí llamaremos más adelante a las funciones que dibujan el fondo, la trinchera, la nave y los obstáculos.
+
+Crea un archivo llamado `main.js` dentro de la carpeta `js`:
+
+```text
+js/
+  config.js
+  background.js
+  trench.js
+  main.js
+```
+
+Añade este código en `js/main.js`:
+
+```js
+function clearCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function update() {
+  time++;
+}
+
+function drawScene() {
+  clearCanvas();
+
+  ctx.fillStyle = "#02040c";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
+function gameLoop() {
+  update();
+  drawScene();
+
+  animationId = requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+```
+
+La función `clearCanvas()` limpia todo el contenido del `canvas`:
+
+```js
+function clearCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+```
+
+Esto es importante porque, en una animación, no queremos que los dibujos anteriores se acumulen sobre los nuevos.
+
+La función `update()` actualizará el estado de la escena:
+
+```js
+function update() {
+  time++;
+}
+```
+
+De momento solo aumenta la variable `time`, que hemos definido en `config.js`.
+
+Más adelante, esta función también podrá actualizar la posición de la nave, los obstáculos y otros elementos del juego.
+
+La función `drawScene()` dibuja todos los elementos visibles:
+
+```js
+function drawScene() {
+  clearCanvas();
+
+  ctx.fillStyle = "#02040c";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+```
+
+Ahora mismo solo limpiamos el `canvas` y dibujamos un fondo oscuro.
+
+El bucle principal está en `gameLoop()`:
+
+```js
+function gameLoop() {
+  update();
+  drawScene();
+
+  animationId = requestAnimationFrame(gameLoop);
+}
+```
+
+En cada vuelta del bucle hacemos tres cosas:
+
+1. Actualizar el estado de la escena.
+2. Dibujar la escena.
+3. Pedir al navegador que vuelva a ejecutar el bucle en el siguiente frame.
+
+La llamada a `requestAnimationFrame()` permite que el navegador ejecute la animación de forma fluida.
+
+Por último, iniciamos el bucle:
+
+```js
+gameLoop();
+```
+
+Si todo está bien conectado, al abrir la página deberías ver el `canvas` con un fondo oscuro.
+
+Todavía no hay estrellas, trinchera ni nave. Pero ya tenemos la estructura que mantendrá viva la escena.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
