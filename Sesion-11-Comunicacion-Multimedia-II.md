@@ -87,6 +87,8 @@ Tanto el emisor como el receptor deben **acordar** que en todos los mensajes que
 
 Por ejemplo, que todos los datos tengan un **número par de unos** (criterio de paridad par. El 0 es par)
 
+Por ejemplo, podemos exigir que todos los datos tengan un **número par de bits** con valor `1`. Este criterio se llama paridad par. Si hay 0 unos, también se considera correcto, porque 0 es un número par.
+
 * **Ejemplo**: Envío de datos de 8 bits, con paridad par.
 
 Los datos son de 8 bits, a los que se añade un bit de **redundancia**: el **bit de paridad**. 
