@@ -1513,6 +1513,298 @@ Si todo está bien conectado, al abrir la página deberías ver una trinchera wi
 
 La escena ya empieza a parecer un vuelo retro por una estructura espacial.
 
+## Crear la nave del jugador
+
+Ahora vamos a crear la nave del jugador.
+
+La nave estará situada cerca de la parte inferior del `canvas`, como si la cámara estuviera colocada detrás de ella. De momento no se moverá. Primero queremos dibujarla y comprobar que encaja bien dentro de la trinchera.
+
+Para mantener el código ordenado, crearemos un nuevo fichero JavaScript.
+
+Actualiza la estructura de la carpeta `js`:
+
+```text
+js/
+  config.js
+  background.js
+  trench.js
+  player.js
+  main.js
+```
+
+Ahora modifica el archivo `retro-starfighter-trench-run.html` y añade `player.js` antes de `main.js`:
+
+```html
+<script src="js/config.js" defer></script>
+<script src="js/background.js" defer></script>
+<script src="js/trench.js" defer></script>
+<script src="js/player.js" defer></script>
+<script src="js/main.js" defer></script>
+```
+
+Es importante que `player.js` se cargue antes que `main.js`, porque `main.js` llamará a funciones definidas en `player.js`.
+
+Crea el archivo `js/player.js` y añade este código:
+
+```js
+const player = {
+  x: canvas.width / 2,
+  y: canvas.height - 95,
+  width: 92,
+  height: 58,
+  roll: 0
+};
+
+function drawPlayer() {
+  drawStarfighter(player.x, player.y, player.width, player.height, player.roll);
+}
+
+function drawStarfighter(x, y, width, height, roll) {
+  ctx.save();
+
+  ctx.translate(x, y);
+  ctx.rotate(roll);
+
+  drawEngineGlow(width, height);
+  drawShipBody(width, height);
+  drawShipWings(width, height);
+  drawShipEngines(width, height);
+  drawShipCockpit(width, height);
+
+  ctx.restore();
+}
+
+function drawEngineGlow(width, height) {
+  const flameSize = 8 + Math.sin(time * 0.25) * 3;
+
+  ctx.save();
+
+  ctx.globalAlpha = 0.75;
+  ctx.fillStyle = "rgba(255, 130, 60, 0.65)";
+
+  ctx.beginPath();
+  ctx.moveTo(-width * 0.22, height * 0.28);
+  ctx.lineTo(-width * 0.15, height * 0.28 + flameSize);
+  ctx.lineTo(-width * 0.08, height * 0.28);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(width * 0.08, height * 0.28);
+  ctx.lineTo(width * 0.15, height * 0.28 + flameSize);
+  ctx.lineTo(width * 0.22, height * 0.28);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawShipBody(width, height) {
+  ctx.fillStyle = "#d8e4f2";
+  ctx.strokeStyle = "#6f8fb8";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.moveTo(0, -height * 0.48);
+  ctx.lineTo(width * 0.16, height * 0.18);
+  ctx.lineTo(0, height * 0.38);
+  ctx.lineTo(-width * 0.16, height * 0.18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+}
+
+function drawShipWings(width, height) {
+  ctx.fillStyle = "#c4d3e5";
+  ctx.strokeStyle = "#6f8fb8";
+  ctx.lineWidth = 2;
+
+  // Ala superior izquierda
+  ctx.beginPath();
+  ctx.moveTo(-width * 0.08, -height * 0.08);
+  ctx.lineTo(-width * 0.48, -height * 0.38);
+  ctx.lineTo(-width * 0.36, -height * 0.18);
+  ctx.lineTo(-width * 0.12, height * 0.06);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Ala inferior izquierda
+  ctx.beginPath();
+  ctx.moveTo(-width * 0.11, height * 0.1);
+  ctx.lineTo(-width * 0.5, height * 0.34);
+  ctx.lineTo(-width * 0.34, height * 0.38);
+  ctx.lineTo(-width * 0.08, height * 0.18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Ala superior derecha
+  ctx.beginPath();
+  ctx.moveTo(width * 0.08, -height * 0.08);
+  ctx.lineTo(width * 0.48, -height * 0.38);
+  ctx.lineTo(width * 0.36, -height * 0.18);
+  ctx.lineTo(width * 0.12, height * 0.06);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Ala inferior derecha
+  ctx.beginPath();
+  ctx.moveTo(width * 0.11, height * 0.1);
+  ctx.lineTo(width * 0.5, height * 0.34);
+  ctx.lineTo(width * 0.34, height * 0.38);
+  ctx.lineTo(width * 0.08, height * 0.18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Cañones en las puntas
+  ctx.strokeStyle = "#e8f3ff";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.moveTo(-width * 0.48, -height * 0.38);
+  ctx.lineTo(-width * 0.58, -height * 0.45);
+
+  ctx.moveTo(width * 0.48, -height * 0.38);
+  ctx.lineTo(width * 0.58, -height * 0.45);
+
+  ctx.moveTo(-width * 0.5, height * 0.34);
+  ctx.lineTo(-width * 0.6, height * 0.4);
+
+  ctx.moveTo(width * 0.5, height * 0.34);
+  ctx.lineTo(width * 0.6, height * 0.4);
+
+  ctx.stroke();
+}
+
+function drawShipEngines(width, height) {
+  ctx.fillStyle = "#6f7f95";
+  ctx.strokeStyle = "#e8f3ff";
+  ctx.lineWidth = 1.5;
+
+  const engines = [
+    [-width * 0.24, -height * 0.12],
+    [width * 0.24, -height * 0.12],
+    [-width * 0.24, height * 0.18],
+    [width * 0.24, height * 0.18]
+  ];
+
+  for (const [engineX, engineY] of engines) {
+    ctx.beginPath();
+    ctx.ellipse(engineX, engineY, 7, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+}
+
+function drawShipCockpit(width, height) {
+  ctx.fillStyle = "#15263d";
+  ctx.strokeStyle = "#8fd3ff";
+  ctx.lineWidth = 1.5;
+
+  ctx.beginPath();
+  ctx.ellipse(0, -height * 0.12, width * 0.08, height * 0.18, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+}
+```
+
+La nave se define con este objeto:
+
+```js
+const player = {
+  x: canvas.width / 2,
+  y: canvas.height - 95,
+  width: 92,
+  height: 58,
+  roll: 0
+};
+```
+
+La posición `x` coloca la nave en el centro horizontal del `canvas`.
+
+La posición `y` la coloca cerca de la parte inferior de la pantalla.
+
+La propiedad `roll` representará más adelante la inclinación lateral de la nave.
+
+La función `drawPlayer()` se encargará de dibujar la nave:
+
+```js
+function drawPlayer() {
+  drawStarfighter(player.x, player.y, player.width, player.height, player.roll);
+}
+```
+
+Dentro de `drawStarfighter()` usamos varias funciones más pequeñas:
+
+```js
+drawEngineGlow(width, height);
+drawShipBody(width, height);
+drawShipWings(width, height);
+drawShipEngines(width, height);
+drawShipCockpit(width, height);
+```
+
+Esto nos permite dividir el dibujo en partes:
+
+* brillo de motores
+* cuerpo central
+* alas
+* motores
+* cabina
+
+También usamos `ctx.save()` y `ctx.restore()` para que las transformaciones de la nave no afecten al resto de la escena:
+
+```js
+ctx.save();
+
+ctx.translate(x, y);
+ctx.rotate(roll);
+
+// dibujo de la nave
+
+ctx.restore();
+```
+
+Con `translate(x, y)` movemos el origen del dibujo a la posición de la nave.
+
+Con `rotate(roll)` podremos inclinar la nave cuando se mueva.
+
+Ahora modificamos `drawScene()` en `js/main.js`.
+
+Sustituye esta versión:
+
+```js
+function drawScene() {
+  clearCanvas();
+  drawSpaceBackground();
+  drawTrench();
+}
+```
+
+por esta:
+
+```js
+function drawScene() {
+  clearCanvas();
+  drawSpaceBackground();
+  drawTrench();
+  drawPlayer();
+}
+```
+
+El orden vuelve a ser importante:
+
+1. Primero dibujamos el fondo.
+2. Después dibujamos la trinchera.
+3. Por último dibujamos la nave.
+
+Si todo está bien conectado, al abrir la página deberías ver la nave en la parte inferior del `canvas`, colocada dentro de la trinchera.
+
+Todavía no se puede mover, pero ya tenemos al jugador en escena.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
