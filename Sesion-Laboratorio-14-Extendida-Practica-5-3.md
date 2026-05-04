@@ -3346,6 +3346,7 @@ function drawPlayer() {
 
   drawStarfighter(player.x, player.y, player.width, player.height, player.roll);
 }
+```
 
 ### Resultado
 
