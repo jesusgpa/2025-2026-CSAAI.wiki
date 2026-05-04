@@ -3028,6 +3028,322 @@ La clave de esta sección es que la colisión no depende solo de lo que vemos en
 
 Esto hace que el juego se sienta mucho más justo.
 
+## Añadir una explosión al impactar
+
+Ahora vamos a mejorar el impacto con una pequeña explosión.
+
+Cuando la nave choque contra un obstáculo, aparecerán varias partículas alrededor de la nave. Cada partícula tendrá:
+
+* una posición
+* una velocidad
+* un tamaño
+* una vida
+
+En cada frame, las partículas se moverán, perderán vida y desaparecerán poco a poco.
+
+Para mantener el código ordenado, crearemos un nuevo fichero JavaScript.
+
+Actualiza la estructura de la carpeta `js`:
+
+```text
+js/
+  config.js
+  background.js
+  trench.js
+  player.js
+  obstacles.js
+  effects.js
+  main.js
+```
+
+Ahora modifica el archivo `retro-starfighter-trench-run.html` y añade `effects.js` antes de `main.js`:
+
+```html
+<script src="js/config.js" defer></script>
+<script src="js/background.js" defer></script>
+<script src="js/trench.js" defer></script>
+<script src="js/player.js" defer></script>
+<script src="js/obstacles.js" defer></script>
+<script src="js/effects.js" defer></script>
+<script src="js/main.js" defer></script>
+```
+
+Es importante que `effects.js` se cargue antes que `main.js`, porque el fichero principal llamará a funciones definidas en `effects.js`.
+
+### Preparar las partículas
+
+Crea el archivo `js/effects.js` y añade este código:
+
+```js
+const explosionParticles = [];
+
+function createExplosion(x, y) {
+  for (let i = 0; i < 36; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4 + 1.5;
+
+    explosionParticles.push({
+      x: x,
+      y: y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      size: Math.random() * 4 + 2,
+      life: 40,
+      maxLife: 40
+    });
+  }
+}
+```
+
+El array `explosionParticles` guardará todas las partículas activas:
+
+```js
+const explosionParticles = [];
+```
+
+La función `createExplosion()` recibe una posición `x`, `y` y crea varias partículas alrededor de ese punto.
+
+Para cada partícula calculamos una dirección aleatoria:
+
+```js
+const angle = Math.random() * Math.PI * 2;
+```
+
+Y una velocidad aleatoria:
+
+```js
+const speed = Math.random() * 4 + 1.5;
+```
+
+Después usamos `Math.cos()` y `Math.sin()` para convertir ese ángulo en una velocidad horizontal y vertical:
+
+```js
+vx: Math.cos(angle) * speed,
+vy: Math.sin(angle) * speed,
+```
+
+### Actualizar las partículas
+
+Ahora añadimos esta función en `js/effects.js`:
+
+```js
+function updateEffects() {
+  for (const particle of explosionParticles) {
+    particle.x += particle.vx;
+    particle.y += particle.vy;
+
+    particle.vx *= 0.96;
+    particle.vy *= 0.96;
+
+    particle.life--;
+  }
+
+  for (let i = explosionParticles.length - 1; i >= 0; i--) {
+    if (explosionParticles[i].life <= 0) {
+      explosionParticles.splice(i, 1);
+    }
+  }
+}
+```
+
+En cada frame:
+
+* actualizamos la posición de cada partícula
+* reducimos suavemente su velocidad
+* reducimos su vida
+* eliminamos las partículas que ya no tienen vida
+
+Este pequeño factor:
+
+```js
+particle.vx *= 0.96;
+particle.vy *= 0.96;
+```
+
+hace que la explosión se expanda rápido al principio y luego se frene poco a poco.
+
+### Dibujar las partículas
+
+Añade también esta función en `js/effects.js`:
+
+```js
+function drawEffects() {
+  for (const particle of explosionParticles) {
+    const alpha = particle.life / particle.maxLife;
+
+    ctx.save();
+
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = "#ffb84d";
+
+    ctx.beginPath();
+    ctx.arc(particle.x, particle.y, particle.size * alpha, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.globalAlpha = alpha * 0.6;
+    ctx.fillStyle = "#ff5c7a";
+
+    ctx.beginPath();
+    ctx.arc(particle.x, particle.y, particle.size * 1.8 * alpha, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+}
+```
+
+El valor `alpha` depende de la vida de la partícula:
+
+```js
+const alpha = particle.life / particle.maxLife;
+```
+
+Cuando la partícula acaba de nacer, `alpha` vale cerca de `1`.
+
+Cuando está a punto de desaparecer, `alpha` se acerca a `0`.
+
+Usamos ese valor para que las partículas sean cada vez más pequeñas y transparentes.
+
+### Crear la explosión cuando haya impacto
+
+Ahora vamos a modificar la función `checkObstacleCollisions()` en `js/obstacles.js`.
+
+Dentro de esta parte:
+
+```js
+if (rectsOverlap(playerBox, obstacleBox)) {
+  gameOver = true;
+  stateText.textContent = "Impacto en la trinchera";
+  return;
+}
+```
+
+añade la llamada a `createExplosion()`:
+
+```js
+if (rectsOverlap(playerBox, obstacleBox)) {
+  gameOver = true;
+  stateText.textContent = "Impacto en la trinchera";
+  createExplosion(player.x, player.y);
+  return;
+}
+```
+
+De esta forma, cuando se detecta el impacto, se crea una explosión en la posición de la nave.
+
+No necesitamos una variable extra para controlar si la explosión se crea varias veces, porque en cuanto `gameOver` pasa a `true`, la función `checkObstacleCollisions()` deja de ejecutarse al principio:
+
+```js
+if (gameOver) {
+  return;
+}
+```
+
+### Actualizar el bucle principal
+
+Ahora modificamos `update()` en `js/main.js`.
+
+Sustituye esta versión:
+
+```js
+function update() {
+  time++;
+  updatePlayer();
+  updateObstacles();
+  checkObstacleCollisions();
+}
+```
+
+por esta:
+
+```js
+function update() {
+  time++;
+  updatePlayer();
+  updateObstacles();
+  checkObstacleCollisions();
+  updateEffects();
+}
+```
+
+Aunque la partida haya terminado, las partículas deben seguir actualizándose para que la explosión pueda terminar su animación.
+
+### Dibujar la explosión
+
+Ahora modificamos `drawScene()` en `js/main.js`.
+
+Sustituye esta versión:
+
+```js
+function drawScene() {
+  clearCanvas();
+  drawSpaceBackground();
+  drawTrench();
+  drawObstacles();
+  drawPlayer();
+  drawGameOverMessage();
+}
+```
+
+por esta:
+
+```js
+function drawScene() {
+  clearCanvas();
+  drawSpaceBackground();
+  drawTrench();
+  drawObstacles();
+  drawPlayer();
+  drawEffects();
+  drawGameOverMessage();
+}
+```
+
+Dibujamos los efectos después de la nave para que la explosión aparezca por encima de ella.
+
+### Reiniciar también la explosión
+
+Por último, modificamos `resetGame()` en `js/main.js`.
+
+Añade esta línea dentro de la función:
+
+```js
+explosionParticles.length = 0;
+```
+
+La función quedará así:
+
+```js
+function resetGame() {
+  obstacles.length = 0;
+  obstacleTimer = 0;
+  explosionParticles.length = 0;
+
+  player.x = canvas.width / 2;
+  player.y = canvas.height - 95;
+  player.vx = 0;
+  player.vy = 0;
+  player.roll = 0;
+
+  gameOver = false;
+  stateText.textContent = "Preparado para entrar en la trinchera";
+}
+```
+
+Así, cuando reiniciemos la escena, también eliminaremos cualquier partícula que siga activa.
+
+### Resultado
+
+Después de esta sección, cuando la nave impacte contra un obstáculo:
+
+* se detendrá la partida
+* aparecerá el mensaje de impacto
+* se generará una explosión de partículas alrededor de la nave
+* las partículas se expandirán y desaparecerán poco a poco
+* al pulsar `R`, se reiniciará la escena
+
+Con esto el impacto se entiende mucho mejor y la escena gana bastante fuerza visual.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
