@@ -67,6 +67,7 @@
 
 * [L12: Brut y los Yelis en busca de la gema mágica](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesi%C3%B3n-Laboratorio-12-Extendida-Practica-5-1)
 * [L13: Bot League Power Shot](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-13-Extendida-Practica-5-2)
+* [L14: Racing through the neon canyon](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-14-Extendida-Practica-5-3)
 
 <!-- ## Práctica 5: Simulando la red -->
 
@@ -75,9 +76,6 @@
 
 ## Extras
 
-<!--
-* [L14: Retro Starfighter Trench Run](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-14-Extendida-Practica-5-3)
--->
 * [L15: T-Rex Runner Bot](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-16-T-Rex-Runner-Bot)
 
 <!-- * [L14: Manipulando imágenes](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-14-Practica-5-1)
