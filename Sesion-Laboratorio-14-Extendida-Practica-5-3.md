@@ -584,6 +584,293 @@ actualizar posición → comprobar límites → volver a dibujar
 
 En este caso lo hemos aplicado a las estrellas, pero más adelante haremos algo parecido con los obstáculos.
 
+## Dibujar la trinchera wireframe
+
+Ahora vamos a dibujar la trinchera por la que avanzará la nave.
+
+No vamos a crear una trinchera realista. Buscamos una escena sencilla de estilo retro, parecida a los gráficos wireframe de algunas recreativas antiguas.
+
+La idea será dibujar:
+
+* un punto de fuga cerca de la parte superior del `canvas`
+* varias líneas que salen desde ese punto hacia la parte inferior de la pantalla
+* líneas horizontales que se acercan al jugador
+* dos paredes laterales que refuerzan la sensación de estar dentro de una trinchera
+
+Para empezar, añadimos estas constantes después de las variables iniciales:
+
+```js
+const horizonY = 150;
+const vanishingPointX = canvas.width / 2;
+
+const trench = {
+  leftBottom: 120,
+  rightBottom: canvas.width - 120,
+  wallHeight: 120,
+  lineSpacing: 34,
+  speed: 4
+};
+```
+
+La variable `horizonY` indica la altura del horizonte. Será el punto hacia el que convergen las líneas de la trinchera.
+
+```js
+const horizonY = 150;
+```
+
+La variable `vanishingPointX` marca el centro horizontal del punto de fuga:
+
+```js
+const vanishingPointX = canvas.width / 2;
+```
+
+El objeto `trench` agrupa algunos valores principales de la trinchera:
+
+```js
+const trench = {
+  leftBottom: 120,
+  rightBottom: canvas.width - 120,
+  wallHeight: 120,
+  lineSpacing: 34,
+  speed: 4
+};
+```
+
+Estos valores nos permiten controlar el ancho de la trinchera, la altura visual de las paredes, la separación entre líneas y la velocidad del desplazamiento.
+
+Ahora añadimos esta función:
+
+```js
+function drawTrench() {
+  const bottomY = canvas.height;
+  const offset = (time * trench.speed) % trench.lineSpacing;
+
+  ctx.strokeStyle = "#42d9ff";
+  ctx.lineWidth = 2;
+
+  // Líneas principales de perspectiva
+  ctx.beginPath();
+
+  ctx.moveTo(vanishingPointX, horizonY);
+  ctx.lineTo(trench.leftBottom, bottomY);
+
+  ctx.moveTo(vanishingPointX, horizonY);
+  ctx.lineTo(trench.rightBottom, bottomY);
+
+  ctx.moveTo(vanishingPointX, horizonY);
+  ctx.lineTo(trench.leftBottom - trench.wallHeight, bottomY);
+
+  ctx.moveTo(vanishingPointX, horizonY);
+  ctx.lineTo(trench.rightBottom + trench.wallHeight, bottomY);
+
+  ctx.stroke();
+
+  // Líneas horizontales de avance
+  for (let y = horizonY + offset; y < bottomY; y += trench.lineSpacing) {
+    const t = (y - horizonY) / (bottomY - horizonY);
+
+    const left = vanishingPointX + (trench.leftBottom - vanishingPointX) * t;
+    const right = vanishingPointX + (trench.rightBottom - vanishingPointX) * t;
+
+    const outerLeft = vanishingPointX + (trench.leftBottom - trench.wallHeight - vanishingPointX) * t;
+    const outerRight = vanishingPointX + (trench.rightBottom + trench.wallHeight - vanishingPointX) * t;
+
+    ctx.beginPath();
+
+    // Suelo de la trinchera
+    ctx.moveTo(left, y);
+    ctx.lineTo(right, y);
+
+    // Pared izquierda
+    ctx.moveTo(outerLeft, y);
+    ctx.lineTo(left, y);
+
+    // Pared derecha
+    ctx.moveTo(right, y);
+    ctx.lineTo(outerRight, y);
+
+    ctx.stroke();
+  }
+}
+```
+
+Esta función dibuja primero las líneas principales de perspectiva y después las líneas horizontales que se desplazan hacia abajo.
+
+La parte más importante está aquí:
+
+```js
+const offset = (time * trench.speed) % trench.lineSpacing;
+```
+
+Con esta línea conseguimos que las líneas horizontales no estén siempre en el mismo sitio. El valor `offset` cambia continuamente con el tiempo y hace que parezca que la trinchera avanza hacia nosotros.
+
+Dentro del bucle usamos esta variable:
+
+```js
+const t = (y - horizonY) / (bottomY - horizonY);
+```
+
+El valor `t` representa cuánto se ha alejado una línea del horizonte:
+
+* cerca del horizonte, `t` vale poco
+* cerca de la parte inferior, `t` vale más
+
+Después usamos ese valor para calcular la posición izquierda y derecha de cada línea:
+
+```js
+const left = vanishingPointX + (trench.leftBottom - vanishingPointX) * t;
+const right = vanishingPointX + (trench.rightBottom - vanishingPointX) * t;
+```
+
+Así conseguimos que las líneas sean pequeñas cerca del horizonte y cada vez más anchas al acercarse al jugador.
+
+Por último, llamamos a `drawTrench()` dentro de `drawScene()`:
+
+```js
+function drawScene() {
+  clearCanvas();
+  drawBackground();
+  drawStars();
+  drawTrench();
+}
+```
+
+El código completo actualizado queda así:
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const stateText = document.getElementById("state");
+
+let animationId = null;
+let time = 0;
+
+const horizonY = 150;
+const vanishingPointX = canvas.width / 2;
+
+const trench = {
+  leftBottom: 120,
+  rightBottom: canvas.width - 120,
+  wallHeight: 120,
+  lineSpacing: 34,
+  speed: 4
+};
+
+const stars = [];
+
+for (let i = 0; i < 80; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 2 + 1,
+    speed: Math.random() * 0.8 + 0.2
+  });
+}
+
+function clearCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function update() {
+  time++;
+
+  for (const star of stars) {
+    star.y += star.speed;
+
+    if (star.y > canvas.height) {
+      star.y = 0;
+      star.x = Math.random() * canvas.width;
+    }
+  }
+}
+
+function drawBackground() {
+  ctx.fillStyle = "#02040c";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
+function drawStars() {
+  ctx.fillStyle = "#ffffff";
+
+  for (const star of stars) {
+    ctx.globalAlpha = 0.4 + star.speed * 0.5;
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = 1;
+}
+
+function drawTrench() {
+  const bottomY = canvas.height;
+  const offset = (time * trench.speed) % trench.lineSpacing;
+
+  ctx.strokeStyle = "#42d9ff";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+
+  ctx.moveTo(vanishingPointX, horizonY);
+  ctx.lineTo(trench.leftBottom, bottomY);
+
+  ctx.moveTo(vanishingPointX, horizonY);
+  ctx.lineTo(trench.rightBottom, bottomY);
+
+  ctx.moveTo(vanishingPointX, horizonY);
+  ctx.lineTo(trench.leftBottom - trench.wallHeight, bottomY);
+
+  ctx.moveTo(vanishingPointX, horizonY);
+  ctx.lineTo(trench.rightBottom + trench.wallHeight, bottomY);
+
+  ctx.stroke();
+
+  for (let y = horizonY + offset; y < bottomY; y += trench.lineSpacing) {
+    const t = (y - horizonY) / (bottomY - horizonY);
+
+    const left = vanishingPointX + (trench.leftBottom - vanishingPointX) * t;
+    const right = vanishingPointX + (trench.rightBottom - vanishingPointX) * t;
+
+    const outerLeft = vanishingPointX + (trench.leftBottom - trench.wallHeight - vanishingPointX) * t;
+    const outerRight = vanishingPointX + (trench.rightBottom + trench.wallHeight - vanishingPointX) * t;
+
+    ctx.beginPath();
+
+    ctx.moveTo(left, y);
+    ctx.lineTo(right, y);
+
+    ctx.moveTo(outerLeft, y);
+    ctx.lineTo(left, y);
+
+    ctx.moveTo(right, y);
+    ctx.lineTo(outerRight, y);
+
+    ctx.stroke();
+  }
+}
+
+function drawScene() {
+  clearCanvas();
+  drawBackground();
+  drawStars();
+  drawTrench();
+}
+
+function gameLoop() {
+  update();
+  drawScene();
+
+  animationId = requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+```
+
+Al ejecutar la página, ahora deberías ver una trinchera formada por líneas azules que avanzan hacia el jugador.
+
+Todavía no hay nave, pero la escena ya empieza a transmitir la idea principal de la práctica: avanzar por un corredor espacial a gran velocidad usando solo `canvas` 2D.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
