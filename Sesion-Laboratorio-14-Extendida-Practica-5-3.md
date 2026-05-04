@@ -3,7 +3,7 @@
 
 # Retro Starfighter Trench Run
 
-![Retro Starfighter Trench Run](URL_DE_LA_IMAGEN)
+![Racing through the neon canyon](https://github.com/jesusgpa/2025-2026-CSAAI/raw/main/L14E/Images/racing-through-the-neon-canyon.png)
 
 ## Objetivos de la sesión:
 
