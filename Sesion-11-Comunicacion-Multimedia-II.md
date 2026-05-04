@@ -20,7 +20,7 @@
       * [FEC para vídeo](#fec-para-v%C3%ADdeo)
     * [Entrelazado](#entrelazado-audio)
     * [Reconstrucción](#reconstrucci%C3%B3n-audio)
-* [Técnicas de adaptación de la tasa de envío](#t%C3%A9cnicas-de-adaptaci%C3%B3n-de-la-tasa-de-env%C3%ADo)
+* [Adaptación de la tasa de envío cuando la red se congestiona](#t%C3%A9cnicas-de-adaptaci%C3%B3n-de-la-tasa-de-env%C3%ADo)
 * [Descargas](#descargas)
 * [Autor](#autor)
 * [Créditos](#creditos)
@@ -235,13 +235,6 @@ El paquete perdido se **reconstruye**. Existen **dos modalidades**:
 * Sólo es válido para paquetes de corta duración, entre 5 y 40ms.
 * Técnica buena cuando las pérdidas de paquetes están por debajo del 15%.
 * Técnica muy buena cuando se combina con el entrelazado.
-
-## Técnicas de adaptación de la tasa de envío
-
-* Las técnicas de corrección de los errores sólo valen para pérdidas puntuales de paquetes.
-* Si las pérdidas son persistentes, por ejemplo por congestión, hay que recurrir a técnicas de reducción de la tasa de envío (pérdida de calidad).
-  * **Codificadores adaptativos**. Coeficientes de Fourier.
-  * **Algoritmos de adaptación** de tasa de envío: mide el RTT y la probabilidad de pérdida y ajustan el caudal.
 
 ## Adaptación de la tasa de envío cuando la red se congestiona
 
