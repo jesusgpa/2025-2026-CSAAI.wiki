@@ -311,6 +311,118 @@ De esta forma, cuando no haya espacio suficiente, el panel lateral pasará debaj
 
 Por último, el `canvas` tiene un fondo muy oscuro porque más adelante dibujaremos sobre él la trinchera, las estrellas, la nave y los obstáculos.
 
+## Preparar el `canvas` desde JavaScript
+
+Ahora vamos a empezar con el archivo JavaScript de la práctica.
+
+El primer paso será obtener el `canvas` desde JavaScript y acceder a su contexto de dibujo 2D. Ese contexto será el que nos permitirá dibujar líneas, figuras, textos y todos los elementos de la escena.
+
+`retro-starfighter-trench-run.js`
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const stateText = document.getElementById("state");
+
+let animationId = null;
+let time = 0;
+
+function clearCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function update() {
+  time++;
+}
+
+function drawBackground() {
+  ctx.fillStyle = "#02040c";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
+function drawScene() {
+  clearCanvas();
+  drawBackground();
+}
+
+function gameLoop() {
+  update();
+  drawScene();
+
+  animationId = requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+```
+
+En este primer bloque hemos preparado la estructura básica de la animación.
+
+Primero obtenemos el `canvas` y su contexto de dibujo:
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+```
+
+La variable `ctx` será la que usaremos durante toda la práctica para dibujar dentro del `canvas`.
+
+También obtenemos el elemento del panel lateral donde mostraremos mensajes sobre el estado de la escena:
+
+```js
+const stateText = document.getElementById("state");
+```
+
+Después creamos una variable `time`, que irá aumentando en cada frame:
+
+```js
+let time = 0;
+```
+
+Esta variable nos vendrá muy bien más adelante para animar elementos de la escena, como el movimiento de las líneas de la trinchera o el brillo de los motores.
+
+La función `update()` se encargará de actualizar el estado de la escena:
+
+```js
+function update() {
+  time++;
+}
+```
+
+De momento solo aumenta el tiempo, pero más adelante también actualizará la posición de la nave, los obstáculos y la velocidad de avance.
+
+La función `drawScene()` se encargará de dibujar todo:
+
+```js
+function drawScene() {
+  clearCanvas();
+  drawBackground();
+}
+```
+
+Primero limpia el `canvas` y después dibuja el fondo.
+
+Por último, la función `gameLoop()` mantiene la escena en movimiento:
+
+```js
+function gameLoop() {
+  update();
+  drawScene();
+
+  animationId = requestAnimationFrame(gameLoop);
+}
+```
+
+La llamada a `requestAnimationFrame()` permite que el navegador ejecute el bucle de animación de forma fluida.
+
+Al final llamamos a `gameLoop()` para iniciar la animación:
+
+```js
+gameLoop();
+```
+
+Si todo está bien conectado, al abrir la página deberías ver el `canvas` con un fondo oscuro.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
