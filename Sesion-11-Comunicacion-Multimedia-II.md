@@ -198,7 +198,7 @@ Las tramas se dividen en bloques y se construyen paquetes usando una palabra de 
 
 Para tramas I se dividen en bloques de menos palabras por lo que hay más redundancia y están más protegidas.
 
-![](https://github.com/jesusgpa/2023-2024-CSAAI/raw/main/S11/Images/perdidas-08.png?sanitize=true)
+![](https://github.com/jesusgpa/2025-2026-CSAAI/raw/main/S11/Images/perdidas-08.png?sanitize=true)
 
 El resultado es que si se reciben al menos el 60% de los paquetes enviados, podremos recuperar todas las tramas I.
 
