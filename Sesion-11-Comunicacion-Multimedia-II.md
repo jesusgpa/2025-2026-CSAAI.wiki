@@ -198,6 +198,8 @@ Las tramas se dividen en bloques y se construyen paquetes usando una palabra de 
 
 Para tramas I se dividen en bloques de menos palabras por lo que hay más redundancia y están más protegidas.
 
+![](https://github.com/jesusgpa/2023-2024-CSAAI/raw/main/S11/Images/perdidas-08.png?sanitize=true)
+
 El resultado es que si se reciben al menos el 60% de los paquetes enviados, podremos recuperar todas las tramas I.
 
 Con el 80% todas las P y con el 95% todas las B.
@@ -216,7 +218,7 @@ De esta forma, si se pierde uno de estos paquetes, solo se pierden 5ms de cada u
 
 Aparecen "huecos" en el audio, pero al ser de poca duración **aumenta la calidad del audio percibido** con respecto a tener un hueco de 20ms.
 
-![](https://github.com/jesusgpa/2023-2024-CSAAI/raw/main/S11/Images/perdidas-06.svg?sanitize=true)
+![](https://github.com/jesusgpa/2025-2026-CSAAI/raw/main/S11/Images/perdidas-06.svg?sanitize=true)
 
 * **Ventajas** del entrelazado: No aumenta el caudal utilizado
 * **Inconvenientes**: Retardo adicional. No válido para aplicaciones interactivas. Sí para streaming
