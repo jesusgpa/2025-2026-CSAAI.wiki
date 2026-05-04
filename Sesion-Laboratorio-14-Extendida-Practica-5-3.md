@@ -3332,6 +3332,21 @@ function resetGame() {
 
 Así, cuando reiniciemos la escena, también eliminaremos cualquier partícula que siga activa.
 
+### Ocultar la nave después del impacto
+
+Cuando se produce el impacto, la explosión aparece en la posición de la nave. Para que el efecto tenga más sentido, vamos a dejar de dibujar la nave mientras la partida esté terminada.
+
+Modifica la función `drawPlayer()` en `js/player.js`:
+
+```js
+function drawPlayer() {
+  if (gameOver) {
+    return;
+  }
+
+  drawStarfighter(player.x, player.y, player.width, player.height, player.roll);
+}
+
 ### Resultado
 
 Después de esta sección, cuando la nave impacte contra un obstáculo:
