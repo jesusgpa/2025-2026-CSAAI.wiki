@@ -75,6 +75,11 @@
 
 ## Extras
 
+<!--
+* [L14: Retro Starfighter Trench Run](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-14-Extendida-Practica-5-3)
+-->
+* [L15: T-Rex Runner Bot](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-Laboratorio-16-T-Rex-Runner-Bot)
+
 <!-- * [L14: Manipulando imágenes](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-14-Practica-5-1)
 * [L15: Realizador de TV](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-15-Practica-6-1)
 * [L16: T-Rex Runner Bot](https://github.com/jesusgpa/2024-2025-CSAAI/wiki/Sesion-Laboratorio-16-T-Rex-Runner-Bot) -->
