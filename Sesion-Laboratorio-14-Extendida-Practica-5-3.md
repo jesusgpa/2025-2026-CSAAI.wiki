@@ -1,5 +1,5 @@
 * Tiempo: 2h
-* Fecha: Jueves, XX de Mayo de 2026
+* Fecha: Jueves, 08 de Mayo de 2026
 
 # Retro Starfighter Trench Run
 
@@ -68,6 +68,305 @@ La sensación de avance la crearemos con la trinchera:
 Más adelante añadiremos la nave del jugador, el movimiento con teclado, los obstáculos y la detección de impactos.
 
 Lo importante de esta práctica no será crear un juego completo desde el primer momento, sino entender cómo podemos construir una escena arcade convincente usando recursos sencillos.
+
+## Preparar la interfaz y el `canvas`
+
+Empezaremos preparando la estructura básica de la página.
+
+La interfaz tendrá dos zonas principales:
+
+* una zona de juego con el `canvas`
+* un panel lateral con información de estado, controles y mecánica
+
+El `canvas` será el lugar donde dibujaremos todo: el fondo espacial, la trinchera, la nave y los obstáculos.
+
+En esta práctica vamos a separar el código JavaScript en varios ficheros. Por eso, en lugar de cargar un único archivo `.js`, cargaremos varios archivos dentro de una carpeta llamada `js`.
+
+Crea un archivo llamado `retro-starfighter-trench-run.html` y añade el siguiente código:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retro Starfighter Trench Run</title>
+  <link rel="stylesheet" href="retro-starfighter-trench-run.css">
+
+  <script src="js/config.js" defer></script>
+  <script src="js/background.js" defer></script>
+  <script src="js/trench.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Retro Starfighter Trench Run</h1>
+      <p>
+        Una escena retro en canvas para simular el vuelo de una nave por una
+        trinchera wireframe a toda velocidad.
+      </p>
+    </header>
+
+    <section class="layout">
+      <section class="stage">
+        <canvas id="gameCanvas" width="900" height="520"></canvas>
+      </section>
+
+      <aside class="panel">
+        <div class="block">
+          <h2>Estado</h2>
+          <p id="state">Preparado para entrar en la trinchera</p>
+        </div>
+
+        <div class="block">
+          <h2>Controles</h2>
+          <ul>
+            <li><strong>← / A</strong>: mover a la izquierda</li>
+            <li><strong>→ / D</strong>: mover a la derecha</li>
+            <li><strong>↑ / W</strong>: subir</li>
+            <li><strong>↓ / S</strong>: bajar</li>
+            <li><strong>R</strong>: reiniciar la escena</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h2>Mecánica</h2>
+          <ul>
+            <li>La nave se mueve dentro de una zona limitada.</li>
+            <li>La trinchera avanza hacia el jugador.</li>
+            <li>Los obstáculos aparecen al fondo y se acercan.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
+```
+
+El elemento principal de la página es el `canvas`:
+
+```html
+<canvas id="gameCanvas" width="900" height="520"></canvas>
+```
+
+Desde JavaScript accederemos a este elemento usando su identificador `gameCanvas`.
+
+También hemos cargado varios ficheros JavaScript:
+
+```html
+<script src="js/config.js" defer></script>
+<script src="js/background.js" defer></script>
+<script src="js/trench.js" defer></script>
+<script src="js/main.js" defer></script>
+```
+
+El orden es importante.
+
+Primero cargamos la configuración general, después las funciones que dibujan el fondo, después las funciones de la trinchera y al final el fichero principal.
+
+El fichero `main.js` debe ir al final porque será el encargado de iniciar el bucle de animación y utilizará funciones definidas en los otros ficheros.
+
+## Un diseño oscuro para una escena arcade
+
+Antes de empezar con JavaScript, vamos a preparar el aspecto visual de la página.
+
+Queremos una interfaz oscura, sencilla y con cierto aire de recreativa clásica. La parte más importante será el `canvas`, pero el panel lateral nos ayudará a mostrar el estado de la escena, los controles y la mecánica principal.
+
+Crea un archivo llamado `retro-starfighter-trench-run.css` y añade el siguiente código:
+
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top, #1d2a44 0, #050814 45%, #02030a 100%);
+  color: #f4f7fb;
+}
+
+.app {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+  font-size: 2.3rem;
+  letter-spacing: 0.04em;
+}
+
+.header p {
+  margin: 0;
+  max-width: 720px;
+  color: #b8c7df;
+  line-height: 1.5;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+.stage {
+  padding: 14px;
+  border: 1px solid rgba(120, 180, 255, 0.35);
+  border-radius: 18px;
+  background: rgba(5, 10, 25, 0.8);
+  box-shadow: 0 0 30px rgba(80, 160, 255, 0.15);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: #02040c;
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+}
+
+.block {
+  padding: 16px;
+  border: 1px solid rgba(120, 180, 255, 0.25);
+  border-radius: 16px;
+  background: rgba(8, 14, 32, 0.85);
+}
+
+.block h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #8fd3ff;
+}
+
+.block p {
+  margin: 0;
+  color: #dbe7f7;
+  line-height: 1.5;
+}
+
+.block ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #dbe7f7;
+  line-height: 1.6;
+}
+
+.block strong {
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+```
+
+La página queda organizada con `grid`:
+
+```css
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+```
+
+La primera columna contiene el `canvas`.
+
+La segunda columna contiene el panel lateral.
+
+También hemos añadido una media query:
+
+```css
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+```
+
+De esta forma, cuando la pantalla sea más estrecha, el panel lateral pasará debajo del `canvas`.
+
+Por último, el `canvas` tiene un fondo muy oscuro porque sobre él dibujaremos la escena espacial.
+
+## Organizar el JavaScript en varios ficheros
+
+En otras prácticas hemos trabajado con un único archivo JavaScript.
+
+En esta escena, el código va a crecer bastante. Tendremos funciones para dibujar el fondo, funciones para dibujar la trinchera, funciones para mover la nave, funciones para crear obstáculos y un bucle principal de animación.
+
+Para que el proyecto sea más fácil de entender, vamos a separar el JavaScript en varios ficheros.
+
+Crea una carpeta llamada `js` con esta estructura inicial:
+
+```text
+js/
+  config.js
+  background.js
+  trench.js
+  main.js
+```
+
+Cada fichero tendrá una responsabilidad concreta.
+
+```text
+config.js      → referencias generales y variables compartidas
+background.js  → fondo espacial, estrellas, planeta y flota lejana
+trench.js      → trinchera, paredes, paneles y líneas de profundidad
+main.js        → bucle principal de animación
+```
+
+Más adelante añadiremos nuevos ficheros:
+
+```text
+player.js      → nave del jugador
+obstacles.js   → obstáculos de la trinchera
+```
+
+De momento no los necesitamos todavía.
+
+Esta organización nos permite trabajar por partes. Si queremos modificar el fondo, iremos a `background.js`. Si queremos modificar la trinchera, iremos a `trench.js`. Si queremos revisar el bucle principal, iremos a `main.js`.
+
+Es importante recordar que no estamos usando módulos JavaScript. No utilizaremos `import` ni `export`.
+
+Simplemente cargaremos varios ficheros con etiquetas `script` en el HTML:
+
+```html
+<script src="js/config.js" defer></script>
+<script src="js/background.js" defer></script>
+<script src="js/trench.js" defer></script>
+<script src="js/main.js" defer></script>
+```
+
+Como los ficheros se cargan en orden, `main.js` debe aparecer al final.
+
+Si `main.js` se cargase antes que `background.js` o `trench.js`, intentaría llamar a funciones que todavía no existen y la escena no funcionaría correctamente.
+
 
 # Autor
 
