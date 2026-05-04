@@ -17,9 +17,7 @@
 * [S8: Codif. Multimedia I](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-8-Codificacion-Multimedia-I)
 * [S9: Codif. Multimedia II](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-9-Codificacion-Multimedia-II)
 * [S10: Com. Multimedia I](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-10-Comunicacion-Multimedia-I)
-<!--
 * [S11: Com. Multimedia II](https://github.com/jesusgpa/2025-2026-CSAAI/wiki/Sesion-11-Comunicacion-Multimedia-II)
--->
 
 ## Práctica 0: Herramientas
 
