@@ -1805,6 +1805,474 @@ Si todo está bien conectado, al abrir la página deberías ver la nave en la pa
 
 Todavía no se puede mover, pero ya tenemos al jugador en escena.
 
+## Mover la nave dentro de la zona de vuelo
+
+Ahora que ya tenemos dibujada la nave, vamos a permitir que el jugador la mueva.
+
+La nave podrá desplazarse en cuatro direcciones:
+
+* izquierda
+* derecha
+* arriba
+* abajo
+
+Pero no podrá moverse libremente por todo el `canvas`.
+
+Como queremos simular una cámara situada detrás de la nave, el movimiento estará limitado a una zona cercana a la parte inferior de la pantalla.
+
+Actualiza el objeto `player` en `js/player.js`:
+
+```js
+const player = {
+  x: canvas.width / 2,
+  y: canvas.height - 95,
+  width: 92,
+  height: 58,
+  speed: 4.2,
+  vx: 0,
+  vy: 0,
+  roll: 0
+};
+```
+
+Hemos añadido tres propiedades nuevas:
+
+* `speed`: velocidad de movimiento
+* `vx`: velocidad horizontal
+* `vy`: velocidad vertical
+
+Ahora añadimos un objeto para guardar el estado de las teclas:
+
+```js
+const keys = {
+  left: false,
+  right: false,
+  up: false,
+  down: false
+};
+```
+
+Después añadimos los eventos de teclado:
+
+```js
+document.addEventListener("keydown", function (event) {
+  if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+    keys.left = true;
+  }
+
+  if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+    keys.right = true;
+  }
+
+  if (event.key === "ArrowUp" || event.key.toLowerCase() === "w") {
+    keys.up = true;
+  }
+
+  if (event.key === "ArrowDown" || event.key.toLowerCase() === "s") {
+    keys.down = true;
+  }
+});
+
+document.addEventListener("keyup", function (event) {
+  if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+    keys.left = false;
+  }
+
+  if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+    keys.right = false;
+  }
+
+  if (event.key === "ArrowUp" || event.key.toLowerCase() === "w") {
+    keys.up = false;
+  }
+
+  if (event.key === "ArrowDown" || event.key.toLowerCase() === "s") {
+    keys.down = false;
+  }
+});
+```
+
+Con `keydown` marcamos una tecla como pulsada.
+
+Con `keyup` la volvemos a marcar como no pulsada.
+
+Esto nos permite mantener un movimiento continuo mientras el jugador mantiene una tecla presionada.
+
+Ahora añadimos una función para actualizar la nave:
+
+```js
+function updatePlayer() {
+  player.vx = 0;
+  player.vy = 0;
+
+  if (keys.left) {
+    player.vx = -player.speed;
+  }
+
+  if (keys.right) {
+    player.vx = player.speed;
+  }
+
+  if (keys.up) {
+    player.vy = -player.speed;
+  }
+
+  if (keys.down) {
+    player.vy = player.speed;
+  }
+
+  player.x += player.vx;
+  player.y += player.vy;
+
+  limitPlayerMovement();
+  updatePlayerRoll();
+}
+```
+
+Primero ponemos `vx` y `vy` a cero.
+
+Después comprobamos qué teclas están pulsadas y calculamos la velocidad horizontal y vertical.
+
+Finalmente actualizamos la posición de la nave:
+
+```js
+player.x += player.vx;
+player.y += player.vy;
+```
+
+### Limitar la zona de vuelo
+
+Ahora añadimos la función que impide que la nave se salga de su zona permitida:
+
+```js
+function limitPlayerMovement() {
+  const limits = {
+    minX: canvas.width * 0.26,
+    maxX: canvas.width * 0.74,
+    minY: canvas.height * 0.66,
+    maxY: canvas.height * 0.88
+  };
+
+  player.x = Math.max(limits.minX, Math.min(limits.maxX, player.x));
+  player.y = Math.max(limits.minY, Math.min(limits.maxY, player.y));
+}
+```
+
+Estos límites hacen que la nave pueda moverse, pero sin romper la perspectiva de la escena.
+
+Si la nave pudiera subir hasta el horizonte o bajar fuera del `canvas`, la cámara dejaría de parecer una cámara situada detrás del jugador.
+
+### Inclinar la nave al moverse
+
+Para que la nave no parezca rígida, vamos a inclinarla ligeramente cuando se mueve hacia los lados.
+
+Añade esta función:
+
+```js
+function updatePlayerRoll() {
+  const targetRoll = player.vx * 0.035;
+
+  player.roll += (targetRoll - player.roll) * 0.16;
+}
+```
+
+La idea es sencilla:
+
+* si la nave va hacia la izquierda, se inclina hacia la izquierda
+* si va hacia la derecha, se inclina hacia la derecha
+* si no se mueve, vuelve poco a poco a su posición normal
+
+No cambiamos el valor de `roll` de golpe. Lo acercamos suavemente a `targetRoll`:
+
+```js
+player.roll += (targetRoll - player.roll) * 0.16;
+```
+
+Esto hace que la animación sea más natural.
+
+### Actualizar el bucle principal
+
+Ahora modificamos la función `update()` en `js/main.js`.
+
+Sustituye esta versión:
+
+```js
+function update() {
+  time++;
+}
+```
+
+por esta:
+
+```js
+function update() {
+  time++;
+  updatePlayer();
+}
+```
+
+De esta forma, la nave actualizará su posición en cada frame.
+
+El archivo `js/player.js` queda así:
+
+```js
+const player = {
+  x: canvas.width / 2,
+  y: canvas.height - 95,
+  width: 92,
+  height: 58,
+  speed: 4.2,
+  vx: 0,
+  vy: 0,
+  roll: 0
+};
+
+const keys = {
+  left: false,
+  right: false,
+  up: false,
+  down: false
+};
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+    keys.left = true;
+  }
+
+  if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+    keys.right = true;
+  }
+
+  if (event.key === "ArrowUp" || event.key.toLowerCase() === "w") {
+    keys.up = true;
+  }
+
+  if (event.key === "ArrowDown" || event.key.toLowerCase() === "s") {
+    keys.down = true;
+  }
+});
+
+document.addEventListener("keyup", function (event) {
+  if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+    keys.left = false;
+  }
+
+  if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+    keys.right = false;
+  }
+
+  if (event.key === "ArrowUp" || event.key.toLowerCase() === "w") {
+    keys.up = false;
+  }
+
+  if (event.key === "ArrowDown" || event.key.toLowerCase() === "s") {
+    keys.down = false;
+  }
+});
+
+function updatePlayer() {
+  player.vx = 0;
+  player.vy = 0;
+
+  if (keys.left) {
+    player.vx = -player.speed;
+  }
+
+  if (keys.right) {
+    player.vx = player.speed;
+  }
+
+  if (keys.up) {
+    player.vy = -player.speed;
+  }
+
+  if (keys.down) {
+    player.vy = player.speed;
+  }
+
+  player.x += player.vx;
+  player.y += player.vy;
+
+  limitPlayerMovement();
+  updatePlayerRoll();
+}
+
+function limitPlayerMovement() {
+  const limits = {
+    minX: canvas.width * 0.26,
+    maxX: canvas.width * 0.74,
+    minY: canvas.height * 0.66,
+    maxY: canvas.height * 0.88
+  };
+
+  player.x = Math.max(limits.minX, Math.min(limits.maxX, player.x));
+  player.y = Math.max(limits.minY, Math.min(limits.maxY, player.y));
+}
+
+function updatePlayerRoll() {
+  const targetRoll = player.vx * 0.035;
+
+  player.roll += (targetRoll - player.roll) * 0.16;
+}
+
+function drawPlayer() {
+  drawStarfighter(player.x, player.y, player.width, player.height, player.roll);
+}
+
+function drawStarfighter(x, y, width, height, roll) {
+  ctx.save();
+
+  ctx.translate(x, y);
+  ctx.rotate(roll);
+
+  drawEngineGlow(width, height);
+  drawShipBody(width, height);
+  drawShipWings(width, height);
+  drawShipEngines(width, height);
+  drawShipCockpit(width, height);
+
+  ctx.restore();
+}
+
+function drawEngineGlow(width, height) {
+  const flameSize = 8 + Math.sin(time * 0.25) * 3;
+
+  ctx.save();
+
+  ctx.globalAlpha = 0.75;
+  ctx.fillStyle = "rgba(255, 130, 60, 0.65)";
+
+  ctx.beginPath();
+  ctx.moveTo(-width * 0.22, height * 0.28);
+  ctx.lineTo(-width * 0.15, height * 0.28 + flameSize);
+  ctx.lineTo(-width * 0.08, height * 0.28);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(width * 0.08, height * 0.28);
+  ctx.lineTo(width * 0.15, height * 0.28 + flameSize);
+  ctx.lineTo(width * 0.22, height * 0.28);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawShipBody(width, height) {
+  ctx.fillStyle = "#d8e4f2";
+  ctx.strokeStyle = "#6f8fb8";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.moveTo(0, -height * 0.48);
+  ctx.lineTo(width * 0.16, height * 0.18);
+  ctx.lineTo(0, height * 0.38);
+  ctx.lineTo(-width * 0.16, height * 0.18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+}
+
+function drawShipWings(width, height) {
+  ctx.fillStyle = "#c4d3e5";
+  ctx.strokeStyle = "#6f8fb8";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.moveTo(-width * 0.08, -height * 0.08);
+  ctx.lineTo(-width * 0.48, -height * 0.38);
+  ctx.lineTo(-width * 0.36, -height * 0.18);
+  ctx.lineTo(-width * 0.12, height * 0.06);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(-width * 0.11, height * 0.1);
+  ctx.lineTo(-width * 0.5, height * 0.34);
+  ctx.lineTo(-width * 0.34, height * 0.38);
+  ctx.lineTo(-width * 0.08, height * 0.18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(width * 0.08, -height * 0.08);
+  ctx.lineTo(width * 0.48, -height * 0.38);
+  ctx.lineTo(width * 0.36, -height * 0.18);
+  ctx.lineTo(width * 0.12, height * 0.06);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(width * 0.11, height * 0.1);
+  ctx.lineTo(width * 0.5, height * 0.34);
+  ctx.lineTo(width * 0.34, height * 0.38);
+  ctx.lineTo(width * 0.08, height * 0.18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.strokeStyle = "#e8f3ff";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.moveTo(-width * 0.48, -height * 0.38);
+  ctx.lineTo(-width * 0.58, -height * 0.45);
+
+  ctx.moveTo(width * 0.48, -height * 0.38);
+  ctx.lineTo(width * 0.58, -height * 0.45);
+
+  ctx.moveTo(-width * 0.5, height * 0.34);
+  ctx.lineTo(-width * 0.6, height * 0.4);
+
+  ctx.moveTo(width * 0.5, height * 0.34);
+  ctx.lineTo(width * 0.6, height * 0.4);
+
+  ctx.stroke();
+}
+
+function drawShipEngines(width, height) {
+  ctx.fillStyle = "#6f7f95";
+  ctx.strokeStyle = "#e8f3ff";
+  ctx.lineWidth = 1.5;
+
+  const engines = [
+    [-width * 0.24, -height * 0.12],
+    [width * 0.24, -height * 0.12],
+    [-width * 0.24, height * 0.18],
+    [width * 0.24, height * 0.18]
+  ];
+
+  for (const [engineX, engineY] of engines) {
+    ctx.beginPath();
+    ctx.ellipse(engineX, engineY, 7, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+}
+
+function drawShipCockpit(width, height) {
+  ctx.fillStyle = "#15263d";
+  ctx.strokeStyle = "#8fd3ff";
+  ctx.lineWidth = 1.5;
+
+  ctx.beginPath();
+  ctx.ellipse(0, -height * 0.12, width * 0.08, height * 0.18, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+}
+```
+
+Si todo está bien conectado, ahora podrás mover la nave con las flechas o con las teclas `W`, `A`, `S`, `D`.
+
+La nave quedará dentro de una zona limitada y se inclinará suavemente al desplazarse hacia los lados.
+
+Esto ayuda a que el movimiento parezca más de nave y menos de icono arrastrado por una hoja de cálculo.
+
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
