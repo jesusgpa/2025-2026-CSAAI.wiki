@@ -2614,6 +2614,369 @@ Si todo está bien conectado, ahora deberían aparecer obstáculos al fondo de l
 
 Todavía no detectamos impactos, pero ya tenemos un primer reto visual: esquivar los bloques que vienen hacia la nave.
 
+## Detectar impactos
+
+Ahora que ya tenemos obstáculos acercándose al jugador, vamos a comprobar si alguno impacta contra la nave.
+
+No haremos una colisión perfecta pixel a pixel. Para esta práctica usaremos una solución más sencilla: comparar dos rectángulos aproximados.
+
+Cada obstáculo ya tiene una posición proyectada en pantalla gracias a `projectObstacle()`.
+
+La nave también tiene una posición en pantalla gracias al objeto `player`.
+
+Si el rectángulo de un obstáculo se solapa con el rectángulo de la nave, consideraremos que ha habido impacto.
+
+### Añadir el estado de la partida
+
+Primero vamos a crear una variable para saber si la nave ha chocado.
+
+Añade esta variable en `js/config.js`:
+
+```js
+let gameOver = false;
+```
+
+El fichero `js/config.js` quedará así:
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const stateText = document.getElementById("state");
+
+let animationId = null;
+let time = 0;
+let gameOver = false;
+
+const starLimitY = 350;
+const trenchHorizonY = 150;
+```
+
+### Crear la función de colisión
+
+Ahora vamos a trabajar en `js/obstacles.js`.
+
+Añade esta función al final del fichero:
+
+```js
+function checkObstacleCollisions() {
+  if (gameOver) {
+    return;
+  }
+
+  const playerBox = {
+    x: player.x - player.width * 0.32,
+    y: player.y - player.height * 0.35,
+    width: player.width * 0.64,
+    height: player.height * 0.7
+  };
+
+  for (const obstacle of obstacles) {
+    const projected = projectObstacle(obstacle);
+
+    const obstacleBox = {
+      x: projected.x - projected.width / 2,
+      y: projected.y - projected.height,
+      width: projected.width,
+      height: projected.height
+    };
+
+    if (rectsOverlap(playerBox, obstacleBox)) {
+      gameOver = true;
+      stateText.textContent = "Impacto en la trinchera";
+    }
+  }
+}
+```
+
+La primera comprobación evita seguir revisando impactos si la partida ya ha terminado:
+
+```js
+if (gameOver) {
+  return;
+}
+```
+
+Después creamos un rectángulo aproximado para la nave:
+
+```js
+const playerBox = {
+  x: player.x - player.width * 0.32,
+  y: player.y - player.height * 0.35,
+  width: player.width * 0.64,
+  height: player.height * 0.7
+};
+```
+
+No usamos toda la anchura de la nave porque las alas sobresalen bastante. Si usáramos un rectángulo demasiado grande, algunos impactos parecerían injustos.
+
+Después recorremos los obstáculos y calculamos su rectángulo:
+
+```js
+const projected = projectObstacle(obstacle);
+
+const obstacleBox = {
+  x: projected.x - projected.width / 2,
+  y: projected.y - projected.height,
+  width: projected.width,
+  height: projected.height
+};
+```
+
+Por último, comprobamos si los dos rectángulos se solapan:
+
+```js
+if (rectsOverlap(playerBox, obstacleBox)) {
+  gameOver = true;
+  stateText.textContent = "Impacto en la trinchera";
+}
+```
+
+### Comprobar si dos rectángulos se solapan
+
+Añade también esta función en `js/obstacles.js`:
+
+```js
+function rectsOverlap(a, b) {
+  return (
+    a.x < b.x + b.width &&
+    a.x + a.width > b.x &&
+    a.y < b.y + b.height &&
+    a.y + a.height > b.y
+  );
+}
+```
+
+Esta función devuelve `true` cuando dos rectángulos se pisan.
+
+La condición puede parecer un poco larga, pero la idea es sencilla:
+
+* el rectángulo `a` no está completamente a la derecha de `b`
+* el rectángulo `a` no está completamente a la izquierda de `b`
+* el rectángulo `a` no está completamente debajo de `b`
+* el rectángulo `a` no está completamente encima de `b`
+
+Si ninguna de esas separaciones ocurre, entonces los rectángulos se solapan.
+
+### Actualizar obstáculos solo mientras la partida sigue activa
+
+Ahora modificamos `updateObstacles()` para que los obstáculos dejen de avanzar si hay impacto.
+
+Sustituye esta versión:
+
+```js
+function updateObstacles() {
+  obstacleTimer++;
+
+  if (obstacleTimer > 80) {
+    createObstacle();
+    obstacleTimer = 0;
+  }
+
+  for (const obstacle of obstacles) {
+    obstacle.z -= 0.006;
+  }
+
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+    if (obstacles[i].z <= 0.12) {
+      obstacles.splice(i, 1);
+    }
+  }
+}
+```
+
+por esta:
+
+```js
+function updateObstacles() {
+  if (gameOver) {
+    return;
+  }
+
+  obstacleTimer++;
+
+  if (obstacleTimer > 80) {
+    createObstacle();
+    obstacleTimer = 0;
+  }
+
+  for (const obstacle of obstacles) {
+    obstacle.z -= 0.006;
+  }
+
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+    if (obstacles[i].z <= 0.12) {
+      obstacles.splice(i, 1);
+    }
+  }
+}
+```
+
+Con esto, cuando la nave choque, los obstáculos dejarán de avanzar.
+
+### Actualizar la nave solo mientras no haya impacto
+
+También podemos evitar que la nave siga moviéndose después del choque.
+
+En `js/player.js`, modifica `updatePlayer()`.
+
+Añade esta comprobación al principio:
+
+```js
+function updatePlayer() {
+  if (gameOver) {
+    return;
+  }
+
+  player.vx = 0;
+  player.vy = 0;
+
+  if (keys.left) {
+    player.vx = -player.speed;
+  }
+
+  if (keys.right) {
+    player.vx = player.speed;
+  }
+
+  if (keys.up) {
+    player.vy = -player.speed;
+  }
+
+  if (keys.down) {
+    player.vy = player.speed;
+  }
+
+  player.x += player.vx;
+  player.y += player.vy;
+
+  limitPlayerMovement();
+  updatePlayerRoll();
+}
+```
+
+### Llamar a la detección de impactos
+
+Ahora modificamos `update()` en `js/main.js`.
+
+Sustituye esta versión:
+
+```js
+function update() {
+  time++;
+  updatePlayer();
+  updateObstacles();
+}
+```
+
+por esta:
+
+```js
+function update() {
+  time++;
+  updatePlayer();
+  updateObstacles();
+  checkObstacleCollisions();
+}
+```
+
+Así, en cada frame:
+
+1. actualizamos el tiempo,
+2. actualizamos la nave,
+3. actualizamos los obstáculos,
+4. comprobamos si alguno ha impactado con la nave.
+
+### Mostrar un mensaje sobre el canvas
+
+Para que el impacto se vea también en la escena, añadimos una función sencilla en `js/main.js`:
+
+```js
+function drawGameOverMessage() {
+  if (!gameOver) {
+    return;
+  }
+
+  ctx.save();
+
+  ctx.fillStyle = "rgba(2, 4, 12, 0.55)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#ff5c7a";
+  ctx.font = "bold 38px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("IMPACTO", canvas.width / 2, canvas.height / 2 - 10);
+
+  ctx.fillStyle = "#dbe7f7";
+  ctx.font = "18px Arial";
+  ctx.fillText("Pulsa R para reiniciar", canvas.width / 2, canvas.height / 2 + 26);
+
+  ctx.restore();
+}
+```
+
+Ahora modifica `drawScene()` para llamar a esta función al final:
+
+```js
+function drawScene() {
+  clearCanvas();
+  drawSpaceBackground();
+  drawTrench();
+  drawObstacles();
+  drawPlayer();
+  drawGameOverMessage();
+}
+```
+
+El mensaje se dibuja al final para que aparezca por encima de todos los elementos.
+
+### Reiniciar con la tecla R
+
+Ya que mostramos el mensaje “Pulsa R para reiniciar”, vamos a preparar el reinicio básico.
+
+Añade esta función en `js/main.js`:
+
+```js
+function resetGame() {
+  obstacles.length = 0;
+  obstacleTimer = 0;
+
+  player.x = canvas.width / 2;
+  player.y = canvas.height - 95;
+  player.vx = 0;
+  player.vy = 0;
+  player.roll = 0;
+
+  gameOver = false;
+  stateText.textContent = "Preparado para entrar en la trinchera";
+}
+```
+
+Y añade este evento en `js/main.js`:
+
+```js
+document.addEventListener("keydown", function (event) {
+  if (event.key.toLowerCase() === "r") {
+    resetGame();
+  }
+});
+```
+
+Este evento permite reiniciar la escena pulsando `R`.
+
+### Resumen del cambio
+
+Después de esta sección, la escena ya tiene una mecánica básica:
+
+* aparecen obstáculos,
+* la nave puede esquivarlos,
+* si un obstáculo toca la nave, se produce un impacto,
+* la escena se detiene,
+* aparece un mensaje,
+* se puede reiniciar con `R`.
+
+Todavía se puede mejorar mucho, pero ya tenemos un pequeño juego funcional.
+
 # Autor
 
  [Jesús Parrado Alameda](https://github.com/jesusgpa) (jesusgpa)
