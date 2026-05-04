@@ -367,6 +367,91 @@ Como los ficheros se cargan en orden, `main.js` debe aparecer al final.
 
 Si `main.js` se cargase antes que `background.js` o `trench.js`, intentaría llamar a funciones que todavía no existen y la escena no funcionaría correctamente.
 
+## Preparar la configuración general
+
+Vamos a empezar creando el primer fichero JavaScript de la práctica.
+
+Este fichero tendrá las referencias principales del programa y algunas variables compartidas por el resto de archivos.
+
+Crea un archivo llamado `config.js` dentro de la carpeta `js`:
+
+```text
+js/
+  config.js
+  background.js
+  trench.js
+  main.js
+```
+
+Añade este código en `js/config.js`:
+
+```js
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const stateText = document.getElementById("state");
+
+let animationId = null;
+let time = 0;
+
+const starLimitY = 350;
+const trenchHorizonY = 150;
+```
+
+Lo primero que hacemos es obtener el `canvas`:
+
+```js
+const canvas = document.getElementById("gameCanvas");
+```
+
+Después obtenemos su contexto de dibujo 2D:
+
+```js
+const ctx = canvas.getContext("2d");
+```
+
+La variable `ctx` será la que utilizaremos para dibujar dentro del `canvas`.
+
+También obtenemos el elemento del panel lateral donde mostraremos mensajes sobre el estado de la escena:
+
+```js
+const stateText = document.getElementById("state");
+```
+
+Más adelante podremos modificar su contenido para indicar si la nave está volando, si ha chocado o si la escena se ha reiniciado.
+
+La variable `animationId` nos permitirá guardar la referencia al bucle de animación:
+
+```js
+let animationId = null;
+```
+
+La variable `time` funcionará como un contador de frames:
+
+```js
+let time = 0;
+```
+
+En cada vuelta del bucle principal aumentaremos su valor. Nos servirá para animar elementos de la escena, como el parpadeo de las estrellas o el movimiento de las líneas de la trinchera.
+
+También definimos dos constantes importantes:
+
+```js
+const starLimitY = 350;
+const trenchHorizonY = 150;
+```
+
+La constante `starLimitY` indica hasta qué altura vertical pueden aparecer las estrellas. No representa exactamente el horizonte de la trinchera, sino el límite visual del fondo espacial.
+
+La constante `trenchHorizonY` se usará como referencia para construir la geometría de la trinchera.
+
+Separar estos dos valores nos da más control sobre la escena:
+
+* podemos hacer que las estrellas ocupen más espacio vertical
+* podemos mantener la trinchera con su propia perspectiva
+* evitamos que el fondo y la trinchera dependan del mismo valor
+
+De momento, si abrimos la página no veremos nada nuevo. Solo hemos preparado las variables que usarán los demás ficheros.
 
 # Autor
 
